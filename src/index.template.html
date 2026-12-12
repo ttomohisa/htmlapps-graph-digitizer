@@ -1557,7 +1557,7 @@ SOFTWARE.</pre>
           copySpreadsheet:'表計算用にコピー',spreadsheetHint:'選択中の系列・形式をタブ区切りでコピーし、ExcelやGoogle Sheetsへ貼り付けます。',spreadsheetCopied:'表計算用の全行をコピーしました。',spreadsheetCopyFailed:'自動コピーできませんでした。選択済みの全行を手動でコピーしてください。',spreadsheetFallbackTitle:'表計算用テキスト（全行）',selectSpreadsheet:'全行を選択',helpSpreadsheet:'「表計算用にコピー」は選択中の系列・形式・行順で全行をタブ区切りにします。系列名の改行・タブ・制御文字は空白に、数式や引用符で始まる名前は先頭にアポストロフィを付けます。貼付先によってはアポストロフィが表示され、数値解釈も地域設定に依存します。元の系列名・CSVは変更しません。コピー不可なら表示された全行を手動コピーできます。',
           download:'CSVを保存',backExtract:'抽出に戻る',
           helpTitle:'使い方と注意事項',close:'閉じる',helpBasicsTitle:'基本操作',
-          helpStep1:'画像またはPDFを追加します。PDFはページを選んで必要な範囲を作業画像として切り出せます。',
+          helpStep1:'画像またはPDFを追加します。PDFはページを選んで必要な範囲を作業画像として切り出せます。「サンプルで試す」では、軸は設定済みです。',
           helpStep2:'X軸とY軸で、数値がわかる目盛りを2つずつ選びます。PCは目盛りをクリックして値を入力し、Enterで次へ。スマホはルーペで位置と値を合わせます。',
           helpStep3:'「抽出」で曲線を手動クリックするか自動追跡します。自動結果はプレビューしてから系列へ反映し、必要な点を修正してCSVを保存します。',
           helpPrivacyTitle:'プライバシー',helpPrivacyBody:'読み込んだ画像・PDF・数値、作業ファイルの内容はこのブラウザー内だけで処理します。実行時に入力データをサーバーへアップロードしません。PDF.jsも単一HTML内に含めています。',
@@ -1591,7 +1591,7 @@ SOFTWARE.</pre>
           pointOutside:'座標は画像の範囲内の数値を入力してください。',
           saveStarted:'{filename}（{count}点）のダウンロードを開始しました。',
           saveError:'CSVを準備できませんでした。校正点と抽出点を確認してください。',
-          sampleName:'サンプルグラフ',dragHere:'ここに画像をドロップしてください。',
+          sampleName:'サンプルグラフ',sampleReady:'軸は設定済みです。グラフから点を選べます。',dragHere:'ここに画像をドロップしてください。',
           axisPreview:'点を配置するとここに画像座標が表示されます。',imagePreviewHint:'ドラッグで移動、ホイールで拡大縮小できます。',resultOverlayHint:'元画像上の抽出点と一覧の数値を照らし合わせてください。',
           statusEmpty:'画像未設定',statusCalibrating:'軸を設定中',statusReady:'抽出できます',statusPoints:'{count}点',
           selectPoint:'点を選択',pointPosition:'画像位置',
@@ -1648,7 +1648,7 @@ SOFTWARE.</pre>
           copySpreadsheet:'Copy for spreadsheet',spreadsheetHint:'Copy the selected series and format as tab-separated text, then paste into Excel or Google Sheets.',spreadsheetCopied:'All spreadsheet rows copied.',spreadsheetCopyFailed:'Automatic copy was unavailable. Manually copy the selected full text.',spreadsheetFallbackTitle:'Spreadsheet text (all rows)',selectSpreadsheet:'Select all rows',helpSpreadsheet:'Copy for spreadsheet copies all rows in the selected series, format, and order as TSV. Tabs, line breaks, and control characters in series names become spaces; names starting with formula markers or quotes receive an apostrophe prefix. Some paste targets display that apostrophe; numeric interpretation depends on locale. Original series names and CSV are unchanged. If clipboard access fails, select and copy the full text shown.',
           download:'Save CSV',backExtract:'Back to extract',
           helpTitle:'How to use & limitations',close:'Close',helpBasicsTitle:'Basic steps',
-          helpStep1:'Add an image or PDF. For a PDF, choose a page and optionally crop the graph area before using it as the working image.',
+          helpStep1:'Add an image or PDF. For a PDF, choose a page and crop the graph if needed. Try sample opens a graph with its axes already set.',
           helpStep2:'Choose two ticks on each axis. On a computer, click a tick, type its value, and press Enter. On a phone, set the position and value in the magnifier.',
           helpStep3:'In Extract, click the curve manually or use auto-trace. Preview automatic results before applying them, then fix points as needed and save CSV.',
           helpPrivacyTitle:'Privacy',helpPrivacyBody:'Images, PDFs, values, and project data are processed in your browser. Input data is not uploaded at runtime, and PDF.js is embedded in the standalone HTML.',
@@ -1682,7 +1682,7 @@ SOFTWARE.</pre>
           pointOutside:'Enter numeric coordinates inside the image boundaries.',
           saveStarted:'Started downloading {filename} ({count} points).',
           saveError:'Could not prepare the CSV. Check calibration and the extracted points.',
-          sampleName:'Sample graph',dragHere:'Drop the image here.',
+          sampleName:'Sample graph',sampleReady:'The axes are set. Pick a point on the graph to try it.',dragHere:'Drop the image here.',
           axisPreview:'Placed ticks will show their image coordinates here.',imagePreviewHint:'Drag to pan and use the mouse wheel to zoom.',resultOverlayHint:'Compare the highlighted points with the extracted values.',
           statusEmpty:'No image',statusCalibrating:'Calibrating axes',statusReady:'Ready to extract',statusPoints:'{count} points',
           selectPoint:'Select point',pointPosition:'Image position',
@@ -2893,11 +2893,16 @@ SOFTWARE.</pre>
         for (const axis of AXES) document.querySelector(`[data-axis-input="${axis}"]`).value=state.values[axis];
         $('#xAxisScale').value='linear';$('#yAxisScale').value='linear';
       }
-      function setImage(source, name, width, height) {
+      function setImage(source, name, width, height, sample=null) {
         clearSession();state.image=source;state.imageWidth=width;state.imageHeight=height;
         state.sourceName=name.slice(0,240);state.phase='ready';state.dirty=true;state.projectFileName='';state.resourceWarning=(width*height>=LARGE_IMAGE_PIXELS && Number(navigator.deviceMemory||0)>0 && Number(navigator.deviceMemory)<=LOW_MEMORY_GB)?'imageMemoryWarning':'';
-        $('#outputFilename').value='graph-data';$('#csvFormat').value='standard';$('#csvSeriesTarget').value='all';goStep('axis');
-        showToast(translate('imageReady'),{tone:'success'});
+        $('#outputFilename').value='graph-data';$('#csvFormat').value='standard';$('#csvSeriesTarget').value='all';
+        if(sample){
+          state.calibration=sample.calibration;state.values=sample.values;state.currentAxis=null;
+          for(const axis of AXES)document.querySelector(`[data-axis-input="${axis}"]`).value=state.values[axis];
+        }
+        goStep(sample?'extract':'axis');
+        showToast(translate(sample?'sampleReady':'imageReady'),{tone:'success'});
       }
       async function confirmReplace() {
         if (!state.image) return true;
@@ -2942,28 +2947,36 @@ SOFTWARE.</pre>
         }
       }
       function generateSample() {
-        const canvas=document.createElement('canvas'); canvas.width=900;canvas.height=540;
-        const ctx=canvas.getContext('2d');ctx.fillStyle='#ffffff';ctx.fillRect(0,0,900,540);
+        const canvas=document.createElement('canvas');canvas.width=900;canvas.height=540;
+        const left=96,right=770,top=85,bottom=420,xMax=100,yMax=50;
+        const px=x=>left+(right-left)*x/xMax,py=y=>bottom-(bottom-top)*y/yMax;
+        const ctx=canvas.getContext('2d');ctx.fillStyle='#ffffff';ctx.fillRect(0,0,canvas.width,canvas.height);
         ctx.font='18px system-ui';ctx.fillStyle='#253a34';ctx.fillText('Example / サンプル: XY curve',94,50);
         ctx.strokeStyle='#e1e7e3';ctx.lineWidth=1;
-        for (let index=0;index<=5;index++) {const xx=96+index*134.8;ctx.beginPath();ctx.moveTo(xx,85);ctx.lineTo(xx,420);ctx.stroke();}
-        for (let index=0;index<=5;index++) {const yy=420-index*67;ctx.beginPath();ctx.moveTo(96,yy);ctx.lineTo(770,yy);ctx.stroke();}
-        ctx.strokeStyle='#283d35';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(96,85);ctx.lineTo(96,420);ctx.lineTo(770,420);ctx.stroke();
+        for(let i=0;i<=5;i++){const x=px(xMax*i/5);ctx.beginPath();ctx.moveTo(x,top);ctx.lineTo(x,bottom);ctx.stroke();}
+        for(let i=0;i<=5;i++){const y=py(yMax*i/5);ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(right,y);ctx.stroke();}
+        ctx.strokeStyle='#283d35';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(left,top);ctx.lineTo(left,bottom);ctx.lineTo(right,bottom);ctx.stroke();
         ctx.fillStyle='#253a34';ctx.font='15px system-ui';ctx.textAlign='center';
-        for(let i=0;i<=5;i++){ctx.fillText(String(i*20),96+i*134.8,449);ctx.textAlign='right';ctx.fillText(String(i*10),78,425-i*67);ctx.textAlign='center';}
-        ctx.textAlign='center';ctx.fillText('X',435,490);ctx.fillText('Y',40,260);
+        for(let i=0;i<=5;i++){
+          const x=xMax*i/5,y=yMax*i/5;
+          ctx.fillText(String(x),px(x),449);ctx.textAlign='right';ctx.fillText(String(y),78,py(y)+5);ctx.textAlign='center';
+        }
+        ctx.fillText('X',435,490);ctx.fillText('Y',40,260);
         ctx.strokeStyle='#16624f';ctx.lineWidth=4;ctx.lineJoin='round';ctx.beginPath();
-        for(let i=0;i<=100;i++) {
-          const xx=96+i*6.74;
-          const y=6+34*(i/100)+5*Math.sin(i/10);
-          const yy=420-y*6.7;
-          if(i===0)ctx.moveTo(xx,yy);else ctx.lineTo(xx,yy);
-        }ctx.stroke();return canvas;
+        for(let i=0;i<=100;i++){
+          const x=px(xMax*i/100),y=py(6+34*i/100+5*Math.sin(i/10));
+          if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+        }
+        ctx.stroke();
+        // The sample's four calibration points are the same endpoints drawn above.
+        const calibration={x:{p1:{px:left,py:bottom},p2:{px:right,py:bottom}},y:{p1:{px:left,py:bottom},p2:{px:left,py:top}}};
+        return {canvas,calibration,values:{x1:'0',x2:String(xMax),y1:'0',y2:String(yMax)}};
       }
       async function useSample() {
         if (!(await confirmReplace())) return;
-        ++state.generation;
-        const source=generateSample();setImage(source,translate('sampleName'),source.width,source.height);
+        ++state.generation;closePdfStage({render:false});
+        const sample=generateSample(),{canvas}=sample;
+        setImage(canvas,translate('sampleName'),canvas.width,canvas.height,sample);
       }
       function canvasCssSize() {
         if (!state.image) return {width:0,height:0};

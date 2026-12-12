@@ -52,7 +52,7 @@ async function main() {
               assert.equal(await at('pdfCanvas').isVisible(), false);
             }
           }
-          await at('sampleButton').click();
+          await at('imageInput').setInputFiles(path.resolve('tests/fixtures/T01-linear.png'));
           await at('previewCanvasWrap').waitFor();
           if (!await at('axisPage').isVisible()) await at('toAxisButton').click();
           const canvas = at('graphCanvas');

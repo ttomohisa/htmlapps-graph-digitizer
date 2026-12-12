@@ -7,15 +7,13 @@ TMP=R/'tests/.tmp-v070';TMP.mkdir(exist_ok=True)
 async def click_pt(page,px,py):
     c=page.locator('#graphCanvas');await c.scroll_into_view_if_needed();box=await c.bounding_box();assert box
     await page.mouse.click(box['x']+box['width']*px/900,box['y']+box['height']*py/540);await page.wait_for_timeout(30)
-async def calibrate(page):
-    for p in ((96,420),(770,420),(96,420),(96,85)):await click_pt(page,*p)
 async def main():
   async with async_playwright() as p:
     browser=await p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox','--disable-gpu'])
     try:
       html=(R/'dist/index.html').read_text()
       maker=await browser.new_page(viewport={'width':1440,'height':1000},locale='ja-JP',accept_downloads=True)
-      await maker.set_content(html,wait_until='load');await maker.locator('#sampleButton').click();await calibrate(maker);await maker.locator('#toExtractButton').click()
+      await maker.set_content(html,wait_until='load');await maker.locator('#sampleButton').click()
       await maker.locator('#tracePickColorButton').click();await click_pt(maker,433,298);await maker.locator('#traceAxisRangeButton').click();await maker.locator('#traceRunButton').click();await maker.locator('#traceApplyButton').wait_for(state='visible',timeout=10000);await maker.locator('#traceApplyButton').click()
       base=TMP/'base.graphdigitizer.json'
       async with maker.expect_download() as info: await maker.locator('#projectSaveExtractButton').click()

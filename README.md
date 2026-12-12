@@ -34,6 +34,8 @@ GitHub Pages delivers the initial HTML. After it loads, image/PDF decoding, PDF 
 
 ### Use the web demo
 
+Choose **Try sample** to open a graph with its axes already set. Pick points in **Extract**, or switch to **Axes** to try calibration.
+
 Just [open the demo](https://ttomohisa.github.io/htmlapps-graph-digitizer/). No installation or account is required.
 
 ### Build the standalone HTML

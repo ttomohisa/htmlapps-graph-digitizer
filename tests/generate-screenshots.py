@@ -9,12 +9,9 @@ async def click_pt(page,px,py):
     c=page.locator('#graphCanvas');await c.scroll_into_view_if_needed();box=await c.bounding_box();assert box
     await page.mouse.click(box['x']+box['width']*px/900,box['y']+box['height']*py/540);await page.wait_for_timeout(30)
 
-async def calibrate(page):
-    for p in ((96,420),(770,420),(96,420),(96,85)):await click_pt(page,*p)
-
 async def make_review_project(browser,html):
     page=await browser.new_page(viewport={'width':1440,'height':1000},locale='ja-JP',accept_downloads=True)
-    await page.set_content(html,wait_until='load');await page.locator('#sampleButton').click();await calibrate(page);await page.locator('#toExtractButton').click()
+    await page.set_content(html,wait_until='load');await page.locator('#sampleButton').click()
     await page.locator('#tracePickColorButton').click();await click_pt(page,433,298);await page.locator('#traceAxisRangeButton').click();await page.locator('#traceRunButton').click();await page.locator('#traceApplyButton').wait_for(state='visible',timeout=10000);await page.locator('#traceApplyButton').click()
     base=TMP/'base.graphdigitizer.json'
     async with page.expect_download() as info:await page.locator('#projectSaveExtractButton').click()

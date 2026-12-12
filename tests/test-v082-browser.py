@@ -9,9 +9,6 @@ async def click_pt(page,px,py):
     c=page.locator('#graphCanvas'); await c.scroll_into_view_if_needed(); box=await c.bounding_box(); assert box
     await page.mouse.click(box['x']+box['width']*px/900,box['y']+box['height']*py/540); await page.wait_for_timeout(40)
 
-async def calibrate(page):
-    for p in ((96,420),(770,420),(96,420),(96,85)): await click_pt(page,*p)
-
 async def main():
   async with async_playwright() as p:
     browser=await p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox','--disable-gpu'])
@@ -23,7 +20,7 @@ async def main():
       page.on('request',lambda r:network.append(r.url) if r.url.startswith(('http:','https:')) else None)
       await page.set_content(html,wait_until='load')
       assert await page.locator('#buildVersion').text_content()==json.loads((R/'app.config.json').read_text())['version']
-      await page.locator('#sampleButton').click(); await calibrate(page); await page.locator('#toExtractButton').click()
+      await page.locator('#sampleButton').click()
       # Manual point is added, selected, and the explicit repair CTA is enabled.
       await click_pt(page,430,285)
       assert await page.locator('#editSelectedPointButton').is_enabled()
@@ -52,7 +49,7 @@ async def main():
       await page.close()
 
       mobile=await browser.new_page(viewport={'width':320,'height':568},is_mobile=True,has_touch=True,locale='ja-JP')
-      await mobile.set_content(html,wait_until='load'); await mobile.locator('#sampleButton').click(); await calibrate(mobile); await mobile.locator('[data-mobile-key="extract"]').click(); await click_pt(mobile,430,285)
+      await mobile.set_content(html,wait_until='load'); await mobile.locator('#sampleButton').click(); await click_pt(mobile,430,285)
       assert await mobile.locator('#editSelectedPointButton').is_visible(); assert await mobile.evaluate('document.documentElement.scrollWidth<=innerWidth')
       print('PASS v0.8.3 mobile 320x568 grouped controls have no horizontal overflow',flush=True)
       await mobile.close()

@@ -20,11 +20,15 @@ async def main():
       page.on('request',lambda r:network.append(r.url) if r.url.startswith(('http:','https:')) else None)
       await page.set_content((R/'dist/index.html').read_text(),wait_until='load')
       await page.locator('#sampleButton').click()
+      await page.locator('[data-step="axis"]').click()
       await page.locator('#xAxisScale').select_option('log10')
       await page.locator('#axisValueX1').fill('1');await page.locator('#axisValueX2').fill('100')
-      for pt in ((96,420),(770,420),(96,420),(96,85)):await click_pt(page,*pt)
       assert await page.locator('#toExtractButton').is_enabled()
-      await page.locator('#toExtractButton').click();await click_pt(page,433,252.5)
+      await page.locator('#toExtractButton').click()
+      # Use exact image pixels for the log midpoint assertion; screen clicks round to whole screen pixels.
+      await page.locator('#manualCoordinatesDetails').evaluate('el=>el.open=true')
+      await page.locator('#manualPx').fill('433');await page.locator('#manualPy').fill('252.5')
+      await page.locator('#manualAddButton').click()
       cells=await page.locator('#pointRows tr').first.locator('td').all_text_contents()
       assert abs(float(cells[2])-10)<1e-8,cells
       assert abs(float(cells[3])-25)<1e-8,cells

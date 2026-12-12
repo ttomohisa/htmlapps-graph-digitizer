@@ -34,6 +34,8 @@ GitHub Pagesから最初のHTMLを読み込んだ後、画像／PDFの読み込�
 
 ### Webで使う
 
+「サンプルで試す」を押すと、軸を設定した状態で「抽出」が開きます。目盛りを変えたいときは「軸」に戻れます。
+
 [デモを開く](https://ttomohisa.github.io/htmlapps-graph-digitizer/)だけで利用できます。インストールやアカウント登録は不要です。
 
 ### 単一HTMLをビルドして使う

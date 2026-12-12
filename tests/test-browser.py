@@ -15,12 +15,6 @@ async def point(page, px, py, iw=900, ih=540):
     assert box, 'canvas not visible'
     await page.mouse.click(box['x']+px/iw*box['width'],box['y']+py/ih*box['height'])
     await page.wait_for_timeout(60)
-async def calibrate(page):
-    await point(page,96,420)
-    await point(page,770,420)
-    await point(page,96,420)
-    await point(page,96,85)
-    assert await page.locator('#toExtractButton').is_enabled(), 'linear axis calibration failed'
 async def main():
     async with async_playwright() as playwright:
         browser=await playwright.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox','--disable-gpu'])
@@ -37,7 +31,8 @@ async def main():
             await page.locator('#sampleButton').click()
             assert '900 × 540' in (await page.locator('#imageMeta').text_content())
             print('SAMPLE imported',flush=True)
-            await calibrate(page)
+            assert await page.locator('#extractPage').is_visible()
+            await page.locator('[data-step="axis"]').click()
             # A fifth accidental click after finishing calibration must not overwrite Y2.
             previous_y2=await page.locator('[data-axis-point="y2"]').text_content()
             await point(page,132,144)
@@ -68,7 +63,7 @@ async def main():
             a,b=[float(v) for v in row.split(',')];assert abs(a-50)<.3 and abs(b-25)<.3
             filename.unlink()
             await page.locator('#languageButton').click()
-            assert await page.locator('#heroTitle').text_content()=='Extract numerical data from graph images'
+            assert await page.locator('.page-intro p').text_content()=='Read XY values from graph images or PDFs and save them as CSV.'
             assert await page.locator('#resultPoints').text_content()=='1','language switch dropped points'
             # Test selected-point deletion + Undo, without changing the graph image.
             await page.locator('#backExtractButton').click()
@@ -119,9 +114,7 @@ async def main():
                 assert await mobile.locator('[data-mobile-key="axis"]').is_enabled()
                 assert await mobile.evaluate('document.documentElement.scrollWidth<=window.innerWidth'),f'horizontal overflow at {width}px'
                 if width in (320,390):
-                    await mobile.locator('[data-mobile-key="axis"]').click()
-                    await calibrate(mobile)
-                    await mobile.locator('#toExtractButton').click()
+                    assert await mobile.locator('#extractPage').is_visible()
                     await point(mobile,433,252.5)
                     await mobile.locator('[data-mobile-key="results"]').click()
                     assert await mobile.locator('#downloadButton').is_enabled()
