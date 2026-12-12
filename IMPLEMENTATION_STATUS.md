@@ -1,6 +1,6 @@
 # Graph Digitizer — implementation and verification status
 
-As of 2026-09-26. **Current implementation: v1.0.0 release package (not yet publicly released).** `APP_SPEC.md` records the v1.0.0 product specification and acceptance criteria.
+This is the historical verification record from v1.0.0 preparation (2026-09-26). See [CHANGELOG.md](CHANGELOG.md) for subsequent changes and [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md) for release checks.
 
 ## v1.0.0 preparation status
 

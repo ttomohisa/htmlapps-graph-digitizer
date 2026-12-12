@@ -1,11 +1,11 @@
 # Graph Digitizer — standalone and offline verification
 
-This checklist is intended for an operator using PowerShell 7 and desktop Chrome/Edge. It is not a declaration that every listed device/platform has already passed. Record actual results in `IMPLEMENTATION_STATUS.md`.
+This checklist is intended for an operator using PowerShell 7 and desktop Chrome/Edge. It is not a declaration that every listed device/platform has already passed. Record actual results in [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md).
 
 1. On Windows, run `./scripts/check-repository.ps1` in PowerShell 7 and resolve all failures without suppressing template checks.
 2. Open **both** `dist/index.html` and `dist/index.self-extract.html` directly from disk (`file://`) in Chrome and Edge. Confirm the supplied Graph Digitizer SVG appears both as favicon and top-left brand icon, the self-extract completes, and there are no CSP/script errors.
 3. In DevTools, enable Offline after page load. The app must not fetch remote scripts, fonts, images, workers, WASM, models, APIs, analytics, or telemetry. `connect-src 'none'` must remain set.
-4. Repeat image input with sample and real PNG, JPEG (including EXIF orientation), and WebP. Verify picker, drag/drop, clipboard paste, corrupt files, wrong types, >20 MiB files, and images >16 million pixels.
+4. Open the sample: it should go straight to Extract with axes set. Return to Axes and edit a tick. Import PNG, JPEG (including EXIF orientation), and WebP separately; these should start without calibration. Verify picker, drag/drop, clipboard paste, corrupt files, wrong types, >20 MiB files, and images >16 million pixels.
 5. **PDF offline check:** load a normal multipage PDF (≤80 MiB) while Offline. Switch pages, draw a crop, and use the selected page. Confirm Network shows no CDN/worker/WASM request. Repeat in readable and self-extracting HTML.
 6. With an existing calibrated graph and points, open a second PDF, then cancel/close it. Existing work must remain unchanged. Repeat with a corrupt PDF and a password-protected PDF; confirm different error guidance and no loss of current work.
 7. While switching PDF pages quickly, verify an older page render cannot appear after a newer choice. Test a visually complex page and confirm a processing/loading state remains visible rather than showing a frozen/blank control state.
@@ -51,9 +51,12 @@ python tests/test-v082-browser.py
 python tests/test-v083-browser.py
 python tests/test-v084-browser.py
 python tests/test-v085-browser.py
+python tests/test-v100-browser.py
 ```
 
-The Playwright suites may use `page.set_content()` in managed CI/container environments; they do **not** replace direct `file://` and hosted checks. Perspective-distorted or curved axes remain unsupported.
+With Node.js and Playwright available, run `node scripts/sample.browser.cjs`, `node scripts/mobile-calibration.browser.cjs`, and `node scripts/mobile-layout.browser.cjs` for standalone and responsive regressions.
+
+The Python Playwright suites may use `page.set_content()` in managed CI/container environments; they do **not** replace direct `file://` and hosted checks. Perspective-distorted or curved axes remain unsupported.
 
 ## v0.8.0追加確認
 

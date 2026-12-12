@@ -19,6 +19,7 @@ on:
       - "scripts/build-self-extract.ps1"
       - "scripts/verify-self-extract.ps1"
       - ".github/workflows/build-standalone.yml"
+      - ".github/workflows/release.yml"
 
 permissions:
   contents: read
@@ -66,6 +67,10 @@ jobs:
       - name: Graph Digitizer standalone and template invariant tests
         shell: pwsh
         run: node tests/test-standalone.mjs
+
+      - name: Verify release packaging without publishing
+        shell: pwsh
+        run: ./scripts/package-release.ps1 -OutputDirectory (Join-Path $env:RUNNER_TEMP "release-check")
 
       - name: Upload standalone artifact
         uses: actions/upload-artifact@v7

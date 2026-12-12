@@ -38,6 +38,10 @@ GitHub Pagesから最初のHTMLを読み込んだ後、画像／PDFの読み込�
 
 [デモを開く](https://ttomohisa.github.io/htmlapps-graph-digitizer/)だけで利用できます。インストールやアカウント登録は不要です。
 
+### オフラインで使う
+
+[GitHub Releases](https://github.com/ttomohisa/htmlapps-graph-digitizer/releases/latest)から通常版HTMLか、容量の小さい自己展開版HTMLをダウンロードして、ブラウザーで開きます。ZIPには両方のHTMLとドキュメント、ライセンスが入っています。
+
 ### 単一HTMLをビルドして使う
 
 1. このリポジトリをダウンロードまたはクローンします。

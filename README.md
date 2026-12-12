@@ -38,6 +38,10 @@ Choose **Try sample** to open a graph with its axes already set. Pick points in 
 
 Just [open the demo](https://ttomohisa.github.io/htmlapps-graph-digitizer/). No installation or account is required.
 
+### Download for offline use
+
+Open [GitHub Releases](https://github.com/ttomohisa/htmlapps-graph-digitizer/releases/latest) and download either the regular HTML or the smaller self-extracting HTML. Open it in your browser. The ZIP includes both variants, documentation, and license notices.
+
 ### Build the standalone HTML
 
 1. Download or clone this repository.

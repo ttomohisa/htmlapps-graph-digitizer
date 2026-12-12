@@ -1,19 +1,6 @@
 # Changelog
 
-## 1.0.2 - 2026-10-11
-
-- Lock background document scrolling while native Help or confirmation dialogs are open, without affecting the nonmodal point-precision panel.
-- Keep confirmation headers visible and allow the message plus Cancel/Continue actions to scroll inside the viewport on short screens. Preserve the existing Help layout and mobile safe-area padding.
-- Update Japanese/English Help and usage notes. Add wrapper-aware source/CSS and real-handler regressions to the canonical repository gate used by PR and Pages builds; native browser checks remain a separate verification step.
-
-## 1.0.1 - 2026-10-06
-
-- Standardize the local-processing badge and compact EN / JA target-language control, including localized accessible names, titles, and Help.
-- Keep application processing, data formats, privacy boundaries, dependencies, and layouts unchanged.
-- Add source and generated-artifact header regressions. Real-browser verification is tracked separately.
-
-
-## Unreleased
+## 1.0.3 - 2026-12-12
 
 - Open the sample with its axes set so users can start extracting points immediately.
 
@@ -29,12 +16,24 @@
 - Added exact fractional image X/Y editing to the selected-point loupe, with per-field bounds/errors and atomic Apply/Cancel. Invalid and obsolete drafts cannot change point data; identity, calibration, project format, dependencies, and CSV/TSV behavior stay unchanged.
 - Fixed cancelled/return-to-start dragging and clamped keyboard nudges silently changing automatic/review metadata or consuming Undo/Redo. Only real movement marks a point manual/reviewed and creates one history entry.
 - Made the repair summary's point number agree with the sorted Results table, including multiple series, segments, and equal-X points.
-- Added source/controller regression tests plus tracked-download/readable/self-extract parity checks. Native pointer capture, loupe rendering, mobile layout/keyboard, and visual selection still require browser/device verification for this change.
+- Added source/controller regression tests plus tracked-download/readable/self-extract parity checks.
 
 - Added a separate Japanese/English “Copy for spreadsheet” action using selected-series/format TSV, without changing CSV or project files.
 - Spreadsheet-only text-cell normalization prevents tab/newline row splitting and protects formula-like or quote-leading series names; numeric values remain untouched.
 - Clipboard rejection or absence opens a selectable full-text fallback, including data beyond the truncated CSV preview; stale asynchronous results are ignored.
+- Check and package both standalone HTML variants automatically when the version increases on main.
 
+## 1.0.2 - 2026-10-11
+
+- Lock background document scrolling while native Help or confirmation dialogs are open, without affecting the nonmodal point-precision panel.
+- Keep confirmation headers visible and allow the message plus Cancel/Continue actions to scroll inside the viewport on short screens. Preserve the existing Help layout and mobile safe-area padding.
+- Update Japanese/English Help and usage notes. Add wrapper-aware source/CSS and real-handler regressions to the canonical repository gate used by PR and Pages builds; native browser checks remain a separate verification step.
+
+## 1.0.1 - 2026-10-06
+
+- Standardize the local-processing badge and compact EN / JA target-language control, including localized accessible names, titles, and Help.
+- Keep application processing, data formats, privacy boundaries, dependencies, and layouts unchanged.
+- Add source and generated-artifact header regressions. Real-browser verification is tracked separately.
 
 Changes to Graph Digitizer follow [Semantic Versioning](https://semver.org/).
 

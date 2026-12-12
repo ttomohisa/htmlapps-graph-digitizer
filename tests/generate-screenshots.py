@@ -1,4 +1,4 @@
-"""Capture Graph Digitizer v1.0.0 screenshots from the built standalone HTML."""
+"""Capture current Graph Digitizer screenshots from the built standalone HTML."""
 import asyncio,json
 from pathlib import Path
 from playwright.async_api import async_playwright
@@ -59,7 +59,7 @@ async def main():
       print('Screenshot: Japanese 390px compact review workflow',flush=True);await mobile.close()
 
       precision=await browser.new_page(viewport={'width':390,'height':844},device_scale_factor=1,is_mobile=True,has_touch=True,locale='ja-JP')
-      await precision.set_content(html,wait_until='load');await load_sample(precision);await precision.locator('[data-mobile-key="axis"]').click();canvas=precision.locator('#graphCanvas');await canvas.scroll_into_view_if_needed();box=await canvas.bounding_box();assert box
+      await precision.set_content(html,wait_until='load');await load_sample(precision);await precision.locator('[data-mobile-key="axis"]').click();await precision.locator('[data-axis-select="x1"]').tap();canvas=precision.locator('#graphCanvas');await canvas.scroll_into_view_if_needed();box=await canvas.bounding_box();assert box
       await precision.touchscreen.tap(box['x']+box['width']*96/900,box['y']+box['height']*420/540);await precision.wait_for_timeout(120);assert await precision.locator('#touchPrecision').is_visible();assert await precision.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
       await precision.screenshot(path=str(R/'assets/screenshot-mobile-series.png'),full_page=False);print('Screenshot: Japanese 390px touch precision placement',flush=True);await precision.close()
     finally:await browser.close()
