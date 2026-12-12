@@ -1,6 +1,6 @@
 # Graph Digitizer
 
-Find the version, licenses, and UTC build time in **How to use & notes → About this app**. On desktop, the footer shows the version, MIT license, and GitHub link.
+Find the version, licenses, and UTC build time in **How to use & limitations → About this app**. On desktop, the footer shows the version, MIT license, and GitHub link.
 
 [![GitHub Pages](https://github.com/ttomohisa/htmlapps-graph-digitizer/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/ttomohisa/htmlapps-graph-digitizer/actions/workflows/deploy-pages.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
