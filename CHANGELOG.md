@@ -15,6 +15,8 @@
 
 ## Unreleased
 
+- On phones, enter each axis tick value in the magnifier and confirm it with its position. Keep image and PDF pickers prominent and retain the Files fallback without desktop drag-and-drop instructions.
+
 - Keep the last note readable above the fixed mobile tabs when scrolling to the bottom.
 
 - Remove the header version badge and separate hero title, keep the app name readable on narrow screens, and shorten the Japanese and English introduction.

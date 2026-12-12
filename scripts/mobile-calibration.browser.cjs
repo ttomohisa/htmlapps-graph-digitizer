@@ -1,0 +1,140 @@
+'use strict';
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const { pathToFileURL } = require('node:url');
+const { chromium } = require('playwright');
+
+async function main() {
+  const browser = await chromium.launch(
+    process.env.PLAYWRIGHT_EXECUTABLE_PATH ? { executablePath: process.env.PLAYWRIGHT_EXECUTABLE_PATH } : {}
+  );
+  const files = process.argv.slice(2);
+  if (!files.length) files.push('dist/index.html', 'dist/index.self-extract.html');
+  try {
+    for (const file of files) {
+      for (const [width, height, language] of [[320, 568, 'ja'], [393, 720, 'en'], [393, 252, 'ja'], [1360, 900, 'en']]) {
+        const mobile = width <= 600;
+        const context = await browser.newContext({
+          viewport: { width, height }, locale: language, hasTouch: mobile, isMobile: mobile, reducedMotion: 'reduce',
+          offline: !file.startsWith('http')
+        });
+        const page = await context.newPage();
+        page.setDefaultTimeout(5500);
+        const errors = [];
+        page.on('pageerror', error => errors.push(error.message));
+        try {
+          await page.goto(file.startsWith('http') ? file : pathToFileURL(path.resolve(file)).href);
+          await page.waitForFunction(() => /^\d+\.\d+\.\d+$/.test(document.querySelector('#buildVersion').textContent));
+          if (await page.locator('html').getAttribute('lang') !== language) await page.locator('#languageButton').click();
+          const at = id => page.locator('#' + id);
+          const inputHelp = page.locator('[data-i18n="pasteHint"]');
+          assert.equal(await inputHelp.isVisible(), !mobile);
+          assert.equal(await at('dropPrompt').isVisible(), !mobile);
+          assert.equal(await at('fileFallbackButton').isVisible(), mobile);
+          for (const id of ['chooseImageButton','choosePdfButton','projectOpenButton','sampleButton']) assert.ok(await at(id).isVisible());
+          if (mobile) {
+            const row = await Promise.all(['chooseImageButton','choosePdfButton'].map(id => at(id).boundingBox()));
+            assert.equal(row[0].y, row[1].y, 'image and PDF are side by side');
+            const chooser = page.waitForEvent('filechooser');
+            await at('fileFallbackButton').tap();
+            const fallback = await chooser;
+            assert.equal(await fallback.element().getAttribute('id'), 'fileFallbackInput');
+            if (width === 320) {
+              await fallback.setFiles(path.resolve('tests/fixtures/sample-2pages.pdf'));
+              await at('pdfCanvas').waitFor();
+              await page.waitForFunction(() => !document.querySelector('#pdfUseButton').disabled);
+              assert.equal(await at('pdfPageSelect').locator('option').count(), 2);
+              await at('pdfCancelButton').tap();
+              assert.equal(await at('pdfCanvas').isVisible(), false);
+            }
+          }
+          await at('sampleButton').click();
+          await at('previewCanvasWrap').waitFor();
+          if (!await at('axisPage').isVisible()) await at('toAxisButton').click();
+          const canvas = at('graphCanvas');
+          async function place(x, y) {
+            await canvas.scrollIntoViewIfNeeded();
+            const box = await canvas.boundingBox();
+            const position = { x: box.width * x, y: box.height * y };
+            await (mobile ? canvas.tap({ position }) : canvas.click({ position }));
+          }
+          const draft = at('touchAxisValue'), apply = at('touchPrecisionApply');
+          const x1 = at('axisValueX1'), x2 = at('axisValueX2');
+          if (!mobile) {
+            await place(.14,.57);
+            assert.equal(await at('touchPrecision').isVisible(), false);
+            assert.equal(await x1.inputValue(), '0');
+            assert.notEqual(await page.locator('[data-axis-point="x1"]').textContent(), 'Unset');
+          } else {
+            await place(.14,.57);
+            await draft.waitFor();
+            assert.equal(await at('touchAxisValueLabel').textContent(), language === 'ja' ? 'X1の値' : 'X1 value');
+            assert.equal(await draft.inputValue(), '0');
+            assert.ok(await at('touchMagnifier').evaluate(c => {
+              const p = c.getContext('2d').getImageData(c.width / 2, c.height / 2, 1, 1).data;
+              return p[3] === 255 && p[1] > p[0] && p[1] < 155;
+            }), 'the magnifier draws a visible green crosshair');
+            await draft.fill('42');
+            await at('touchPrecisionCancel').tap();
+            assert.equal(await x1.inputValue(), '0', 'cancel leaves the original value');
+            assert.equal(await draft.isVisible(), false);
+            await place(.14,.57);
+            await draft.fill(' ');
+            assert.ok(await apply.isDisabled());
+            assert.equal(await draft.getAttribute('aria-invalid'), 'true');
+            await draft.fill('-2.5');
+            assert.ok(await apply.isEnabled());
+            await page.locator('[data-nudge="1,0"]').tap();
+            assert.equal(await draft.inputValue(), '-2.5', 'nudging preserves the tick value');
+            if (width === 393 && height === 720 && files[0] === file && process.env.GD_SCREENSHOT) {
+              await page.screenshot({path: process.env.GD_SCREENSHOT});
+            }
+            await draft.press('Enter');
+            assert.equal(await x1.inputValue(), '-2.5');
+            assert.equal(await draft.isVisible(), false);
+            await place(.87,.57);
+            assert.equal(await at('touchAxisValueLabel').textContent(), language === 'ja' ? 'X2の値' : 'X2 value');
+            await draft.fill('-2.5');
+            assert.ok(await apply.isDisabled(), 'cannot repeat the tick already set on this axis');
+            await draft.fill('22.5');
+            await apply.tap();
+            assert.equal(await x2.inputValue(), '22.5');
+            // New step discards a pending calibration draft, not committed values.
+            await place(.21,.80);
+            await draft.fill('9');
+            await page.locator('[data-mobile-key="image"]').tap();
+            assert.equal(await draft.isVisible(), false);
+            assert.equal(await at('axisValueY1').inputValue(), '0');
+            await page.locator('[data-mobile-key="axis"]').tap();
+            await place(.21,.8);
+            await draft.fill('0');
+            await apply.tap();
+            await place(.21,.2);
+            await draft.fill('55');
+            await apply.tap();
+            assert.equal(await at('axisValueY2').inputValue(), '55');
+            assert.ok(await at('toExtractButton').isEnabled(), 'four placements are ready for extraction');
+            await at('toExtractButton').tap();
+            await place(.50,.48);
+            assert.ok(await at('touchPrecision').isVisible());
+            assert.equal(await draft.isVisible(), false, 'ordinary point placement does not show an axis field');
+            await apply.tap();
+            assert.ok(await at('toResultButton').isEnabled());
+            await at('undoButton').tap(); // Undo the point, then the last calibration placement.
+            await at('undoButton').tap();
+            await page.locator('[data-mobile-key="axis"]').tap();
+            assert.ok(await at('toExtractButton').isDisabled());
+            assert.equal(await at('axisValueY2').inputValue(), '50', 'undo restores the value and position together');
+          }
+          assert.deepEqual(errors, []);
+          console.log('PASS', file, width + 'x' + height, language);
+        } finally {
+          await context.close();
+        }
+      }
+    }
+  } finally {
+    await browser.close();
+  }
+}
+main().catch(error => { console.error(error); process.exitCode = 1; });

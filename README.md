@@ -56,6 +56,8 @@ The standalone build uses Windows PowerShell and the built-in `tar.exe`. Node.js
 7. Save a `.graphdigitizer.json` project whenever you want to resume later. Project files are validated before they replace current work.
 8. In **Results**, inspect review-needed points and segment boundaries, repair them if necessary, choose the target series/CSV format, check the CSV preview, and save the CSV.
 
+On a phone, tap each axis tick, fine-tune its position in the magnifier, and enter its value there before confirming. Use **Choose from files** if the image picker cannot open an image.
+
 Help and confirmation dialogs keep the background page still. On a short screen, scroll inside the dialog content to reach its end or the confirmation actions; the Close button remains at the top. Closing the dialog restores normal page scrolling. The point-precision panel remains nonmodal.
 
 ### Repair an exact point position
