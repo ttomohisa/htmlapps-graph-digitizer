@@ -15,6 +15,8 @@
 
 ## Unreleased
 
+- Keep the last note readable above the fixed mobile tabs when scrolling to the bottom.
+
 - Remove the header version badge and separate hero title, keep the app name readable on narrow screens, and shorten the Japanese and English introduction.
 - Align About this app and the desktop footer with Large Print Tiler. Keep full MIT and PDF.js licenses available offline, and hide the privacy badge and informational footer on phones.
 

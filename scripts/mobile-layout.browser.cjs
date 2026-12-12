@@ -30,6 +30,18 @@ async function checkTitle(){
   }),label+': full header title visible');
 }
 await checkTitle();
+if(width<=cfg.bp){
+  // Scroll the document to its limit, not just until the browser considers the note visible.
+  const end=await page.evaluate(()=>{
+    window.scrollTo({top:document.scrollingElement.scrollHeight,behavior:'instant'});
+    const nav=document.getElementById('appMobileBottomBar');
+    return {noteBottom:document.querySelector('[aria-labelledby="disclaimerTitle"]').firstElementChild.getBoundingClientRect().bottom,
+      navTop:nav.getBoundingClientRect().top, navBottom:nav.getBoundingClientRect().bottom, viewportBottom:innerHeight};
+  });
+  assert.ok(end.noteBottom<=end.navTop-8,label+': bottom note clears fixed navigation '+JSON.stringify(end));
+  assert.ok(Math.abs(end.navBottom-end.viewportBottom)<=1,label+': navigation stays within viewport');
+  await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+}
 if(width===320){await title.evaluate(el=>{el.style.fontSize='30px'});await checkTitle();await title.evaluate(el=>{el.style.fontSize=''})}
 
 assert.equal(await page.locator('body > footer').isVisible(),width>cfg.bp,label+': informational footer');

@@ -644,7 +644,7 @@ button:focus-visible,.axis-field input:focus-visible,.field input:focus-visible 
 @media(max-width:820px){.editor-layout {grid-template-columns:minmax(230px,290px) minmax(0,1fr);gap:10px}.control-panel{padding:15px}.preview-area{min-height:240px}}
 @media(max-width:600px){
  body.has-mobile-bottom-bar {padding-bottom:calc(76px + env(safe-area-inset-bottom))}
- .app-mobile-bottom-bar {position:fixed;z-index:80;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:6px 9px calc(6px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:rgba(255,255,255,.97);box-shadow:0 -8px 20px rgba(20,22,20,.05)}
+ .app-mobile-bottom-bar {position:fixed;z-index:80;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:6px 9px calc(6px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--surface);box-shadow:0 -8px 20px rgba(20,22,20,.05)}
  .app-mobile-bottom-item {min-height:55px;min-width:0;padding:6px 2px;display:grid;place-items:center;align-content:center;gap:3px;border:0;border-radius:12px;background:transparent;color:var(--muted);font-size:10px;font-weight:750;cursor:pointer;touch-action:manipulation}
  .app-mobile-bottom-item svg {width:20px;height:20px}.app-mobile-bottom-item span {max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
  .app-mobile-bottom-item[aria-current="page"],.app-mobile-bottom-item.is-active {background:var(--accent-soft);color:var(--accent)}
@@ -671,7 +671,7 @@ button:focus-visible,.axis-field input:focus-visible,.field input:focus-visible 
     @media (max-width: 600px) { body > footer, .local-badge { display: none; } }
 </style>
 </head>
-<body>
+<body class="has-mobile-bottom-bar">
   <div id="appAnnouncer" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div>
   <header class="app-header">
     <div class="header-inner">
