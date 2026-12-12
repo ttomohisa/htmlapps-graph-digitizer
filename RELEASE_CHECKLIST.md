@@ -1,4 +1,11 @@
-# Graph Digitizer v1.0.0 release verification record
+# Graph Digitizer release checklist
+
+- Compare the version in `app.config.json` with the latest GitHub Release. Update the changelog and rebuild the tracked `graph-digitizer.html` when the version changes.
+- Run `./scripts/check-repository.ps1` and the Node and Chromium regressions in [VERIFY_OFFLINE.md](VERIFY_OFFLINE.md). Check both standalone variants, at least one narrow viewport, and the PR preview.
+- When a version increase reaches `main`, the [release workflow](https://github.com/ttomohisa/htmlapps-graph-digitizer/actions/workflows/release.yml) validates the merge commit before creating the matching tag and GitHub Release. GitHub Pages deploys separately. An unchanged version does not trigger a release.
+- After a release, check the tag points to the tested commit and the Release contains both HTML variants, the ZIP, and `SHA256SUMS.txt`. Check the version in the deployed app under **How to use & limitations → About this app**.
+
+## Historical record: v1.0.0 preparation
 
 This record separates checks completed in the available build environment from environment-specific checks that must be performed by an operator on the target platform.
 

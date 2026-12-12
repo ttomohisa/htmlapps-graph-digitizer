@@ -69,6 +69,7 @@ async def main():
       merr=[];mnet=[];mobile.on('pageerror',lambda e:merr.append(str(e)));mobile.on('request',lambda r:mnet.append(r.url) if r.url.startswith(('http:','https:')) else None)
       await mobile.set_content((R/'dist/index.html').read_text(),wait_until='load');await mobile.locator('#sampleButton').click();await mobile.locator('[data-mobile-key="axis"]').click()
       c=mobile.locator('#graphCanvas');await c.scroll_into_view_if_needed();box=await c.bounding_box();assert box
+      await mobile.locator('[data-axis-select="x1"]').click()
       # Touch first known axis marker; precision panel should intercept commit.
       await mobile.touchscreen.tap(box['x']+box['width']*96/900,box['y']+box['height']*420/540);await mobile.wait_for_timeout(120)
       assert await mobile.locator('#touchPrecision').is_visible();before=await mobile.locator('#touchPrecisionCoords').text_content()

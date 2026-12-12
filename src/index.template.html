@@ -80,24 +80,10 @@
     .brand-name {
       margin: 0;
       font-size: 17px;
-      line-height: 1.2;
+      line-height: 1.4;
+      font-weight: 600;
       letter-spacing: .01em;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .version-badge {
-      display: inline-flex;
-      align-items: center;
-      margin-left: 7px;
-      padding: 1px 6px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      color: var(--muted);
-      background: var(--surface-muted);
-      font-size: 11px;
-      font-weight: 650;
-      vertical-align: 2px;
+      overflow-wrap: anywhere;
     }
     .brand-meta {
       margin: 2px 0 0;
@@ -107,7 +93,7 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .header-actions { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+    .header-actions { flex: 0 0 auto; margin-left: auto; display: flex; align-items: center; gap: 12px; }
     .button {
       border: 1px solid var(--line);
       background: var(--surface);
@@ -168,24 +154,17 @@
     }
     .page-intro {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
       gap: 20px;
       padding: 0 2px 18px;
     }
-    .page-intro h2 {
-      margin: 0;
-      font-size: clamp(21px, 3vw, 26px);
-      line-height: 1.3;
-      letter-spacing: -.025em;
-    }
-    .page-intro p { margin: 5px 0 0; max-width: 760px; color: var(--muted); font-size: 13px; }
+    .page-intro p { margin: 0; max-width: 760px; color: var(--muted); font-size: 13px; }
     .local-badge {
       display: inline-flex;
       align-items: center;
       gap: 7px;
       flex: 0 0 auto;
-      margin-top: 3px;
       padding: 7px 0;
       border: 0;
       border-radius: 0;
@@ -249,11 +228,30 @@
     .card p { margin: 0; color: var(--muted); font-size: 12px; }
     details { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow: hidden; box-shadow: var(--shadow-sm); }
     summary { cursor: pointer; padding: 14px 16px; font-weight: 720; }
-    .build-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 0 16px 16px; }
-    .build-item { padding: 11px; border-radius: 10px; background: var(--surface-muted); }
-    .build-item span { display: block; color: var(--muted); font-size: 10px; }
-    .build-item strong { display: block; overflow-wrap: anywhere; font-size: 12px; }
-    footer { width: min(1390px, 100%); margin: 0 auto; padding: 0 clamp(14px, 2.8vw, 30px) 34px; color: var(--muted); font-size: 12px; }
+    .build-details { border:0;border-radius:0;background:transparent;box-shadow:none; margin-top:22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line); }
+    .build-details>summary { display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 2px;cursor:pointer;list-style:none;font-size:14px;font-weight:650;color:var(--text); }
+    .build-details>summary::-webkit-details-marker { display:none; }
+    .build-details>summary:hover { color:var(--accent); }
+    .about-icon { width:19px;height:19px;flex:0 0 auto;color:var(--accent); }
+    .about-chevron { width:16px;height:16px;flex:0 0 auto;margin-left:auto;color:var(--muted); }
+    .build-details[open] .about-chevron { transform:rotate(180deg); }
+    .about-list { margin:0;padding:0 2px 10px; }
+    .about-row { display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);align-items:baseline;gap:8px 14px;padding:11px 0; }
+    .about-row+.about-row { border-top:1px solid var(--line); }
+    .about-row dt { color:var(--muted);font-size:12px; }
+    .about-row dd { margin:0;min-width:0;overflow-wrap:anywhere;text-align:right;font-size:13px;font-weight:550; }
+    .about-row dd#buildVersion { font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums; }
+    .about-row dd#builtAt { font-size:12px;font-variant-numeric:tabular-nums; }
+    .license-details { border:0;border-radius:0;background:transparent;box-shadow:none; border-top:1px solid var(--line); }
+    .license-details>summary { min-height:44px;padding:12px 2px;color:var(--accent);cursor:pointer;font-size:12px;font-weight:600; }
+    .license-text, .dialog-body .license-text { margin:0 0 14px;padding:0 2px;color:var(--muted);font-family:inherit;font-size:12px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere; }
+    footer { width:min(1390px,100%);margin:0 auto;padding:0 clamp(14px,2.8vw,30px) 32px;color:var(--muted);font-size:12px; }
+    .footer-inner { display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;border-top:1px solid var(--line);padding-top:12px; }
+    .footer-meta { display:flex;align-items:center;gap:8px; }
+    .footer-link { display:inline-flex;align-items:center;gap:5px;color:inherit;text-decoration:none; }
+    .footer-link:hover { text-decoration:underline; }
+    .footer-link:focus-visible { outline:3px solid var(--focus);outline-offset:3px; }
+    .footer-link svg { width:15px;height:15px; }
     /* Reusable toast / Undo component. Canonical source: components/toast.html */
     .app-toast {
       position: fixed; right: 18px; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 60;
@@ -409,11 +407,8 @@
     code { padding: 1px 5px; border-radius: 5px; background: var(--surface-muted); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em; }
     .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
     @media (max-width: 820px) {
-      .page-intro { align-items: stretch; flex-direction: column; gap: 10px; }
-      .local-badge { align-self: flex-start; }
       .workspace-head, .section-head { align-items: stretch; flex-direction: column; }
       .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .build-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 520px) {
       :root { --header-height: 58px; }
@@ -645,17 +640,65 @@
 .result-chart-head strong{color:var(--text);font-size:12px}
 #resultChart{display:block;width:100%;height:160px;border-radius:7px;background:#fbfcfa}
 button:focus-visible,.axis-field input:focus-visible,.field input:focus-visible {outline:2px solid var(--focus);outline-offset:2px}
-@media(min-width:601px){.control-panel.is-results-mode{max-height:calc(100vh - 120px);overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}}
+@media(min-width:601px){
+ .workflow-head{align-items:center;margin-bottom:14px;gap:8px 14px}
+ .workflow-head .step-nav{margin:0}
+ .workflow-head #workStatus:empty{display:none}
+ #imagePage > .hint,.input-source-group > .control-group-label,#cropModeButton:disabled,#toAxisButton:disabled{display:none}
+ #imagePage .input-source-group{padding:0;border:0;background:none;margin:12px 0 8px}
+ #projectOpenButton,#sampleButton{min-height:40px;border-color:transparent;background:transparent;color:var(--accent)}
+ #projectOpenButton:hover,#sampleButton:hover{background:var(--accent-soft)}
+ #previewPanel:has(#dropPrompt:not([hidden])) .view-toolbar{display:none}
+ #previewPanel:has(#dropPrompt:not([hidden])) .preview-area{min-height:300px}
+ #dropPrompt{width:min(340px,100%);border:1px dashed var(--line-strong);border-radius:13px;background:var(--surface);padding:24px 14px;gap:6px}
+ .is-drop-target #dropPrompt{border-color:var(--accent);background:var(--accent-soft)}
+ #dropPrompt svg{width:32px;height:32px}
+ .axis-field input,#toExtractButton,#graphCanvas{scroll-margin-top:calc(var(--header-height) + 14px)}
+ .axis-field:has(input:focus){border-color:var(--accent);background:var(--accent-soft)}
+ .axis-field input:focus{border-color:var(--accent);background:#f7fcfa}
+ .axis-list:has(input:focus) .axis-field.active:not(:focus-within){border-color:var(--line);background:transparent}
+ .axis-list:has(input:focus) .axis-field.active:not(:focus-within) button{border-color:var(--line);color:var(--text)}
+ #axisStatus:not(.is-error){position:absolute;width:1px;height:1px;padding:0;margin:-1px;border:0;clip-path:inset(50%);overflow:hidden}
+ .control-panel.is-results-mode{max-height:calc(100dvh - 120px);overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+}
+@media(min-width:821px){
+ .axis-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .axis-field{grid-template-columns:minmax(0,1fr);gap:5px;padding:7px}
+ .axis-field button{min-height:36px}
+}
+@media(min-width:901px) and (min-height:720px){
+ #previewPanel:has(#previewCanvasWrap:not([hidden])){position:sticky;top:calc(var(--header-height) + 12px)}
+}
 @media(max-width:820px){.editor-layout {grid-template-columns:minmax(230px,290px) minmax(0,1fr);gap:10px}.control-panel{padding:15px}.preview-area{min-height:240px}}
 @media(max-width:600px){
  body.has-mobile-bottom-bar {padding-bottom:calc(76px + env(safe-area-inset-bottom))}
- .app-mobile-bottom-bar {position:fixed;z-index:80;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:6px 9px calc(6px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:rgba(255,255,255,.97);box-shadow:0 -8px 20px rgba(20,22,20,.05)}
+ .app-mobile-bottom-bar {position:fixed;z-index:80;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:6px 9px calc(6px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--surface);box-shadow:0 -8px 20px rgba(20,22,20,.05)}
  .app-mobile-bottom-item {min-height:55px;min-width:0;padding:6px 2px;display:grid;place-items:center;align-content:center;gap:3px;border:0;border-radius:12px;background:transparent;color:var(--muted);font-size:10px;font-weight:750;cursor:pointer;touch-action:manipulation}
  .app-mobile-bottom-item svg {width:20px;height:20px}.app-mobile-bottom-item span {max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
  .app-mobile-bottom-item[aria-current="page"],.app-mobile-bottom-item.is-active {background:var(--accent-soft);color:var(--accent)}
  .app-mobile-bottom-item:disabled {opacity:.34;cursor:default;background:transparent}
  body.has-mobile-page-tabs .app-mobile-page:not(.is-mobile-active){display:none!important}
- .main {padding:14px 11px 24px}.page-intro{padding-bottom:12px}.page-intro h2{font-size:19px}.page-intro p{font-size:12px}.local-badge{font-size:10px;padding:5px 8px}
+ .main {padding:14px 11px 24px}.page-intro{padding-bottom:12px}.page-intro p{font-size:12px}
+ /* Skip the empty desktop drop target; keep the real image and PDF previews. */
+ #previewPanel:has(#dropPrompt:not([hidden])),.desktop-input-hint,#imagePage > .hint,.input-source-group > .control-group-label{display:none}
+ #imagePage .input-source-group{padding:0;border:0;background:none;margin:12px 0 8px}
+ #imagePage .input-source-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #imagePage .input-source-button{min-height:48px;min-width:0;gap:6px;padding:8px}
+ #projectOpenButton,#sampleButton{min-height:44px;border-color:transparent;background:transparent;color:var(--accent);padding-block:5px}
+ #projectOpenButton:hover,#sampleButton:hover{background:var(--accent-soft)}
+ #imagePage .file-fallback-button{margin-top:0}
+ .touch-precision.is-axis-draft{bottom:max(calc(78px + env(safe-area-inset-bottom)),var(--axis-viewport-offset,0px));max-height:max(0px,min(calc(100dvh - 110px - env(safe-area-inset-bottom)),calc(var(--axis-viewport-height,100dvh) - 14px)))}
+ .is-axis-draft .touch-precision-head{grid-template-columns:76px minmax(0,1fr)}
+ .is-axis-draft #touchMagnifier{width:76px;height:76px}
+ .is-axis-draft [data-i18n="precisionHint"]{display:none}
+ .is-axis-draft .touch-nudge{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:none;gap:5px}
+ .is-axis-draft .touch-nudge button{grid-row:1;min-height:44px;min-width:0}
+ .is-axis-draft .touch-nudge .left{grid-column:1}.is-axis-draft .touch-nudge .up{grid-column:2}.is-axis-draft .touch-nudge .down{grid-column:3}.is-axis-draft .touch-nudge .right{grid-column:4}
+ .touch-axis-field{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 9px;align-items:center;margin:8px 0}
+ .touch-axis-field label{font-size:12px;font-weight:720}
+ .touch-axis-field input{width:100%;min-width:0;min-height:40px;border:1px solid var(--line-strong);border-radius:8px;padding:5px 9px;background:var(--surface);font-size:16px}
+ .touch-axis-field input[aria-invalid="true"]{border-color:var(--danger)}
+ .touch-axis-field .field-note{grid-column:1/-1;color:var(--danger)}
  .workflow-head {display:none}.step-nav {display:none}.editor-layout {display:flex;flex-direction:column;gap:10px}
  .preview-panel {order:0;width:100%}.control-panel {order:1;width:100%;padding:15px}
  .preview-area{padding:9px;min-height:180px;max-height:51vh;overflow:auto}.preview-canvas-wrap{max-height:48vh;align-items:center;overflow:auto}
@@ -673,13 +716,10 @@ button:focus-visible,.axis-field input:focus-visible,.field input:focus-visible 
     @media (prefers-reduced-motion: reduce) {
       *,*::before,*::after { scroll-behavior:auto!important; transition-duration:.001ms!important; animation-duration:.001ms!important; animation-iteration-count:1!important; }
     }
-    @media (max-width: 600px) { body > footer { display: none; } }
-    #helpDialog .help-build { margin-top: 18px; color: var(--muted); font-size: 11px; box-shadow: none; }
-    #helpDialog .help-build summary { padding: 10px 12px; font: inherit; }
-    #helpDialog .help-build .build-item strong { font-size: 11px; font-weight: 400; }
+    @media (max-width: 600px) { body > footer, .local-badge { display: none; } }
 </style>
 </head>
-<body>
+<body class="has-mobile-bottom-bar">
   <div id="appAnnouncer" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div>
   <header class="app-header">
     <div class="header-inner">
@@ -688,8 +728,8 @@ button:focus-visible,.axis-field input:focus-visible,.field input:focus-visible 
           <img id="appBrandIcon" src="__APP_ICON_DATA_URI__" alt="">
         </div>
         <div class="brand-copy">
-          <p class="brand-name"><span id="brandName">Graph Digitizer</span><span class="version-badge" id="versionBadge">v1.0.2</span></p>
-          <p class="brand-meta" data-i18n="brandMeta">グラフ画像をXYデータに・軸校正＆自動追跡</p>
+          <h1 class="brand-name" id="brandName">Graph Digitizer</h1>
+          <p class="brand-meta" data-i18n="brandMeta">軸校正・自動追跡</p>
         </div>
       </div>
       <div class="header-actions">
@@ -702,26 +742,26 @@ button:focus-visible,.axis-field input:focus-visible,.field input:focus-visible 
   </header>
 
   <main class="main">
-    <section class="page-intro" aria-labelledby="heroTitle">
-      <div>
-        <h2 id="heroTitle" data-i18n="introTitle">グラフ画像から数値データを取り出す</h2>
-        <p data-i18n="lead">画像の目盛りを4点で合わせ、曲線上の点をクリックしてCSVに保存します。</p>
-      </div>
+    <div class="page-intro">
+      <p data-i18n="lead">グラフ画像やPDFからXY座標を読み取り、CSVに保存できます。</p>
       <div class="local-badge">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.6 2.8 8 7 10 4.2-2 7-5.4 7-10V6z"/><path d="m9 12 2 2 4-5"/></svg>
         <span data-i18n="localBadge">完全ローカル処理</span>
       </div>
-    </section>
+    </div>
 
     <!-- APP:BEGIN Graph Digitizer workbench -->
-    <section class="workflow" aria-label="Graph Digitizer workbench">
-      <div class="workflow-head"><div><h2 id="workspaceTitle" data-i18n="workspaceTitle">XYグラフの数値化</h2><p data-i18n="workspaceBody">画像を読み込み、4点で軸を設定して点を追加します。</p></div><span class="preview-metrics" id="workStatus" role="status" aria-live="polite"></span></div>
+    <section class="workflow" aria-labelledby="workspaceTitle">
+      <h2 class="visually-hidden" id="workspaceTitle" data-i18n="workspaceTitle">XYグラフの数値化</h2>
+      <div class="workflow-head">
       <nav class="step-nav" aria-label="Workflow" id="stepNavigation">
         <button type="button" data-step="image" aria-current="step"><span class="step-index">1</span><span data-i18n="tabImage">画像</span></button>
         <button type="button" data-step="axis" disabled><span class="step-index">2</span><span data-i18n="tabAxis">軸</span></button>
         <button type="button" data-step="extract" disabled><span class="step-index">3</span><span data-i18n="tabExtract">抽出</span></button>
         <button type="button" data-step="results" disabled><span class="step-index">4</span><span data-i18n="tabResults">結果</span></button>
       </nav>
+        <span class="preview-metrics" id="workStatus" role="status" aria-live="polite"></span>
+      </div>
       <div class="editor-layout">
         <section class="preview-panel" id="previewPanel" aria-labelledby="previewTitle">
           <div class="preview-head"><div><h3 id="previewTitle" data-i18n="previewTitle">グラフのプレビュー</h3><span class="preview-metrics" id="imageMeta"></span></div>
@@ -735,8 +775,8 @@ button:focus-visible,.axis-field input:focus-visible,.field input:focus-visible 
             </div></div>
           <div class="preview-area" id="previewArea">
             <div class="drop-prompt" id="dropPrompt">
-              <svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="9" width="50" height="46" rx="6"/><path d="M18 43h31M18 35l8-8 8 6 9-14"/><circle cx="44" cy="19" r="3"/></svg>
-              <strong data-i18n="emptyTitle">グラフ画像またはPDFを追加</strong><p data-i18n="emptyBody">PNG・JPEG・WebP・PDFを選択またはドロップ。画像は貼り付けにも対応</p>
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+              <strong data-i18n="emptyTitle">ファイルをドロップ</strong><p data-i18n="emptyBody">画像・PDF・作業ファイル</p>
 
             </div>
             <div class="preview-canvas-wrap" id="previewCanvasWrap" hidden><canvas id="graphCanvas" tabindex="0" role="img" aria-label="Graph image with calibration and extracted point overlays" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Shift+ArrowLeft Shift+ArrowRight Shift+ArrowUp Shift+ArrowDown" data-mode="view"></canvas></div>
@@ -751,7 +791,7 @@ button:focus-visible,.axis-field input:focus-visible,.field input:focus-visible 
             <input id="pdfInput" type="file" accept="application/pdf,.pdf" hidden aria-label="Choose PDF file">
             <input id="projectInput" type="file" accept=".graphdigitizer.json,application/json" hidden aria-label="Choose Graph Digitizer project file">
             <input id="fileFallbackInput" type="file" hidden aria-label="Choose from files">
-            <div class="control-group">
+            <div class="control-group input-source-group">
               <span class="control-group-label" data-i18n="inputActionsLabel">入力</span>
               <div class="input-source-grid">
                 <button type="button" id="chooseImageButton" class="button primary input-source-button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9" r="1.5"/><path d="m5 17 4.5-4.5 3 3 2.5-2.5 4 4"/></svg><span data-i18n="chooseImage">画像を選択</span></button>
@@ -775,7 +815,7 @@ button:focus-visible,.axis-field input:focus-visible,.field input:focus-visible 
               <div class="pdf-actions"><button class="button" type="button" id="pdfCropButton" data-i18n="pdfCrop">範囲を指定</button><button class="button primary" type="button" id="pdfUseButton" data-i18n="pdfUse">このページを使う</button><button class="button" type="button" id="pdfCancelButton" data-i18n="pdfCancel">PDFを閉じる</button></div>
               <div class="info-block" id="pdfStatus" role="status" aria-live="polite"></div>
             </div>
-            <p class="inline-note" data-i18n="pasteHint">ドラッグ＆ドロップ、Ctrl/⌘ + Vでも追加できます。</p>
+            <p class="inline-note desktop-input-hint" data-i18n="pasteHint">ドラッグ＆ドロップ、Ctrl/⌘ + Vでも追加できます。</p>
             <div class="info-block" id="imageStatus" role="status" aria-live="polite"></div><div class="info-block" id="resourceStatus" role="status" aria-live="polite"></div>
             <div class="crop-actions"><button class="button" type="button" id="cropModeButton" data-i18n="cropStart" disabled>画像を切り抜く</button><button class="button primary" type="button" id="cropApplyButton" data-i18n="cropApply" hidden>切り抜きを確定</button><button class="button" type="button" id="cropCancelButton" data-i18n="cancel" hidden>キャンセル</button></div>
             <div class="row-actions"><button type="button" class="button" id="replaceButton" data-i18n="replaceImage" hidden>画像を交換</button><button type="button" class="button danger" id="resetButton" data-i18n="reset" hidden>作業をリセット</button></div>
@@ -902,10 +942,15 @@ button:focus-visible,.axis-field input:focus-visible,.field input:focus-visible 
       <div class="touch-precision" id="touchPrecision" hidden role="dialog" aria-modal="false" aria-labelledby="touchPrecisionTitle">
         <div class="touch-precision-head"><canvas id="touchMagnifier" width="216" height="216" aria-hidden="true"></canvas><div><strong id="touchPrecisionTitle" data-i18n="precisionTitle">位置を微調整</strong><output id="touchPrecisionCoords">—</output><span class="field-note" data-i18n="precisionHint">矢印で1画像pxずつ調整して確定します。</span></div></div>
         <div class="touch-nudge" aria-label="Position nudge">
-          <button class="button up" type="button" data-nudge="0,-1" data-i18n-aria-label="nudgeUp" aria-label="上へ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>
           <button class="button left" type="button" data-nudge="-1,0" data-i18n-aria-label="nudgeLeft" aria-label="左へ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
-          <button class="button right" type="button" data-nudge="1,0" data-i18n-aria-label="nudgeRight" aria-label="右へ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+          <button class="button up" type="button" data-nudge="0,-1" data-i18n-aria-label="nudgeUp" aria-label="上へ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>
           <button class="button down" type="button" data-nudge="0,1" data-i18n-aria-label="nudgeDown" aria-label="下へ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <button class="button right" type="button" data-nudge="1,0" data-i18n-aria-label="nudgeRight" aria-label="右へ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+        </div>
+        <div class="touch-axis-field" id="touchAxisField" hidden>
+          <label id="touchAxisValueLabel" for="touchAxisValue">X1の値</label>
+          <input id="touchAxisValue" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" maxlength="80" aria-describedby="touchAxisValueError">
+          <span class="field-note" id="touchAxisValueError" aria-live="polite" hidden></span>
         </div>
         <div class="point-coordinate-fields" id="pointCoordinateFields" hidden>
           <div class="point-coordinate-field"><label for="pointEditPx" data-i18n="pointEditX">画像 X (px)</label><input id="pointEditPx" type="number" inputmode="decimal" min="0" step="any" aria-describedby="pointEditPxRange pointEditPxError"><span class="field-note" id="pointEditPxRange"></span><span class="point-coordinate-error" id="pointEditPxError" role="status" hidden></span></div>
@@ -923,7 +968,7 @@ button:focus-visible,.axis-field input:focus-visible,.field input:focus-visible 
 
   </main>
 
-  <footer><span id="footerName">Graph Digitizer</span> · MIT License · <span data-i18n="footer">グラフの読み取りはブラウザー内で完結</span></footer>
+  <footer><div class="footer-inner"><div class="footer-meta"><span id="footerVersion">v1.0.2</span><span aria-hidden="true">·</span><span>MIT License</span></div><a class="footer-link" href="https://github.com/ttomohisa/htmlapps-graph-digitizer" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03A9.6 9.6 0 0 1 12 6.82a9.6 9.6 0 0 1 2.5.34c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>GitHub</a></div></footer>
   <div class="app-toast" id="appToast" role="status" aria-live="polite" aria-atomic="true" data-tone="default">
     <span class="app-toast-message" id="appToastMessage"></span>
     <button class="app-toast-action" id="appToastAction" type="button" hidden></button>
@@ -976,14 +1021,249 @@ button:focus-visible,.axis-field input:focus-visible,.field input:focus-visible 
       </ul>
       <p class="dialog-note" data-i18n="helpOffline">単一HTMLとして保存し、オフラインで利用できます。</p>
       <!-- APP:HELP:END -->
-      <details class="help-build">
-        <summary data-i18n="buildInfo">Build information</summary>
-        <div class="build-grid">
-          <div class="build-item"><span data-i18n="appVersion">App version</span><strong id="buildVersion">—</strong></div>
-          <div class="build-item"><span data-i18n="builtAt">Built at</span><strong id="builtAt">—</strong></div>
-          <div class="build-item"><span data-i18n="dependencies">Embedded dependencies</span><strong id="dependencyCount">0</strong></div>
-        </div>
-      </details>
+        <details class="build-details">
+          <summary>
+            <svg class="about-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".8" fill="currentColor" stroke="none"/></svg>
+            <span data-i18n="buildInfo">アプリ情報</span>
+            <svg class="about-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <dl class="about-list">
+            <div class="about-row"><dt data-i18n="appVersion">バージョン</dt><dd id="buildVersion">—</dd></div>
+            <div class="about-row"><dt data-i18n="appLicense">ライセンス</dt><dd>MIT License</dd></div>
+            <div class="about-row"><dt data-i18n="builtAt">生成日時</dt><dd id="builtAt">—</dd></div>
+          </dl>
+          <details class="license-details">
+            <summary data-i18n="licenseTextTitle">ライセンス全文</summary>
+            <pre class="license-text" id="appLicenseText">MIT License
+
+Copyright (c) 2026 ttomohisa
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre>
+          </details>
+          <details class="license-details">
+            <summary data-i18n="thirdPartyTitle">使用ライブラリ・ライセンス</summary>
+            <dl class="about-list"><div class="about-row"><dt>PDF.js (pdfjs-dist)</dt><dd><span id="pdfjsVersion"></span>Apache License 2.0</dd></div></dl>
+            <p class="license-text" data-i18n="pdfjsLicensePurpose">PDFのページを読み込み、画像に変換するために使っています。</p>
+            <pre class="license-text" id="pdfjsLicenseText">
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.</pre>
+          </details>
+        </details>
     </div>
   </dialog>
 
@@ -1248,13 +1528,12 @@ button:focus-visible,.axis-field input:focus-visible,.field input:focus-visible 
 
       const translations = {
         ja: {
-          brandMeta: 'グラフ画像をXYデータに・軸校正＆自動追跡',
-          introTitle: 'グラフ画像から数値データを取り出す',
-          lead: '画像の目盛りを4点で合わせ、曲線をクリックまたは自動追跡してCSVに保存します。',
+          brandMeta: '軸校正・自動追跡',
+          lead: 'グラフ画像やPDFからXY座標を読み取り、CSVに保存できます。',
           localBadge: '完全ローカル処理',
-          workspaceTitle: 'XYグラフの数値化', workspaceBody: '画像 → 軸の設定 → 点の抽出 → CSV保存',
+          workspaceTitle: 'XYグラフの数値化',
           tabImage:'画像', tabAxis:'軸', tabExtract:'抽出', tabResults:'結果',
-          previewTitle:'グラフのプレビュー', emptyTitle:'ここへファイルをドロップ',emptyBody:'画像・PDF・作業ファイルをドロップできます。画像は貼り付けにも対応',
+          previewTitle:'グラフのプレビュー', emptyTitle:'ファイルをドロップ',emptyBody:'画像・PDF・作業ファイル',
           emptyHint:'ファイルは外部に送信されません。',chooseImage:'画像を選択',fileFallback:'ファイルから選択',choosePdf:'PDFを選択',imageTitle:'1. 画像 / PDFを追加',
           imageHint:'画像またはPDFのページからXYグラフを読み込みます。', sample:'サンプルで試す',
           projectTitle:'作業ファイル',projectLead:'画像・軸設定・系列・抽出点を1つのファイルに保存して、あとから再開できます。',openProject:'作業ファイルを開く',saveProject:'作業ファイルを保存',
@@ -1262,7 +1541,7 @@ button:focus-visible,.axis-field input:focus-visible,.field input:focus-visible 
           projectSaveStarted:'{filename} のダウンロードを開始しました。',projectSaveError:'作業ファイルを作成できませんでした。画像や端末の空きメモリを確認してください。',projectSaveTooLarge:'作業ファイルが96 MiBを超えるため保存できません。作業画像を切り抜くか縮小してください。',projectSaveNeedsImage:'保存する作業画像がありません。',
           projectTypeError:'Graph Digitizerの作業ファイル（.graphdigitizer.json）を選択してください。',projectTooLarge:'作業ファイルが96 MiBを超えています。読み込めません。',projectReadError:'作業ファイルを読み込めませんでした。ファイルが壊れているか、形式が正しくありません。現在の作業は保持しています。',projectUnsupported:'この作業ファイルは新しい形式で保存されています。このバージョンでは開けません。現在の作業は保持しています。',projectInvalidImage:'作業ファイル内の画像を復元できませんでした。現在の作業は保持しています。',
           projectLoadConfirmTitle:'保存した作業を開きますか？',projectLoadConfirmBody:'現在の未保存の作業は置き換わります。必要なら先に作業ファイルを保存してください。',projectLoadedToast:'作業を復元しました。',projectStatusUnsaved:'未保存',projectSizeLimit:'作業ファイルは96 MiBまで。元PDF全体は保存せず、選んだ作業画像だけを含めます。',
-          pasteHint:'画像・PDF・作業ファイルはドラッグ＆ドロップ、画像はCtrl / ⌘ + Vの貼り付けにも対応します。',replaceImage:'画像を交換',
+          pasteHint:'画像は Ctrl / ⌘ + V でも追加できます。',replaceImage:'画像を交換',
           reset:'作業をリセット', sizeLimit:'画像：20 MiB／1600万画素まで。PDF：80 MiBまで。作業は自動保存されません。続きから再開する場合は作業ファイルを保存してください。',
           nextAxis:'次へ：軸を設定',axisTitle:'2. 軸を設定',axisHint:'X軸とY軸にある目盛りを各2か所クリックし、目盛りの数値を入力します。',
           axisLimit:'線形／log10を軸ごとに選べます。わずかに回転した直線XY軸にも対応し、数値を変更しても抽出点の画像位置は保持します。',xAxisScale:'X軸の種類',yAxisScale:'Y軸の種類',scaleLinear:'線形',scaleLog10:'log10',
@@ -1278,8 +1557,8 @@ button:focus-visible,.axis-field input:focus-visible,.field input:focus-visible 
           copySpreadsheet:'表計算用にコピー',spreadsheetHint:'選択中の系列・形式をタブ区切りでコピーし、ExcelやGoogle Sheetsへ貼り付けます。',spreadsheetCopied:'表計算用の全行をコピーしました。',spreadsheetCopyFailed:'自動コピーできませんでした。選択済みの全行を手動でコピーしてください。',spreadsheetFallbackTitle:'表計算用テキスト（全行）',selectSpreadsheet:'全行を選択',helpSpreadsheet:'「表計算用にコピー」は選択中の系列・形式・行順で全行をタブ区切りにします。系列名の改行・タブ・制御文字は空白に、数式や引用符で始まる名前は先頭にアポストロフィを付けます。貼付先によってはアポストロフィが表示され、数値解釈も地域設定に依存します。元の系列名・CSVは変更しません。コピー不可なら表示された全行を手動コピーできます。',
           download:'CSVを保存',backExtract:'抽出に戻る',
           helpTitle:'使い方と注意事項',close:'閉じる',helpBasicsTitle:'基本操作',
-          helpStep1:'画像またはPDFを追加します。PDFはページを選んで必要な範囲を作業画像として切り出せます。',
-          helpStep2:'画像上でX1→X2→Y1→Y2をクリックし、各目盛りの数値と線形／log10を設定します。異なる目盛りをできるだけ離して選ぶと設定しやすくなります。',
+          helpStep1:'画像またはPDFを追加します。PDFはページを選んで必要な範囲を作業画像として切り出せます。「サンプルで試す」では、軸は設定済みです。',
+          helpStep2:'X軸とY軸で、数値がわかる目盛りを2つずつ選びます。PCは目盛りをクリックして値を入力し、Enterで次へ。スマホはルーペで位置と値を合わせます。',
           helpStep3:'「抽出」で曲線を手動クリックするか自動追跡します。自動結果はプレビューしてから系列へ反映し、必要な点を修正してCSVを保存します。',
           helpPrivacyTitle:'プライバシー',helpPrivacyBody:'読み込んだ画像・PDF・数値、作業ファイルの内容はこのブラウザー内だけで処理します。実行時に入力データをサーバーへアップロードしません。PDF.jsも単一HTML内に含めています。',
           helpNotesTitle:'できること・できないこと',helpNoteStorage:'作業は自動保存されません。編集を続ける場合は、ページを閉じる前に作業ファイルを保存してください。CSVは数値の再利用用、作業ファイルは編集再開用です。',
@@ -1287,8 +1566,8 @@ button:focus-visible,.axis-field input:focus-visible,.field input:focus-visible 
           helpNoteTemplate:'抽出値は画像の位置とユーザーが設定した目盛りに基づく推定値です。元の測定精度は保証できません。',
           helpOffline:'配布用HTMLはオフラインで開けます。対応ブラウザー：Chrome / Edge。',
 
-          buildInfo:'ビルド情報',appVersion:'アプリのバージョン',builtAt:'ビルド日時',dependencies:'内包ライブラリ',
-          footer:'グラフの読み取りはブラウザー内で完結',disclaimerTitle:'抽出値について',disclaimerBody:'画像から推定した値です。元の測定精度は保証できません。',
+          buildInfo:'アプリ情報',appVersion:'バージョン',appLicense:'ライセンス',builtAt:'生成日時',licenseTextTitle:'ライセンス全文',thirdPartyTitle:'使用ライブラリ・ライセンス',pdfjsLicensePurpose:'PDFのページを読み込み、画像に変換するために使っています。',
+          disclaimerTitle:'抽出値について',disclaimerBody:'画像から推定した値です。元の測定精度は保証できません。',
           confirmTitle:'変更を確認', confirmAction:'続ける',cancel:'キャンセル',
           resetTitle:'作業をリセットしますか？',resetBody:'画像、校正点、抽出点をすべて破棄します。この操作は元に戻せません。未保存なら、必要に応じて先に作業ファイルを保存してください。',
           replaceTitle:'画像を置き換えますか？',replaceBody:'現在の画像、軸の設定、抽出点が失われます。未保存なら、必要に応じて先に作業ファイルを保存してください。',
@@ -1296,7 +1575,7 @@ button:focus-visible,.axis-field input:focus-visible,.field input:focus-visible 
           imageTypeError:'PNG・JPEG・WebPの画像を選択してください。',imageSizeError:'画像サイズが20 MiBを超えています。小さい画像を選んでください。',
           imagePixelsError:'画像が1600万画素を超えています。事前に切り抜きや縮小をしてください。',
           imageReadError:'画像を読み込めませんでした。形式やファイルの破損を確認してください。現在の作業は保持しています。',imageMemoryError:'画像の展開に必要なメモリを確保できませんでした。画像を縮小するか、他のタブを閉じてからもう一度試してください。現在の作業は保持しています。',imageMemoryWarning:'この画像は大きいため、この端末では自動追跡や作業保存が重くなる可能性があります。必要なら先にグラフ部分を切り抜いてください。',
-          imageMissing:'まず画像を追加してください。',axisNext:'次に {axis} の目盛りを画像上でクリックしてください。',
+          imageMissing:'まず画像を追加してください。',axisNext:'次に {axis} の目盛りを画像上でクリックしてください。',desktopAxisValueHint:'{axis}の値を入力して Enter。',
           axisDone:'校正が完了しました。曲線をクリックして点を追加できます。',
           axisInvalid:'4つの目盛りの位置と数値を確認してください。',
           axisSameValue:'{axis}の2点には異なる数値を入力してください。',
@@ -1312,7 +1591,7 @@ button:focus-visible,.axis-field input:focus-visible,.field input:focus-visible 
           pointOutside:'座標は画像の範囲内の数値を入力してください。',
           saveStarted:'{filename}（{count}点）のダウンロードを開始しました。',
           saveError:'CSVを準備できませんでした。校正点と抽出点を確認してください。',
-          sampleName:'サンプルグラフ',dragHere:'ここに画像をドロップしてください。',
+          sampleName:'サンプルグラフ',sampleReady:'軸は設定済みです。グラフから点を選べます。',dragHere:'ここに画像をドロップしてください。',
           axisPreview:'点を配置するとここに画像座標が表示されます。',imagePreviewHint:'ドラッグで移動、ホイールで拡大縮小できます。',resultOverlayHint:'元画像上の抽出点と一覧の数値を照らし合わせてください。',
           statusEmpty:'画像未設定',statusCalibrating:'軸を設定中',statusReady:'抽出できます',statusPoints:'{count}点',
           selectPoint:'点を選択',pointPosition:'画像位置',
@@ -1336,16 +1615,16 @@ button:focus-visible,.axis-field input:focus-visible,.field input:focus-visible 
           traceConfigChanged:'追跡設定が変わったため、プレビューを破棄しました。',traceRangeAuto:'軸の範囲',traceRangeCustom:'{w} × {h}px',traceStartNone:'未指定',traceReviewPending:'{count}点は確認が必要です。オレンジの輪の点を確認・修正してください。',
           helpAutoTrace:'自動追跡は選択した色に近い画素と曲線の連続性を使います。グリッド線、交差、破線、低画質画像では誤認識や欠損が起こるため、プレビューを確認して手動修正してください。',
           pdfTitle:'PDFからグラフを切り出す',pdfLead:'ページを選び、必要なら範囲をドラッグしてから作業画像にします。',pdfPrev:'前のページ',pdfNext:'次のページ',pdfPage:'{page} / {count} ページ',pdfCrop:'範囲を指定',pdfCropAgain:'範囲を選び直す',pdfUse:'このページを使う',pdfUseCrop:'選択範囲を使う',pdfCancel:'PDFを閉じる',pdfLoading:'PDFを読み込んでいます…',pdfRendering:'{page}ページ目を描画しています…',pdfReady:'{count}ページのPDFを読み込みました。使うページを選んでください。',pdfCropHint:'PDFページ上で使うグラフ範囲をドラッグしてください。',pdfCropSet:'切り抜く範囲を指定しました。',pdfPassword:'パスワードで保護されたPDFはこのバージョンでは開けません。現在の作業は保持しています。',pdfTooLarge:'PDFが80 MiBを超えています。小さいPDFを選んでください。',pdfReadError:'PDFを開けませんでした。ファイルが破損しているか、対応していないPDFの可能性があります。現在の作業は保持しています。',pdfRenderError:'このPDFページを描画できませんでした。別のページを選ぶかPDFを確認してください。',pdfUseConfirmTitle:'PDFページを作業画像にしますか？',pdfUseConfirmBody:'現在の画像・軸設定・抽出点は置き換わります。PDF自体は外部に送信されません。',pdfApplied:'PDFの{page}ページ目を作業画像にしました。次は軸を設定してください。',pdfFullPage:'ページ全体',pdfSelection:'選択範囲 {w} × {h}px',
-          precisionTitle:'位置を微調整',precisionHint:'矢印で1画像pxずつ調整して確定します。',precisionApply:'この位置に置く',nudgeUp:'上へ1px',nudgeDown:'下へ1px',nudgeLeft:'左へ1px',nudgeRight:'右へ1px',precisionAxis:'{axis} の位置を確認してください。',precisionPoint:'抽出点の位置を確認してください。',
+          precisionAxisValue:'{axis}の値',precisionAxisApply:'確定',precisionAxisNumber:'目盛りの数値を入力してください。',precisionAxisPositive:'対数軸では0より大きい値を入力してください。',precisionAxisDistinct:'同じ軸に設定済みの値とは違う値を入力してください。',
+          precisionTitle:'位置を微調整',precisionHint:'矢印で1画像pxずつ調整して確定します。',precisionApply:'この位置に置く',nudgeUp:'上へ1px',nudgeDown:'下へ1px',nudgeLeft:'左へ1px',nudgeRight:'右へ1px',precisionAxis:'{axis}の位置',precisionPoint:'抽出点の位置を確認してください。',
         },
         en: {
-          brandMeta:'Graph image to XY data · Calibrate & auto-trace',
-          introTitle:'Extract numerical data from graph images',
-          lead:'Calibrate four axis ticks, click points manually or auto-trace the curve, and export a CSV file.',
+          brandMeta:'Axis calibration · Auto-tracing',
+          lead:'Read XY values from graph images or PDFs and save them as CSV.',
           localBadge:'Fully local processing',
-          workspaceTitle:'Digitize an XY graph',workspaceBody:'Image → calibrate axes → pick points → save CSV',
+          workspaceTitle:'Digitize an XY graph',
           tabImage:'Image',tabAxis:'Axes',tabExtract:'Extract',tabResults:'Results',
-          previewTitle:'Graph preview',emptyTitle:'Drop a file here',emptyBody:'Drop an image, PDF, or project file. Images can also be pasted.',
+          previewTitle:'Graph preview',emptyTitle:'Drop a file here',emptyBody:'Image, PDF, or project file',
           emptyHint:'Your file is not sent to a server.',chooseImage:'Choose image',fileFallback:'Choose from files',choosePdf:'Choose PDF',imageTitle:'1. Add image / PDF',
           imageHint:'Load an XY graph from an image or a PDF page.',sample:'Try sample',
           projectTitle:'Project file',projectLead:'Save the working image, calibration, series, and extracted points in one file so you can resume later.',openProject:'Open project file',saveProject:'Save project file',
@@ -1353,7 +1632,7 @@ button:focus-visible,.axis-field input:focus-visible,.field input:focus-visible 
           projectSaveStarted:'Started downloading {filename}.',projectSaveError:'Could not create the project file. Check the working image and available memory.',projectSaveTooLarge:'The project would exceed 96 MiB. Crop or reduce the working image before saving.',projectSaveNeedsImage:'There is no working image to save.',
           projectTypeError:'Choose a Graph Digitizer project file (.graphdigitizer.json).',projectTooLarge:'This project file is over 96 MiB and cannot be opened.',projectReadError:'Could not open this project file. It may be damaged or invalid. Your current work is unchanged.',projectUnsupported:'This project uses a newer file format that this version cannot open. Your current work is unchanged.',projectInvalidImage:'The working image inside this project could not be restored. Your current work is unchanged.',
           projectLoadConfirmTitle:'Open this saved project?',projectLoadConfirmBody:'Your current unsaved work will be replaced. Save a project file first if you need to keep it.',projectLoadedToast:'Project restored.',projectStatusUnsaved:'Unsaved',projectSizeLimit:'Project files up to 96 MiB are supported. Only the selected working image is saved; the original PDF is not included.',
-          pasteHint:'Drag and drop images, PDFs, or project files; images can also be pasted with Ctrl / ⌘ + V.',replaceImage:'Replace image',
+          pasteHint:'Paste an image with Ctrl / ⌘ + V.',replaceImage:'Replace image',
           reset:'Reset work',sizeLimit:'Image: up to 20 MiB / 16 megapixels. PDF: up to 80 MiB. Work is not autosaved; save a project file if you want to resume later.',
           nextAxis:'Next: calibrate axes',axisTitle:'2. Calibrate axes',axisHint:'Click two known tick marks on each axis and enter their values.',
           axisLimit:'Choose linear or log10 independently for X and Y. Slightly rotated straight XY axes are supported, and changing values keeps picked image positions.',xAxisScale:'X axis scale',yAxisScale:'Y axis scale',scaleLinear:'Linear',scaleLog10:'log10',
@@ -1369,8 +1648,8 @@ button:focus-visible,.axis-field input:focus-visible,.field input:focus-visible 
           copySpreadsheet:'Copy for spreadsheet',spreadsheetHint:'Copy the selected series and format as tab-separated text, then paste into Excel or Google Sheets.',spreadsheetCopied:'All spreadsheet rows copied.',spreadsheetCopyFailed:'Automatic copy was unavailable. Manually copy the selected full text.',spreadsheetFallbackTitle:'Spreadsheet text (all rows)',selectSpreadsheet:'Select all rows',helpSpreadsheet:'Copy for spreadsheet copies all rows in the selected series, format, and order as TSV. Tabs, line breaks, and control characters in series names become spaces; names starting with formula markers or quotes receive an apostrophe prefix. Some paste targets display that apostrophe; numeric interpretation depends on locale. Original series names and CSV are unchanged. If clipboard access fails, select and copy the full text shown.',
           download:'Save CSV',backExtract:'Back to extract',
           helpTitle:'How to use & limitations',close:'Close',helpBasicsTitle:'Basic steps',
-          helpStep1:'Add an image or PDF. For a PDF, choose a page and optionally crop the graph area before using it as the working image.',
-          helpStep2:'Click X1, X2, Y1, and Y2, enter each tick value, and choose linear or log10 for each axis. Well-separated known ticks improve calibration.',
+          helpStep1:'Add an image or PDF. For a PDF, choose a page and crop the graph if needed. Try sample opens a graph with its axes already set.',
+          helpStep2:'Choose two ticks on each axis. On a computer, click a tick, type its value, and press Enter. On a phone, set the position and value in the magnifier.',
           helpStep3:'In Extract, click the curve manually or use auto-trace. Preview automatic results before applying them, then fix points as needed and save CSV.',
           helpPrivacyTitle:'Privacy',helpPrivacyBody:'Images, PDFs, values, and project data are processed in your browser. Input data is not uploaded at runtime, and PDF.js is embedded in the standalone HTML.',
           helpNotesTitle:'What it can and cannot do',helpNoteStorage:'Work is not autosaved. Save a project file before closing the page if you want to continue editing later. CSV is for reusing values; project files are for resuming edits.',
@@ -1378,8 +1657,8 @@ button:focus-visible,.axis-field input:focus-visible,.field input:focus-visible 
           helpNoteTemplate:'The numerical output is an estimate derived from image locations and your calibration. Original measurement accuracy cannot be guaranteed.',
           helpOffline:'The standalone HTML can be opened offline. Target browsers: Chrome / Edge.',
 
-          buildInfo:'Build information',appVersion:'App version',builtAt:'Built at',dependencies:'Embedded libraries',
-          footer:'Graph digitizing stays in the browser',disclaimerTitle:'About extracted values',disclaimerBody:'Values are estimates based on an image; original measurement accuracy cannot be guaranteed.',
+          buildInfo:'About this app',appVersion:'Version',appLicense:'License',builtAt:'Built at',licenseTextTitle:'Full license text',thirdPartyTitle:'Third-party library & license',pdfjsLicensePurpose:'PDF.js renders PDF pages as images.',
+          disclaimerTitle:'About extracted values',disclaimerBody:'Values are estimates based on an image; original measurement accuracy cannot be guaranteed.',
           confirmTitle:'Confirm change',confirmAction:'Continue',cancel:'Cancel',
           resetTitle:'Reset this work?',resetBody:'The image, calibration and all points will be lost. This cannot be undone. Save a project file first if you need to keep unsaved work.',
           replaceTitle:'Replace the current image?',replaceBody:'This discards your image, calibration, and extracted points. Save a project file first if you need to keep unsaved work.',
@@ -1387,7 +1666,7 @@ button:focus-visible,.axis-field input:focus-visible,.field input:focus-visible 
           imageTypeError:'Choose a PNG, JPEG, or WebP image.',imageSizeError:'The image is over 20 MiB. Choose a smaller one.',
           imagePixelsError:'The image exceeds 16 megapixels. Crop or resize it before importing.',
           imageReadError:'Could not decode this image. Check the file type or integrity. Your current work is unchanged.',imageMemoryError:'There was not enough memory to decode this image. Reduce the image size or close other tabs, then try again. Your current work is unchanged.',imageMemoryWarning:'This is a large image for this device. Auto-tracing and project saving may be slower; crop to the graph area first if needed.',
-          imageMissing:'Add an image first.',axisNext:'Click the {axis} tick on the graph image.',
+          imageMissing:'Add an image first.',axisNext:'Click the {axis} tick on the graph image.',desktopAxisValueHint:'Enter the value for {axis}, then press Enter.',
           axisDone:'Calibration is complete. You can now pick points on the curve.',
           axisInvalid:'Check all four tick positions and numerical values.',
           axisSameValue:'Enter two different numerical values for {axis}.',
@@ -1403,7 +1682,7 @@ button:focus-visible,.axis-field input:focus-visible,.field input:focus-visible 
           pointOutside:'Enter numeric coordinates inside the image boundaries.',
           saveStarted:'Started downloading {filename} ({count} points).',
           saveError:'Could not prepare the CSV. Check calibration and the extracted points.',
-          sampleName:'Sample graph',dragHere:'Drop the image here.',
+          sampleName:'Sample graph',sampleReady:'The axes are set. Pick a point on the graph to try it.',dragHere:'Drop the image here.',
           axisPreview:'Placed ticks will show their image coordinates here.',imagePreviewHint:'Drag to pan and use the mouse wheel to zoom.',resultOverlayHint:'Compare the highlighted points with the extracted values.',
           statusEmpty:'No image',statusCalibrating:'Calibrating axes',statusReady:'Ready to extract',statusPoints:'{count} points',
           selectPoint:'Select point',pointPosition:'Image position',
@@ -1427,7 +1706,8 @@ button:focus-visible,.axis-field input:focus-visible,.field input:focus-visible 
           traceConfigChanged:'The trace preview was discarded because trace settings changed.',traceRangeAuto:'Axis area',traceRangeCustom:'{w} × {h}px',traceStartNone:'Not set',traceReviewPending:'{count} points need review. Check or adjust points with an orange ring.',
           helpAutoTrace:'Auto-trace uses pixels close to the selected color plus curve continuity. Grid lines, crossings, dashed curves, and low-quality images can cause mistakes or gaps, so review the overlay and correct points manually.',
           pdfTitle:'Crop a graph from a PDF',pdfLead:'Choose a page, optionally drag a crop area, then use it as the working image.',pdfPrev:'Previous page',pdfNext:'Next page',pdfPage:'Page {page} / {count}',pdfCrop:'Select area',pdfCropAgain:'Reselect area',pdfUse:'Use this page',pdfUseCrop:'Use selected area',pdfCancel:'Close PDF',pdfLoading:'Opening PDF…',pdfRendering:'Rendering page {page}…',pdfReady:'PDF loaded ({count} pages). Choose the page you want to use.',pdfCropHint:'Drag over the graph area you want to use from this PDF page.',pdfCropSet:'Crop area selected.',pdfPassword:'Password-protected PDFs cannot be opened in this version. Your current work is unchanged.',pdfTooLarge:'This PDF is over 80 MiB. Choose a smaller file.',pdfReadError:'Could not open this PDF. It may be damaged or unsupported. Your current work is unchanged.',pdfRenderError:'Could not render this PDF page. Try another page or check the PDF.',pdfUseConfirmTitle:'Use this PDF page as the working image?',pdfUseConfirmBody:'This replaces the current image, calibration, and extracted points. The PDF is not uploaded.',pdfApplied:'Using PDF page {page} as the working image. Calibrate the axes next.',pdfFullPage:'Full page',pdfSelection:'Selection {w} × {h}px',
-          precisionTitle:'Refine position',precisionHint:'Nudge by 1 image pixel, then confirm.',precisionApply:'Place here',nudgeUp:'Up 1 px',nudgeDown:'Down 1 px',nudgeLeft:'Left 1 px',nudgeRight:'Right 1 px',precisionAxis:'Check the position for {axis}.',precisionPoint:'Check the extracted point position.',
+          precisionAxisValue:'{axis} value',precisionAxisApply:'Confirm',precisionAxisNumber:'Enter a tick value.',precisionAxisPositive:'Enter a value greater than zero for a logarithmic axis.',precisionAxisDistinct:'Enter a different value from the other tick on this axis.',
+          precisionTitle:'Refine position',precisionHint:'Nudge by 1 image pixel, then confirm.',precisionApply:'Place here',nudgeUp:'Up 1 px',nudgeDown:'Down 1 px',nudgeLeft:'Left 1 px',nudgeRight:'Right 1 px',precisionAxis:'Position of {axis}',precisionPoint:'Check the extracted point position.',
         }
       };
       const storageKeys = { language: `${APP_CONFIG.slug}:language` };
@@ -2111,6 +2391,7 @@ button:focus-visible,.axis-field input:focus-visible,.field input:focus-visible 
       }
       function goStep(step) {
         if (!allowedStep(step)) return;
+        if (step!=='axis'&&touchDraft?.mode==='axis')clearTouchDraft();
         state.step = step;
         $('.control-panel')?.classList.toggle('is-results-mode',step==='results');
         for (const pane of document.querySelectorAll('.step-pane')) {
@@ -2126,6 +2407,13 @@ button:focus-visible,.axis-field input:focus-visible,.field input:focus-visible 
         if (window.matchMedia('(max-width:600px)').matches) {
           $('#previewPanel').scrollIntoView({block:'start',behavior:'instant'});
         }
+      }
+      function axisCanvasHint(validation,includeFocused=true) {
+        const entry=includeFocused?document.activeElement?.dataset.axisInput:null;
+        if(entry&&matchMedia('(min-width:601px)').matches)return format('desktopAxisValueHint',{axis:entry.toUpperCase()});
+        const pending=state.currentAxis||nextAxis();
+        if(pending)return format('axisNext',{axis:pending.toUpperCase()});
+        return validation.ok?translate('axisDone'):format(validation.reason,{axis:validation.axis});
       }
       function render() {
         if(touchDraft?.mode==='editPoint'&&!isPointEditDraftCurrent())clearTouchDraft();
@@ -2197,7 +2485,7 @@ button:focus-visible,.axis-field input:focus-visible,.field input:focus-visible 
         const workText=!state.image ? translate('statusEmpty') : !validation.ok ? translate('statusCalibrating') : state.points.length ? format('statusPoints',{count:state.points.length}) : translate('statusReady');
         $('#workStatus').textContent=state.image&&state.dirty?`${workText} · ${translate('projectStatusUnsaved')}`:workText;
         const projectStatus=$('#projectStatus');projectStatus.textContent=state.projectLoading?translate('projectLoading'):!state.image?translate('projectEmpty'):state.dirty?translate('projectUnsaved'):format('projectSaved',{filename:state.projectFileName||safeProjectFilename()});projectStatus.classList.toggle('is-warning',!!state.image&&state.dirty);projectStatus.classList.toggle('is-success',!!state.image&&!state.dirty);
-        $('#canvasHint').textContent = pdfActive ? (pdfState.cropMode?translate('pdfCropHint'):pdfStatusText()) : state.view.cropMode?translate('cropHint'):state.trace.colorPickMode?translate('tracePickColorHint'):state.trace.rangeMode?translate('traceRangeHint'):state.trace.startMode?translate('traceStartHint'):!state.image ? translate('emptyHint') : state.step === 'axis' ? (validation.ok ? translate('axisDone') : format('axisNext',{axis:(state.currentAxis || nextAxis() || 'x1').toUpperCase()})) : state.step === 'extract' ? (state.trace.preview?.mode==='marker'?translate('traceMarkerDeleteHint'):translate('extractHint')) : state.step === 'results'?translate('resultOverlayHint'):translate('imagePreviewHint');
+        $('#canvasHint').textContent = pdfActive ? (pdfState.cropMode?translate('pdfCropHint'):pdfStatusText()) : state.view.cropMode?translate('cropHint'):state.trace.colorPickMode?translate('tracePickColorHint'):state.trace.rangeMode?translate('traceRangeHint'):state.trace.startMode?translate('traceStartHint'):!state.image ? translate('emptyHint') : state.step === 'axis' ? axisCanvasHint(validation) : state.step === 'extract' ? (state.trace.preview?.mode==='marker'?translate('traceMarkerDeleteHint'):translate('extractHint')) : state.step === 'results'?translate('resultOverlayHint'):translate('imagePreviewHint');
         $('#graphCanvas').dataset.mode=state.view.cropMode?'crop':state.trace.rangeMode?'trace-range':state.trace.colorPickMode?'trace-color':state.trace.startMode?'trace-start':pointerAction?.kind==='pan'&&pointerAction?.moved?'drag':state.step==='axis'||state.step==='extract'?'edit':'view';
         renderRows(validation);renderReview(validation);renderCsvPreview(validation);
         drawResultChart(validation);
@@ -2365,7 +2653,7 @@ button:focus-visible,.axis-field input:focus-visible,.field input:focus-visible 
       }
       function renderPdfControls(){const active=pdfState.phase!=='empty';$('#pdfCard').hidden=!active;$('#pdfStageWrap').hidden=!active;const status=$('#pdfStatus');status.textContent=pdfStatusText();status.classList.toggle('is-error',pdfState.phase==='error');const pdfBusy=pdfState.phase==='loading'||pdfState.phase==='rendering';$('#pdfProgressRow').hidden=!pdfBusy;const progress=$('#pdfProgress');if(pdfState.phase==='loading'){progress.value=pdfState.progress||0;}else{progress.removeAttribute('value');}$('#pdfProgressText').textContent=pdfState.phase==='loading'?`${Math.round(pdfState.progress||0)}%`:pdfState.phase==='rendering'?translate('pdfRendering'):'';$('#pdfMeta').textContent=active?`${pdfState.name}${pdfState.pageCount?` · ${pdfState.pageCount}p`:''}`:'—';$('#pdfRenderMeta').textContent=pdfState.pageCanvas?`${pdfState.pageCanvas.width} × ${pdfState.pageCanvas.height}px`:'';$('#pdfPrevButton').disabled=!pdfState.document||pdfState.pageNumber<=1||pdfState.phase==='rendering';$('#pdfNextButton').disabled=!pdfState.document||pdfState.pageNumber>=pdfState.pageCount||pdfState.phase==='rendering';$('#pdfPageSelect').disabled=!pdfState.document||pdfState.phase==='rendering';$('#pdfCropButton').disabled=!pdfState.pageCanvas||pdfState.phase==='rendering';$('#pdfUseButton').disabled=!pdfState.pageCanvas||pdfState.phase==='rendering';$('#pdfCropButton').textContent=translate(pdfState.crop?'pdfCropAgain':'pdfCrop');$('#pdfUseButton').textContent=translate(pdfState.crop?'pdfUseCrop':'pdfUse');if(pdfState.pageCount)$('#pdfPageSelect').value=String(pdfState.pageNumber);if(active)requestAnimationFrame(renderPdfCanvas);}
       function renderApp(){render();renderPdfControls();}
-      function updateTouchMagnifier(){if(!touchDraft||!state.image)return;const canvas=$('#touchMagnifier'),ctx=canvas.getContext('2d');const d=canvas.width,source=28,x=Math.max(0,Math.min(state.imageWidth-source,touchDraft.point.px-source/2)),y=Math.max(0,Math.min(state.imageHeight-source,touchDraft.point.py-source/2));ctx.imageSmoothingEnabled=false;ctx.clearRect(0,0,d,d);ctx.drawImage(state.image,x,y,source,source,0,0,d,d);ctx.strokeStyle='#16624f';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(d/2,0);ctx.lineTo(d/2,d);ctx.moveTo(0,d/2);ctx.lineTo(d,d/2);ctx.stroke();$('#touchPrecisionCoords').textContent=`${touchDraft.point.px.toFixed(1)}, ${touchDraft.point.py.toFixed(1)} px`;$('#touchPrecisionTitle').textContent=touchDraft.mode==='axis'?format('precisionAxis',{axis:touchDraft.axis.toUpperCase()}):translate(touchDraft.mode==='editPoint'?'precisionEditPoint':'precisionPoint');}
+      function updateTouchMagnifier(){if(!touchDraft||!state.image)return;const canvas=$('#touchMagnifier'),ctx=canvas.getContext('2d');const d=canvas.width,source=28,x=Math.max(0,Math.min(state.imageWidth-source,touchDraft.point.px-source/2)),y=Math.max(0,Math.min(state.imageHeight-source,touchDraft.point.py-source/2));ctx.imageSmoothingEnabled=false;ctx.clearRect(0,0,d,d);ctx.drawImage(state.image,x,y,source,source,0,0,d,d);ctx.strokeStyle='#16624f';ctx.lineWidth=touchDraft.mode==='axis'?4:2;ctx.beginPath();ctx.moveTo(d/2,0);ctx.lineTo(d/2,d);ctx.moveTo(0,d/2);ctx.lineTo(d,d/2);ctx.stroke();$('#touchPrecisionCoords').textContent=`${touchDraft.point.px.toFixed(1)}, ${touchDraft.point.py.toFixed(1)} px`;$('#touchPrecisionTitle').textContent=touchDraft.mode==='axis'?format('precisionAxis',{axis:touchDraft.axis.toUpperCase()}):translate(touchDraft.mode==='editPoint'?'precisionEditPoint':'precisionPoint');}
       function isPointEditDraftCurrent(){
         if(touchDraft?.mode!=='editPoint')return false;
         const point=state.points.find(item=>item.id===touchDraft.id);
@@ -2397,18 +2685,80 @@ button:focus-visible,.axis-field input:focus-visible,.field input:focus-visible 
         if(valid){touchDraft.point=next;updateTouchMagnifier();}
         return valid;
       }
+      function updateAxisDraftViewport(){
+        if(touchDraft?.mode!=='axis')return;
+        const viewport=window.visualViewport;
+        if(!viewport)return;
+        const panel=$('#touchPrecision');
+        // A mobile keyboard can shrink only the visual viewport, not the fixed layout viewport.
+        panel.style.setProperty('--axis-viewport-offset',`${Math.max(0,window.innerHeight-viewport.height-viewport.offsetTop)}px`);
+        panel.style.setProperty('--axis-viewport-height',`${viewport.height}px`);
+      }
+      function updateTouchAxisValue(){
+        if(touchDraft?.mode!=='axis')return false;
+        const {axis,generation}=touchDraft;
+        if(state.step!=='axis'||generation!==state.generation||!state.image){clearTouchDraft();return false;}
+        const input=$('#touchAxisValue'),value=input.value.trim(),number=Number(value);
+        const direction=axis[0],other=direction+(axis[1]==='1'?'2':'1');
+        let errorKey='';
+        if(!value||!Number.isFinite(number))errorKey='precisionAxisNumber';
+        else if(state.scales[direction]==='log10'&&number<=0)errorKey='precisionAxisPositive';
+        else if(state.calibration[direction][other[1]==='1'?'p1':'p2']&&state.values[other].trim()&&number===Number(state.values[other]))errorKey='precisionAxisDistinct';
+        const error=$('#touchAxisValueError');
+        error.textContent=errorKey?translate(errorKey):'';error.hidden=!errorKey;
+        input.setAttribute('aria-invalid',String(!!errorKey));$('#touchPrecisionApply').disabled=!!errorKey;
+        return !errorKey;
+      }
+      function localizeTouchAxis(){
+        $('#touchAxisValueLabel').textContent=format('precisionAxisValue',{axis:touchDraft.axis.toUpperCase()});
+        $('#touchPrecisionApply').textContent=translate('precisionAxisApply');
+        updateTouchAxisValue();
+      }
       function showTouchDraft(point,mode,axis=null,id=null){
         touchDraft={point:{px:point.px,py:point.py},mode,axis,id};
         if(mode==='editPoint')Object.assign(touchDraft,{target:point,original:JSON.stringify(point),generation:state.generation});
         const panel=$('#touchPrecision');panel.classList.toggle('is-explicit-edit',mode==='editPoint');panel.hidden=false;
-        syncPointCoordinateFields();updateTouchMagnifier();
+        syncPointCoordinateFields();
+        const axisDraft=mode==='axis';
+        $('#touchAxisField').hidden=!axisDraft;
+        panel.classList.toggle('is-axis-draft',axisDraft);
+        panel.scrollTop=0;
+        if(axisDraft){
+          touchDraft.generation=state.generation;
+          $('#touchAxisValue').value=state.values[axis];
+          localizeTouchAxis();updateAxisDraftViewport();
+        } else $('#touchPrecisionApply').textContent=translate('precisionApply');
+        updateTouchMagnifier();
       }
-      function clearTouchDraft(){touchDraft=null;const panel=$('#touchPrecision');if(panel){panel.hidden=true;panel.classList.remove('is-explicit-edit');}}
+      function clearTouchDraft(){
+        const wasAxis=touchDraft?.mode==='axis';
+        touchDraft=null;const panel=$('#touchPrecision');
+        if(panel){
+          panel.hidden=true;panel.classList.remove('is-explicit-edit');
+          if(wasAxis){
+            panel.classList.remove('is-axis-draft');
+            panel.style.removeProperty('--axis-viewport-offset');panel.style.removeProperty('--axis-viewport-height');
+            $('#touchAxisField').hidden=true;
+          }
+        }
+      }
       function applyTouchDraft(){
         if(!touchDraft)return;
         if(touchDraft.mode==='editPoint'&&!updatePointCoordinateDraft())return;
-        const draft=touchDraft;clearTouchDraft();
-        if(draft.mode==='axis'){recordHistory();state.calibration[draft.axis[0]][draft.axis[1]==='1'?'p1':'p2']=draft.point;if(state.trace.range?.kind==='axis')state.trace.range=null;clearTracePreview();state.currentAxis=nextAxis();render();}
+        if(touchDraft.mode==='axis'&&!updateTouchAxisValue())return;
+        const draft=touchDraft;
+        const tickValue=draft.mode==='axis'?$('#touchAxisValue').value.trim():null;
+        clearTouchDraft();
+        if(draft.mode==='axis'){
+          recordHistory();
+          state.calibration[draft.axis[0]][draft.axis[1]==='1'?'p1':'p2']=draft.point;
+          state.values[draft.axis]=tickValue;
+          const input=document.querySelector(`[data-axis-input="${draft.axis}"]`);
+          input.value=tickValue;delete input.dataset.undoOrigin;delete input.dataset.undoDirty;
+          if(state.trace.range?.kind==='axis')state.trace.range=null;
+          clearTracePreview();state.currentAxis=nextAxis();render();
+          $('#graphCanvas').focus({preventScroll:true});
+        }
         else if(draft.mode==='point')addManualPoint(draft.point.px,draft.point.py);
         else if(draft.mode==='editPoint'){
           const point=draft.target;
@@ -2423,7 +2773,9 @@ button:focus-visible,.axis-field input:focus-visible,.field input:focus-visible 
         if(touchDraft.mode==='editPoint'&&!updatePointCoordinateDraft())return;
         touchDraft.point.px=Math.max(0,Math.min(state.imageWidth,touchDraft.point.px+dx));
         touchDraft.point.py=Math.max(0,Math.min(state.imageHeight,touchDraft.point.py+dy));
-        syncPointCoordinateFields();updateTouchMagnifier();
+        if(touchDraft.mode==='axis')updateTouchAxisValue();
+        else syncPointCoordinateFields();
+        updateTouchMagnifier();
       }
 
       // GD:PROJECT:BEGIN
@@ -2541,11 +2893,16 @@ button:focus-visible,.axis-field input:focus-visible,.field input:focus-visible 
         for (const axis of AXES) document.querySelector(`[data-axis-input="${axis}"]`).value=state.values[axis];
         $('#xAxisScale').value='linear';$('#yAxisScale').value='linear';
       }
-      function setImage(source, name, width, height) {
+      function setImage(source, name, width, height, sample=null) {
         clearSession();state.image=source;state.imageWidth=width;state.imageHeight=height;
         state.sourceName=name.slice(0,240);state.phase='ready';state.dirty=true;state.projectFileName='';state.resourceWarning=(width*height>=LARGE_IMAGE_PIXELS && Number(navigator.deviceMemory||0)>0 && Number(navigator.deviceMemory)<=LOW_MEMORY_GB)?'imageMemoryWarning':'';
-        $('#outputFilename').value='graph-data';$('#csvFormat').value='standard';$('#csvSeriesTarget').value='all';goStep('axis');
-        showToast(translate('imageReady'),{tone:'success'});
+        $('#outputFilename').value='graph-data';$('#csvFormat').value='standard';$('#csvSeriesTarget').value='all';
+        if(sample){
+          state.calibration=sample.calibration;state.values=sample.values;state.currentAxis=null;
+          for(const axis of AXES)document.querySelector(`[data-axis-input="${axis}"]`).value=state.values[axis];
+        }
+        goStep(sample?'extract':'axis');
+        showToast(translate(sample?'sampleReady':'imageReady'),{tone:'success'});
       }
       async function confirmReplace() {
         if (!state.image) return true;
@@ -2590,28 +2947,36 @@ button:focus-visible,.axis-field input:focus-visible,.field input:focus-visible 
         }
       }
       function generateSample() {
-        const canvas=document.createElement('canvas'); canvas.width=900;canvas.height=540;
-        const ctx=canvas.getContext('2d');ctx.fillStyle='#ffffff';ctx.fillRect(0,0,900,540);
+        const canvas=document.createElement('canvas');canvas.width=900;canvas.height=540;
+        const left=96,right=770,top=85,bottom=420,xMax=100,yMax=50;
+        const px=x=>left+(right-left)*x/xMax,py=y=>bottom-(bottom-top)*y/yMax;
+        const ctx=canvas.getContext('2d');ctx.fillStyle='#ffffff';ctx.fillRect(0,0,canvas.width,canvas.height);
         ctx.font='18px system-ui';ctx.fillStyle='#253a34';ctx.fillText('Example / サンプル: XY curve',94,50);
         ctx.strokeStyle='#e1e7e3';ctx.lineWidth=1;
-        for (let index=0;index<=5;index++) {const xx=96+index*134.8;ctx.beginPath();ctx.moveTo(xx,85);ctx.lineTo(xx,420);ctx.stroke();}
-        for (let index=0;index<=5;index++) {const yy=420-index*67;ctx.beginPath();ctx.moveTo(96,yy);ctx.lineTo(770,yy);ctx.stroke();}
-        ctx.strokeStyle='#283d35';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(96,85);ctx.lineTo(96,420);ctx.lineTo(770,420);ctx.stroke();
+        for(let i=0;i<=5;i++){const x=px(xMax*i/5);ctx.beginPath();ctx.moveTo(x,top);ctx.lineTo(x,bottom);ctx.stroke();}
+        for(let i=0;i<=5;i++){const y=py(yMax*i/5);ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(right,y);ctx.stroke();}
+        ctx.strokeStyle='#283d35';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(left,top);ctx.lineTo(left,bottom);ctx.lineTo(right,bottom);ctx.stroke();
         ctx.fillStyle='#253a34';ctx.font='15px system-ui';ctx.textAlign='center';
-        for(let i=0;i<=5;i++){ctx.fillText(String(i*20),96+i*134.8,449);ctx.textAlign='right';ctx.fillText(String(i*10),78,425-i*67);ctx.textAlign='center';}
-        ctx.textAlign='center';ctx.fillText('X',435,490);ctx.fillText('Y',40,260);
+        for(let i=0;i<=5;i++){
+          const x=xMax*i/5,y=yMax*i/5;
+          ctx.fillText(String(x),px(x),449);ctx.textAlign='right';ctx.fillText(String(y),78,py(y)+5);ctx.textAlign='center';
+        }
+        ctx.fillText('X',435,490);ctx.fillText('Y',40,260);
         ctx.strokeStyle='#16624f';ctx.lineWidth=4;ctx.lineJoin='round';ctx.beginPath();
-        for(let i=0;i<=100;i++) {
-          const xx=96+i*6.74;
-          const y=6+34*(i/100)+5*Math.sin(i/10);
-          const yy=420-y*6.7;
-          if(i===0)ctx.moveTo(xx,yy);else ctx.lineTo(xx,yy);
-        }ctx.stroke();return canvas;
+        for(let i=0;i<=100;i++){
+          const x=px(xMax*i/100),y=py(6+34*i/100+5*Math.sin(i/10));
+          if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+        }
+        ctx.stroke();
+        // The sample's four calibration points are the same endpoints drawn above.
+        const calibration={x:{p1:{px:left,py:bottom},p2:{px:right,py:bottom}},y:{p1:{px:left,py:bottom},p2:{px:left,py:top}}};
+        return {canvas,calibration,values:{x1:'0',x2:String(xMax),y1:'0',y2:String(yMax)}};
       }
       async function useSample() {
         if (!(await confirmReplace())) return;
-        ++state.generation;
-        const source=generateSample();setImage(source,translate('sampleName'),source.width,source.height);
+        ++state.generation;closePdfStage({render:false});
+        const sample=generateSample(),{canvas}=sample;
+        setImage(canvas,translate('sampleName'),canvas.width,canvas.height,sample);
       }
       function canvasCssSize() {
         if (!state.image) return {width:0,height:0};
@@ -2713,6 +3078,12 @@ button:focus-visible,.axis-field input:focus-visible,.field input:focus-visible 
         if (px<0||py<0||px>state.imageWidth||py>state.imageHeight)return null;
         return {px,py};
       }
+      function focusDesktopAxisControl(control) {
+        control.focus({preventScroll:true});
+        const headerBottom=$('.app-header').getBoundingClientRect().bottom;
+        const box=control.getBoundingClientRect();
+        if(box.top<headerBottom || box.bottom>window.innerHeight)control.scrollIntoView({block:'nearest',behavior:'instant'});
+      }
       function onCanvasClick(event) {
         if(!state.image || state.view.cropMode || state.trace.rangeMode || spaceHeld || skipClick){skipClick=false;return;}
         const point=imagePointFromEvent(event);if(!point)return;
@@ -2736,6 +3107,10 @@ button:focus-visible,.axis-field input:focus-visible,.field input:focus-visible 
           // Once all four markers exist, a new canvas click must not silently move the last marker.
           // The user can explicitly select a marker to re-calibrate it.
           state.currentAxis=nextAxis();render();
+          if(matchMedia('(min-width:601px)').matches){
+            const input=document.querySelector(`[data-axis-input="${axis}"]`);
+            focusDesktopAxisControl(input);input.select();
+          }
         } else if(state.step==='extract' && currentCalibration().ok) {
           const near=findNearestPoint(event,11);
           if(near) {state.selectedId=near.id;state.activeSeriesId=near.seriesId;renderSeriesList();render();return;}
@@ -2786,8 +3161,8 @@ button:focus-visible,.axis-field input:focus-visible,.field input:focus-visible 
         $('#languageButton').title=$('#languageButton').getAttribute('aria-label');
         document.title=APP_CONFIG.name;
         $('#brandName').textContent=APP_CONFIG.name;
-        $('#footerName').textContent=APP_CONFIG.name;
         if(touchDraft?.mode==='editPoint')updatePointCoordinateDraft();
+        if(touchDraft?.mode==='axis'){localizeTouchAxis();updateTouchMagnifier();}
         renderSeriesList();render();
       }
       function findNearestPoint(event,radius=12){const box=$('#graphCanvas').getBoundingClientRect();
@@ -2895,15 +3270,29 @@ button:focus-visible,.axis-field input:focus-visible,.field input:focus-visible 
       });
       document.querySelectorAll('[data-step]').forEach(button=>button.addEventListener('click',()=>goStep(button.dataset.step)));
       document.querySelectorAll('[data-axis-select]').forEach(button=>button.addEventListener('click',()=>{
+        if(touchDraft?.mode==='axis')clearTouchDraft();
         state.currentAxis=button.dataset.axisSelect;render();$('#graphCanvas').focus({preventScroll:true});
       }));
       document.querySelectorAll('[data-axis-input]').forEach(input=>{
-        input.addEventListener('focus',()=>{input.dataset.undoOrigin=state.values[input.dataset.axisInput];input.dataset.undoDirty=state.dirty?'1':'0';});
+        input.addEventListener('focus',()=>{
+          input.dataset.undoOrigin=state.values[input.dataset.axisInput];input.dataset.undoDirty=state.dirty?'1':'0';
+          if(state.step==='axis'&&matchMedia('(min-width:601px)').matches)$('#canvasHint').textContent=axisCanvasHint(currentCalibration());
+        });
+        input.addEventListener('blur',()=>{
+          if(state.step==='axis'&&matchMedia('(min-width:601px)').matches)$('#canvasHint').textContent=axisCanvasHint(currentCalibration(),false);
+        });
         input.addEventListener('change',()=>{if(input.dataset.undoOrigin!==undefined&&input.value!==input.dataset.undoOrigin){
           const previous=snapshot();previous.values[input.dataset.axisInput]=input.dataset.undoOrigin;previous.dirty=input.dataset.undoDirty==='1';recordHistory(previous);
         }delete input.dataset.undoOrigin;delete input.dataset.undoDirty;});
         input.addEventListener('input',()=>{
-        state.values[input.dataset.axisInput]=input.value;markDirty();render();
+          state.values[input.dataset.axisInput]=input.value;markDirty();render();
+        });
+        input.addEventListener('keydown',event=>{
+          if(event.key!=='Enter'||event.isComposing||event.keyCode===229||!matchMedia('(min-width:601px)').matches)return;
+          event.preventDefault();
+          if(state.step!=='axis')return;
+          if(nextAxis())focusDesktopAxisControl($('#graphCanvas'));
+          else if(currentCalibration().ok)focusDesktopAxisControl($('#toExtractButton'));
         });
       });
       for(const [selector,axis] of [['#xAxisScale','x'],['#yAxisScale','y']]){
@@ -2949,7 +3338,24 @@ button:focus-visible,.axis-field input:focus-visible,.field input:focus-visible 
       // GD:POINT-EDIT:LISTENERS:BEGIN
       for(const id of ['pointEditPx','pointEditPy'])$(`#${id}`).addEventListener('input',updatePointCoordinateDraft);
       // GD:POINT-EDIT:LISTENERS:END
-      $('#touchPrecisionApply').addEventListener('click',applyTouchDraft);$('#touchPrecisionCancel').addEventListener('click',clearTouchDraft);
+      $('#touchAxisValue').addEventListener('input',updateTouchAxisValue);
+      $('#touchAxisValue').addEventListener('keydown',event=>{
+        if(event.key!=='Enter'||event.isComposing||event.keyCode===229)return;
+        event.preventDefault();applyTouchDraft();
+      });
+      window.visualViewport?.addEventListener('resize',updateAxisDraftViewport);
+      window.visualViewport?.addEventListener('scroll',updateAxisDraftViewport);
+      $('#touchPrecisionApply').addEventListener('click',applyTouchDraft);
+      function cancelTouchPrecision(){
+        const wasAxis=touchDraft?.mode==='axis';clearTouchDraft();
+        if(wasAxis)$('#graphCanvas').focus({preventScroll:true});
+      }
+      $('#touchPrecisionCancel').addEventListener('click',cancelTouchPrecision);
+      $('#touchPrecision').addEventListener('keydown',event=>{
+        if(event.key==='Escape'&&!event.isComposing&&touchDraft?.mode==='axis'){
+          event.preventDefault();cancelTouchPrecision();
+        }
+      });
       document.querySelectorAll('[data-nudge]').forEach(button=>button.addEventListener('click',()=>{const [dx,dy]=button.dataset.nudge.split(',').map(Number);nudgeTouchDraft(dx,dy);}));
       $('#sampleButton').addEventListener('click',useSample);
       $('#resetButton').addEventListener('click',async()=>{
@@ -3065,13 +3471,15 @@ button:focus-visible,.axis-field input:focus-visible,.field input:focus-visible 
         const image=items.find(item=>item.kind==='file'&&item.type.startsWith('image/'));
         if(image){const file=image.getAsFile();if(file){event.preventDefault();importFile(file);}}
       });
-      window.addEventListener('resize',()=>{scheduleCanvasDraw();renderPdfCanvas();});
+      window.addEventListener('resize',()=>{if(touchDraft?.mode==='axis'&&!matchMedia('(max-width:600px)').matches)clearTouchDraft();scheduleCanvasDraw();renderPdfCanvas();});
       window.addEventListener('pagehide',()=>{try{pdfWorkerPort?.terminate?.();}catch{}pdfWorkerPort=null;if(pdfWorkerUrl){URL.revokeObjectURL(pdfWorkerUrl);pdfWorkerUrl=null;}pdfModulePromise=null;});
       window.addEventListener('beforeunload',event=>{if(!state.image||!state.dirty)return;event.preventDefault();event.returnValue='';});
-      $('#versionBadge').textContent=`v${APP_CONFIG.version}`;
+      $('#footerVersion').textContent=`v${APP_CONFIG.version}`;
       $('#buildVersion').textContent=APP_CONFIG.version;
-      $('#builtAt').textContent=BUILD_MANIFEST.generatedAtUtc||'—';
-      $('#dependencyCount').textContent=String(BUILD_MANIFEST.dependencies?.length||0);
+      const buildDate=new Date(BUILD_MANIFEST.generatedAtUtc);
+      $('#builtAt').textContent=Number.isFinite(buildDate.getTime())?buildDate.toISOString().slice(0,16).replace('T',' ')+' UTC':'—';
+      const pdfjsVersion=BUILD_MANIFEST.dependencies?.find(dependency=>dependency.id==='pdfjs')?.version;
+      if(pdfjsVersion)$('#pdfjsVersion').textContent=pdfjsVersion+' · ';
       ensureSeriesName();renderSeriesList();applyLanguage();
 
     })();

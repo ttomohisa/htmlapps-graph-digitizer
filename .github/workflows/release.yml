@@ -1,0 +1,117 @@
+name: Publish GitHub Release
+
+on:
+  push:
+    branches: [main]
+    paths: [app.config.json]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: graph-digitizer-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: windows-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout release commit
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 0
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Check release version
+        id: version
+        shell: pwsh
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $version = (Get-Content -Raw app.config.json | ConvertFrom-Json).version
+          if ($version -notmatch '^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$') {
+            throw 'Expected a stable MAJOR.MINOR.PATCH version in app.config.json.'
+          }
+          if ($env:GITHUB_EVENT_NAME -eq 'push' -and $env:BEFORE_SHA -notmatch '^0+$') {
+            $previous = (git show "${env:BEFORE_SHA}:app.config.json" | Out-String | ConvertFrom-Json).version
+            if ($previous -eq $version) {
+              Write-Host 'Version unchanged. Skipping release.'
+              exit 0
+            }
+            if ([version]$version -le [version]$previous) {
+              throw "Release version must increase ($previous to $version)."
+            }
+          }
+          "tag=v$version" >> $env:GITHUB_OUTPUT
+
+      - name: Build and verify standalone HTML
+        if: steps.version.outputs.tag != ''
+        shell: pwsh
+        run: ./scripts/check-repository.ps1
+
+      - name: Verify application regressions
+        if: steps.version.outputs.tag != ''
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $tests = @(Get-ChildItem tests -File | Where-Object { $_.Extension -in '.cjs', '.mjs' })
+          node --test @($tests.FullName)
+
+      - name: Prepare release files
+        if: steps.version.outputs.tag != ''
+        shell: pwsh
+        run: ./scripts/package-release.ps1 -OutputDirectory (Join-Path $env:RUNNER_TEMP 'graph-release')
+
+      - name: Publish tag and GitHub Release
+        if: steps.version.outputs.tag != ''
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $tag = $env:RELEASE_TAG
+          $ref = "refs/tags/$tag"
+          $remoteRefs = @(git ls-remote origin $ref "$ref^{}")
+          if ($remoteRefs.Count -eq 0) {
+            gh api --method POST "repos/$env:GITHUB_REPOSITORY/git/refs" -f "ref=$ref" -f "sha=$env:GITHUB_SHA" --silent
+          } else {
+            $peeled = $remoteRefs | Where-Object { $_.EndsWith("^{}") } | Select-Object -First 1
+            $existing = if ($peeled) { $peeled } else { $remoteRefs[0] }
+            if (($existing -split "\s+")[0] -ne $env:GITHUB_SHA) {
+              throw "Tag $tag already points to another commit."
+            }
+          }
+
+          $releaseDir = Join-Path $env:RUNNER_TEMP 'graph-release'
+          $prefix = "$($env:GITHUB_REPOSITORY.Split('/')[-1])-$tag"
+          $files = @("$prefix.html", "$prefix.self-extract.html", "$prefix.zip", 'SHA256SUMS.txt') |
+            ForEach-Object { Join-Path $releaseDir $_ }
+
+          # Missing published releases (including first-time publish) return nonzero.
+          $PSNativeCommandUseErrorActionPreference = $false
+          $release = gh release view $tag --json isDraft,url,assets 2>$null
+          $viewExit = $LASTEXITCODE
+          $PSNativeCommandUseErrorActionPreference = $true
+          if ($viewExit -eq 0) {
+            $existingRelease = $release | ConvertFrom-Json
+            if ($existingRelease.isDraft) {
+              throw "Release $tag already has a draft; review it before publishing."
+            }
+            $actual = @($existingRelease.assets | ForEach-Object { $_.name })
+            $missing = @($files | ForEach-Object { [IO.Path]::GetFileName($_) } |
+              Where-Object { $_ -notin $actual })
+            if ($missing.Count -gt 0) {
+              throw "Release $tag is missing assets: $($missing -join ', ')"
+            }
+            Write-Host "Release already published: $($existingRelease.url)"
+          } else {
+            gh release create $tag @files --verify-tag --title "Graph Digitizer $tag" --generate-notes
+          }

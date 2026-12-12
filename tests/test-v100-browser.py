@@ -1,4 +1,5 @@
 """v1.0.0 regression: robust Delete behavior for preview markers and applied points."""
+import json
 import asyncio
 from pathlib import Path
 from PIL import Image, ImageDraw
@@ -37,7 +38,7 @@ async def main():
       page.on('pageerror',lambda e:errors.append(str(e)))
       page.on('request',lambda r:network.append(r.url) if r.url.startswith(('http:','https:')) else None)
       await page.set_content((R/'dist/index.html').read_text(),wait_until='load')
-      assert (await page.locator('#versionBadge').text_content()).strip()=='v1.0.0'
+      assert (await page.locator('#buildVersion').text_content()).strip()==json.loads((R/'app.config.json').read_text())['version']
       await page.locator('#imageInput').set_input_files(str(MARKER));await page.wait_for_timeout(120)
       await page.locator('[data-step="axis"]').click()
       for key,value in {'x1':'1','x2':'12','y1':'0','y2':'250'}.items():

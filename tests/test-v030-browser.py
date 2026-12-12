@@ -9,10 +9,6 @@ async def image_pos(page,px,py,width=900,height=540):
     return (box['x']+box['width']*px/width,box['y']+box['height']*py/height)
 async def click_pt(page,px,py):
     x,y=await image_pos(page,px,py);await page.mouse.click(x,y);await page.wait_for_timeout(30)
-async def calibrate(page):
-    for p in ((96,420),(770,420),(96,420),(96,85)):await click_pt(page,*p)
-    assert await page.locator('#toExtractButton').is_enabled()
-
 async def main():
   async with async_playwright() as p:
     browser=await p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox','--disable-gpu'])
@@ -22,7 +18,7 @@ async def main():
       page.on('pageerror',lambda error:errors.append(str(error)))
       page.on('request',lambda req:network.append(req.url) if req.url.startswith(('http:','https:')) else None)
       await page.set_content((R/'dist/index.html').read_text(),wait_until='load')
-      await page.locator('#sampleButton').click();await calibrate(page);await page.locator('#toExtractButton').click()
+      await page.locator('#sampleButton').click()
       # Pick the sample curve at an exact curve location.
       await page.locator('#tracePickColorButton').click();await click_pt(page,433,298.0)
       color=await page.locator('#traceColorValue').text_content();assert '#16624F' in color.upper(),color
@@ -70,7 +66,7 @@ async def main():
       # Mobile: auto-trace controls must fit without horizontal overflow.
       mobile=await browser.new_page(viewport={'width':320,'height':760},is_mobile=True,has_touch=True,locale='en-US')
       await mobile.set_content((R/'dist/index.html').read_text(),wait_until='load')
-      await mobile.locator('#sampleButton').click();await mobile.locator('[data-mobile-key="axis"]').click();await calibrate(mobile);await mobile.locator('#toExtractButton').click()
+      await mobile.locator('#sampleButton').click()
       overflow=await mobile.evaluate('document.documentElement.scrollWidth-innerWidth')
       assert overflow<=0,overflow
       assert await mobile.locator('#traceRunButton').is_visible()

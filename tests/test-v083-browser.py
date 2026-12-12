@@ -1,4 +1,5 @@
 """v0.8.3 UI regression: header copy, aligned review badge, cohesive auto-trace controls."""
+import json
 import asyncio
 from pathlib import Path
 from playwright.async_api import async_playwright
@@ -7,9 +8,6 @@ R=Path(__file__).resolve().parents[1]
 async def click_pt(page,px,py):
     c=page.locator('#graphCanvas'); await c.scroll_into_view_if_needed(); box=await c.bounding_box(); assert box
     await page.mouse.click(box['x']+box['width']*px/900,box['y']+box['height']*py/540); await page.wait_for_timeout(30)
-
-async def calibrate(page):
-    for p in ((96,420),(770,420),(96,420),(96,85)): await click_pt(page,*p)
 
 async def main():
   async with async_playwright() as p:
@@ -21,11 +19,11 @@ async def main():
       page.on('pageerror',lambda e:errors.append(str(e)))
       page.on('request',lambda r:network.append(r.url) if r.url.startswith(('http:','https:')) else None)
       await page.set_content(html,wait_until='load')
-      assert await page.locator('#versionBadge').text_content()=='v1.0.0'
+      assert await page.locator('#buildVersion').text_content()==json.loads((R/'app.config.json').read_text())['version']
       meta=(await page.locator('.brand-meta').text_content()).strip()
       assert '完全ローカル処理' not in meta and '自動追跡' in meta
       assert (await page.locator('.local-badge').inner_text()).strip()=='完全ローカル処理'
-      await page.locator('#sampleButton').click(); await calibrate(page); await page.locator('#toExtractButton').click()
+      await page.locator('#sampleButton').click()
       # Auto-trace settings are three consistent rows and range choice is segmented/pressed.
       assert await page.locator('#traceCard .trace-setting').count()>=3
       await page.locator('#traceAxisRangeButton').click(); await page.wait_for_timeout(40)
@@ -44,7 +42,7 @@ async def main():
       print('PASS v0.8.3 UI: product header copy, aligned review badge, cohesive auto-trace flow',flush=True)
       await page.close()
       mobile=await browser.new_page(viewport={'width':320,'height':568},is_mobile=True,has_touch=True,locale='ja-JP')
-      await mobile.set_content(html,wait_until='load'); await mobile.locator('#sampleButton').click(); await calibrate(mobile); await mobile.locator('[data-mobile-key="extract"]').click()
+      await mobile.set_content(html,wait_until='load'); await mobile.locator('#sampleButton').click()
       assert await mobile.locator('#traceCard .trace-setting').count()>=3
       assert await mobile.evaluate('document.documentElement.scrollWidth<=innerWidth')
       print('PASS v0.8.3 mobile auto-trace settings have no horizontal overflow',flush=True)

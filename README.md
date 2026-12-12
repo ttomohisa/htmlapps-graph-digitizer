@@ -1,6 +1,6 @@
 # Graph Digitizer
 
-Header: v1.0.2. The privacy badge reads “Fully local processing”; the language button shows EN in Japanese and JA in English, with localized target-language and Help descriptions.
+Find the version, licenses, and UTC build time in **How to use & limitations → About this app**. On desktop, the footer shows the version, MIT license, and GitHub link.
 
 [![GitHub Pages](https://github.com/ttomohisa/htmlapps-graph-digitizer/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/ttomohisa/htmlapps-graph-digitizer/actions/workflows/deploy-pages.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -34,7 +34,13 @@ GitHub Pages delivers the initial HTML. After it loads, image/PDF decoding, PDF 
 
 ### Use the web demo
 
+Choose **Try sample** to open a graph with its axes already set. Pick points in **Extract**, or switch to **Axes** to try calibration.
+
 Just [open the demo](https://ttomohisa.github.io/htmlapps-graph-digitizer/). No installation or account is required.
+
+### Download for offline use
+
+Open [GitHub Releases](https://github.com/ttomohisa/htmlapps-graph-digitizer/releases/latest) and download either the regular HTML or the smaller self-extracting HTML. Open it in your browser. The ZIP includes both variants, documentation, and license notices.
 
 ### Build the standalone HTML
 
@@ -55,6 +61,8 @@ The standalone build uses Windows PowerShell and the built-in `tar.exe`. Node.js
 6. Drag the working image to pan and use the mouse wheel to zoom. The percentage control returns the image to 100%, while the adjacent Fit icon shows the whole image.
 7. Save a `.graphdigitizer.json` project whenever you want to resume later. Project files are validated before they replace current work.
 8. In **Results**, inspect review-needed points and segment boundaries, repair them if necessary, choose the target series/CSV format, check the CSV preview, and save the CSV.
+
+On a computer, clicking a tick selects its value field. Enter takes you back to the graph for the next tick. On a phone, tap each axis tick, fine-tune its position in the magnifier, and enter its value there before confirming. Use **Choose from files** if the image picker cannot open an image.
 
 Help and confirmation dialogs keep the background page still. On a short screen, scroll inside the dialog content to reach its end or the confirmation actions; the Close button remains at the top. Closing the dialog restores normal page scrolling. The point-precision panel remains nonmodal.
 

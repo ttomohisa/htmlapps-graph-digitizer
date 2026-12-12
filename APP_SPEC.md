@@ -112,6 +112,11 @@
 - 画像の移動／拡大と点配置を明示的に分ける。点の配置時には指先で隠れない**拡大ルーペと仮位置→確定**、配置後の矢印微調整を用意。
 - 下部UIはSafe Area対応。プレビュー／保存ボタン／モーダルを覆わない。全画面横スクロールを禁止。
 - PCはスクロールを含む広いレイアウト、スマホは4タブ切替。スマホ版を単純に縦積みしない。
+- サンプルは描画した目盛りに合わせて4点を設定し、抽出から開く。既定の抽出点は入れず、軸は編集可能。通常の画像・PDFは軸設定から始める。
+- スマホでは固定タブと端末のセーフエリアの分だけ下に余白を取り、ページ末尾の注意書きをタブの上までスクロールできるようにする。
+- スマホの未読込画面は画像とPDFの選択を優先し、ドラッグ・貼り付け案内を表示しない。作業ファイル、サンプル、「ファイルから選択」は残す。
+- スマホの軸設定では、ルーペで位置を調整するパネルで目盛りの値も入力できる。位置と値は1操作で確定し、キャンセルでは変更しない。座標変換は従来どおり。
+- PCでは画像・PDFの選択とドロップを分けて表示する。目盛りをクリックすると対応する値欄にフォーカスし、Enterでプレビューに戻る。十分な画面サイズで、スクロール時にグラフのプレビューを表示し続ける。
 
 ### 4.4 共通の操作ルール
 
@@ -407,9 +412,9 @@ Project
 - 受入確認：日英、PC、狭いスマートフォン、393×252pxの短い表示で、背景へのホイール操作がページを動かさず、ヘルプ末尾および確認のキャンセル／実行へ本文内スクロールで到達できる。閉じるボタンが残り、閉じた後のページスクロールと再表示が正常であること。
 - `tests/dialog-layout.test.cjs` はCSS・HTML契約と実ハンドラーを検証し、`APP_HTML` で読みやすいHTML／自己展開HTMLを指定できる。`scripts/check-repository.ps1` からソースとビルド後の両形式を検証する。実レイアウト・ホイール／タッチ・セーフエリアは別途ブラウザーで確認する。
 
-## Phone footer and Help build information
+## ヘッダー・アプリ情報・フッター
 
-- Hide only the informational page footer at the existing 600px phone layout breakpoint; preserve media controls, mobile navigation, and their spacing.
-- Keep existing canonical local-processing labels and the header version unchanged.
-- Move existing build details, with their IDs, populated values, and collapsed/expanded interaction, to the final quiet section of Help. Preserve phone availability and keyboard activation without dismissing Help.
-- Generated reports/forms and their footers are unchanged.
+- アプリ名は見出しとして残し、狭い画面では必要に応じて折り返す。言語切替とヘルプのボタンは縮めない。ヘッダーにバージョンや別のヒーロー見出しを置かない。
+- 600 px 以下では「完全ローカル処理」バッジと案内用フッターだけを隠す。画像・軸・抽出・結果のナビゲーションや、ヘルプ内のプライバシー説明は維持する。
+- PC のフッターにはバージョン、MIT License、GitHub へのリンクを表示する。
+- ヘルプ末尾の「アプリ情報」にはバージョン、ライセンス、生成日時（UTC）を表示する。本体と PDF.js のライセンス全文はオフラインでも読める。初期状態では閉じておき、キーボードで開閉できる。

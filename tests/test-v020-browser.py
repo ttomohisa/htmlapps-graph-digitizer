@@ -15,10 +15,6 @@ async def image_pos(page,px,py,width=900,height=540):
 async def click_pt(page,px,py):
  x,y=await image_pos(page,px,py);await page.mouse.click(x,y);await page.wait_for_timeout(30)
 
-async def calibrate(page):
- for p in ((96,420),(770,420),(96,420),(96,85)):await click_pt(page,*p)
- assert await page.locator('#toExtractButton').is_enabled()
-
 async def aligned(page):
  return await page.evaluate('''() => {
    const h=document.querySelector('.header-inner'),m=document.querySelector('.main');
@@ -42,8 +38,6 @@ async def main():
    assert bounds['left']<.1 and bounds['right']<.1,bounds
    print('PASS v0.2 header: content left/right edges align at 1600px',flush=True)
    await page.locator('#sampleButton').click()
-   await calibrate(page)
-   await page.locator('#toExtractButton').click()
    await click_pt(page,433,252.5)
    assert await page.locator('#resultPoints').text_content()=='1'
    # Known point should remain selected with precise dragging and undo+redo.
@@ -131,9 +125,6 @@ async def main():
     bounds=await aligned(mobile)
     assert bounds['left']<.1 and bounds['right']<.1,bounds
     await mobile.locator('#sampleButton').click()
-    await mobile.locator('[data-mobile-key="axis"]').click()
-    await calibrate(mobile)
-    await mobile.locator('#toExtractButton').click()
     await mobile.locator('#addSeriesButton').click()
     assert await mobile.locator('#seriesList .series-entry').count()==2
     bounds=await aligned(mobile)

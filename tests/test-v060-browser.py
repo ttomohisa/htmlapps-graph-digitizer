@@ -12,10 +12,10 @@ async def canvas_click(page, fx, fy):
     await page.mouse.click(box['x']+box['width']*fx,box['y']+box['height']*fy);await page.wait_for_timeout(50)
 
 async def calibrate_log_sample(page):
+    await page.locator('[data-step="axis"]').click()
     for sel,val in [('#axisValueX1','1'),('#axisValueX2','100'),('#axisValueY1','1'),('#axisValueY2','1000')]:
         await page.locator(sel).fill(val);await page.locator(sel).press('Tab')
     await page.locator('#xAxisScale').select_option('log10');await page.locator('#yAxisScale').select_option('log10')
-    for fx,fy in [(96/900,420/540),(770/900,420/540),(96/900,420/540),(96/900,85/540)]:await canvas_click(page,fx,fy)
     assert '校正が完了' in (await page.locator('#axisStatus').text_content())
 
 async def main():
