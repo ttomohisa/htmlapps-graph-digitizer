@@ -1,4 +1,5 @@
 """v0.8.3 UX regression: compact Results, explicit point editing, cohesive action groups."""
+import json
 import asyncio
 from pathlib import Path
 from playwright.async_api import async_playwright
@@ -21,7 +22,7 @@ async def main():
       page.on('pageerror',lambda e:errors.append(str(e)))
       page.on('request',lambda r:network.append(r.url) if r.url.startswith(('http:','https:')) else None)
       await page.set_content(html,wait_until='load')
-      assert await page.locator('#versionBadge').text_content()=='v1.0.0'
+      assert await page.locator('#buildVersion').text_content()==json.loads((R/'app.config.json').read_text())['version']
       await page.locator('#sampleButton').click(); await calibrate(page); await page.locator('#toExtractButton').click()
       # Manual point is added, selected, and the explicit repair CTA is enabled.
       await click_pt(page,430,285)

@@ -64,10 +64,11 @@ test('repeated switching preserves existing document/report/point state', () => 
   for(const lang of ['en','ja','en','ja']) h.switchTo(lang);
   assert.equal(JSON.stringify({...h.state,language:undefined}),before);
 });
-test('initial Japanese header has target names and synchronized three-part version', () => {
+test('initial header retains accessible controls without a version badge', () => {
   const h=harness(); const button=h.get('languageButton');
   assert.equal(button.getAttribute('aria-label'),'英語に切り替え');
   assert.equal(button.title,'英語に切り替え');
   assert.match(config.version,/^\d+\.\d+\.\d+$/);
-  assert.match(html,new RegExp('class="version-badge"[^>]*>v'+config.version.replace(/\./g,'\\.')+'<'));
+  assert.doesNotMatch(html, /id="versionBadge"/);
+  assert.match(html, /<h1 class="brand-name" id="brandName">Graph Digitizer<\/h1>/);
 });

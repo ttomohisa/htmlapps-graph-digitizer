@@ -1,4 +1,5 @@
 """v0.8.3 UI regression: header copy, aligned review badge, cohesive auto-trace controls."""
+import json
 import asyncio
 from pathlib import Path
 from playwright.async_api import async_playwright
@@ -21,7 +22,7 @@ async def main():
       page.on('pageerror',lambda e:errors.append(str(e)))
       page.on('request',lambda r:network.append(r.url) if r.url.startswith(('http:','https:')) else None)
       await page.set_content(html,wait_until='load')
-      assert await page.locator('#versionBadge').text_content()=='v1.0.0'
+      assert await page.locator('#buildVersion').text_content()==json.loads((R/'app.config.json').read_text())['version']
       meta=(await page.locator('.brand-meta').text_content()).strip()
       assert '完全ローカル処理' not in meta and '自動追跡' in meta
       assert (await page.locator('.local-badge').inner_text()).strip()=='完全ローカル処理'

@@ -80,24 +80,10 @@
     .brand-name {
       margin: 0;
       font-size: 17px;
-      line-height: 1.2;
+      line-height: 1.4;
+      font-weight: 600;
       letter-spacing: .01em;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .version-badge {
-      display: inline-flex;
-      align-items: center;
-      margin-left: 7px;
-      padding: 1px 6px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      color: var(--muted);
-      background: var(--surface-muted);
-      font-size: 11px;
-      font-weight: 650;
-      vertical-align: 2px;
+      overflow-wrap: anywhere;
     }
     .brand-meta {
       margin: 2px 0 0;
@@ -107,7 +93,7 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .header-actions { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+    .header-actions { flex: 0 0 auto; margin-left: auto; display: flex; align-items: center; gap: 12px; }
     .button {
       border: 1px solid var(--line);
       background: var(--surface);
@@ -168,24 +154,17 @@
     }
     .page-intro {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
       gap: 20px;
       padding: 0 2px 18px;
     }
-    .page-intro h2 {
-      margin: 0;
-      font-size: clamp(21px, 3vw, 26px);
-      line-height: 1.3;
-      letter-spacing: -.025em;
-    }
-    .page-intro p { margin: 5px 0 0; max-width: 760px; color: var(--muted); font-size: 13px; }
+    .page-intro p { margin: 0; max-width: 760px; color: var(--muted); font-size: 13px; }
     .local-badge {
       display: inline-flex;
       align-items: center;
       gap: 7px;
       flex: 0 0 auto;
-      margin-top: 3px;
       padding: 7px 0;
       border: 0;
       border-radius: 0;
@@ -249,11 +228,30 @@
     .card p { margin: 0; color: var(--muted); font-size: 12px; }
     details { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow: hidden; box-shadow: var(--shadow-sm); }
     summary { cursor: pointer; padding: 14px 16px; font-weight: 720; }
-    .build-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 0 16px 16px; }
-    .build-item { padding: 11px; border-radius: 10px; background: var(--surface-muted); }
-    .build-item span { display: block; color: var(--muted); font-size: 10px; }
-    .build-item strong { display: block; overflow-wrap: anywhere; font-size: 12px; }
-    footer { width: min(1390px, 100%); margin: 0 auto; padding: 0 clamp(14px, 2.8vw, 30px) 34px; color: var(--muted); font-size: 12px; }
+    .build-details { border:0;border-radius:0;background:transparent;box-shadow:none; margin-top:22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line); }
+    .build-details>summary { display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 2px;cursor:pointer;list-style:none;font-size:14px;font-weight:650;color:var(--text); }
+    .build-details>summary::-webkit-details-marker { display:none; }
+    .build-details>summary:hover { color:var(--accent); }
+    .about-icon { width:19px;height:19px;flex:0 0 auto;color:var(--accent); }
+    .about-chevron { width:16px;height:16px;flex:0 0 auto;margin-left:auto;color:var(--muted); }
+    .build-details[open] .about-chevron { transform:rotate(180deg); }
+    .about-list { margin:0;padding:0 2px 10px; }
+    .about-row { display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);align-items:baseline;gap:8px 14px;padding:11px 0; }
+    .about-row+.about-row { border-top:1px solid var(--line); }
+    .about-row dt { color:var(--muted);font-size:12px; }
+    .about-row dd { margin:0;min-width:0;overflow-wrap:anywhere;text-align:right;font-size:13px;font-weight:550; }
+    .about-row dd#buildVersion { font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums; }
+    .about-row dd#builtAt { font-size:12px;font-variant-numeric:tabular-nums; }
+    .license-details { border:0;border-radius:0;background:transparent;box-shadow:none; border-top:1px solid var(--line); }
+    .license-details>summary { min-height:44px;padding:12px 2px;color:var(--accent);cursor:pointer;font-size:12px;font-weight:600; }
+    .license-text, .dialog-body .license-text { margin:0 0 14px;padding:0 2px;color:var(--muted);font-family:inherit;font-size:12px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere; }
+    footer { width:min(1390px,100%);margin:0 auto;padding:0 clamp(14px,2.8vw,30px) 32px;color:var(--muted);font-size:12px; }
+    .footer-inner { display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;border-top:1px solid var(--line);padding-top:12px; }
+    .footer-meta { display:flex;align-items:center;gap:8px; }
+    .footer-link { display:inline-flex;align-items:center;gap:5px;color:inherit;text-decoration:none; }
+    .footer-link:hover { text-decoration:underline; }
+    .footer-link:focus-visible { outline:3px solid var(--focus);outline-offset:3px; }
+    .footer-link svg { width:15px;height:15px; }
     /* Reusable toast / Undo component. Canonical source: components/toast.html */
     .app-toast {
       position: fixed; right: 18px; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 60;
@@ -409,11 +407,8 @@
     code { padding: 1px 5px; border-radius: 5px; background: var(--surface-muted); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em; }
     .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
     @media (max-width: 820px) {
-      .page-intro { align-items: stretch; flex-direction: column; gap: 10px; }
-      .local-badge { align-self: flex-start; }
       .workspace-head, .section-head { align-items: stretch; flex-direction: column; }
       .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .build-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 520px) {
       :root { --header-height: 58px; }
@@ -655,7 +650,7 @@ button:focus-visible,.axis-field input:focus-visible,.field input:focus-visible 
  .app-mobile-bottom-item[aria-current="page"],.app-mobile-bottom-item.is-active {background:var(--accent-soft);color:var(--accent)}
  .app-mobile-bottom-item:disabled {opacity:.34;cursor:default;background:transparent}
  body.has-mobile-page-tabs .app-mobile-page:not(.is-mobile-active){display:none!important}
- .main {padding:14px 11px 24px}.page-intro{padding-bottom:12px}.page-intro h2{font-size:19px}.page-intro p{font-size:12px}.local-badge{font-size:10px;padding:5px 8px}
+ .main {padding:14px 11px 24px}.page-intro{padding-bottom:12px}.page-intro p{font-size:12px}
  .workflow-head {display:none}.step-nav {display:none}.editor-layout {display:flex;flex-direction:column;gap:10px}
  .preview-panel {order:0;width:100%}.control-panel {order:1;width:100%;padding:15px}
  .preview-area{padding:9px;min-height:180px;max-height:51vh;overflow:auto}.preview-canvas-wrap{max-height:48vh;align-items:center;overflow:auto}
@@ -673,10 +668,7 @@ button:focus-visible,.axis-field input:focus-visible,.field input:focus-visible 
     @media (prefers-reduced-motion: reduce) {
       *,*::before,*::after { scroll-behavior:auto!important; transition-duration:.001ms!important; animation-duration:.001ms!important; animation-iteration-count:1!important; }
     }
-    @media (max-width: 600px) { body > footer { display: none; } }
-    #helpDialog .help-build { margin-top: 18px; color: var(--muted); font-size: 11px; box-shadow: none; }
-    #helpDialog .help-build summary { padding: 10px 12px; font: inherit; }
-    #helpDialog .help-build .build-item strong { font-size: 11px; font-weight: 400; }
+    @media (max-width: 600px) { body > footer, .local-badge { display: none; } }
 </style>
 </head>
 <body>
@@ -688,8 +680,8 @@ button:focus-visible,.axis-field input:focus-visible,.field input:focus-visible 
           <img id="appBrandIcon" src="__APP_ICON_DATA_URI__" alt="">
         </div>
         <div class="brand-copy">
-          <p class="brand-name"><span id="brandName">Graph Digitizer</span><span class="version-badge" id="versionBadge">v1.0.2</span></p>
-          <p class="brand-meta" data-i18n="brandMeta">グラフ画像をXYデータに・軸校正＆自動追跡</p>
+          <h1 class="brand-name" id="brandName">Graph Digitizer</h1>
+          <p class="brand-meta" data-i18n="brandMeta">軸校正・自動追跡</p>
         </div>
       </div>
       <div class="header-actions">
@@ -702,16 +694,13 @@ button:focus-visible,.axis-field input:focus-visible,.field input:focus-visible 
   </header>
 
   <main class="main">
-    <section class="page-intro" aria-labelledby="heroTitle">
-      <div>
-        <h2 id="heroTitle" data-i18n="introTitle">グラフ画像から数値データを取り出す</h2>
-        <p data-i18n="lead">画像の目盛りを4点で合わせ、曲線上の点をクリックしてCSVに保存します。</p>
-      </div>
+    <div class="page-intro">
+      <p data-i18n="lead">グラフ画像やPDFからXY座標を読み取り、CSVに保存できます。</p>
       <div class="local-badge">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.6 2.8 8 7 10 4.2-2 7-5.4 7-10V6z"/><path d="m9 12 2 2 4-5"/></svg>
         <span data-i18n="localBadge">完全ローカル処理</span>
       </div>
-    </section>
+    </div>
 
     <!-- APP:BEGIN Graph Digitizer workbench -->
     <section class="workflow" aria-label="Graph Digitizer workbench">
@@ -923,7 +912,7 @@ button:focus-visible,.axis-field input:focus-visible,.field input:focus-visible 
 
   </main>
 
-  <footer><span id="footerName">Graph Digitizer</span> · MIT License · <span data-i18n="footer">グラフの読み取りはブラウザー内で完結</span></footer>
+  <footer><div class="footer-inner"><div class="footer-meta"><span id="footerVersion">v1.0.2</span><span aria-hidden="true">·</span><span>MIT License</span></div><a class="footer-link" href="https://github.com/ttomohisa/htmlapps-graph-digitizer" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03A9.6 9.6 0 0 1 12 6.82a9.6 9.6 0 0 1 2.5.34c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>GitHub</a></div></footer>
   <div class="app-toast" id="appToast" role="status" aria-live="polite" aria-atomic="true" data-tone="default">
     <span class="app-toast-message" id="appToastMessage"></span>
     <button class="app-toast-action" id="appToastAction" type="button" hidden></button>
@@ -976,14 +965,249 @@ button:focus-visible,.axis-field input:focus-visible,.field input:focus-visible 
       </ul>
       <p class="dialog-note" data-i18n="helpOffline">単一HTMLとして保存し、オフラインで利用できます。</p>
       <!-- APP:HELP:END -->
-      <details class="help-build">
-        <summary data-i18n="buildInfo">Build information</summary>
-        <div class="build-grid">
-          <div class="build-item"><span data-i18n="appVersion">App version</span><strong id="buildVersion">—</strong></div>
-          <div class="build-item"><span data-i18n="builtAt">Built at</span><strong id="builtAt">—</strong></div>
-          <div class="build-item"><span data-i18n="dependencies">Embedded dependencies</span><strong id="dependencyCount">0</strong></div>
-        </div>
-      </details>
+        <details class="build-details">
+          <summary>
+            <svg class="about-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".8" fill="currentColor" stroke="none"/></svg>
+            <span data-i18n="buildInfo">アプリ情報</span>
+            <svg class="about-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <dl class="about-list">
+            <div class="about-row"><dt data-i18n="appVersion">バージョン</dt><dd id="buildVersion">—</dd></div>
+            <div class="about-row"><dt data-i18n="appLicense">ライセンス</dt><dd>MIT License</dd></div>
+            <div class="about-row"><dt data-i18n="builtAt">生成日時</dt><dd id="builtAt">—</dd></div>
+          </dl>
+          <details class="license-details">
+            <summary data-i18n="licenseTextTitle">ライセンス全文</summary>
+            <pre class="license-text" id="appLicenseText">MIT License
+
+Copyright (c) 2026 ttomohisa
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre>
+          </details>
+          <details class="license-details">
+            <summary data-i18n="thirdPartyTitle">使用ライブラリ・ライセンス</summary>
+            <dl class="about-list"><div class="about-row"><dt>PDF.js (pdfjs-dist)</dt><dd><span id="pdfjsVersion"></span>Apache License 2.0</dd></div></dl>
+            <p class="license-text" data-i18n="pdfjsLicensePurpose">PDFのページを読み込み、画像に変換するために使っています。</p>
+            <pre class="license-text" id="pdfjsLicenseText">
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.</pre>
+          </details>
+        </details>
     </div>
   </dialog>
 
@@ -1248,9 +1472,8 @@ button:focus-visible,.axis-field input:focus-visible,.field input:focus-visible 
 
       const translations = {
         ja: {
-          brandMeta: 'グラフ画像をXYデータに・軸校正＆自動追跡',
-          introTitle: 'グラフ画像から数値データを取り出す',
-          lead: '画像の目盛りを4点で合わせ、曲線をクリックまたは自動追跡してCSVに保存します。',
+          brandMeta: '軸校正・自動追跡',
+          lead: 'グラフ画像やPDFからXY座標を読み取り、CSVに保存できます。',
           localBadge: '完全ローカル処理',
           workspaceTitle: 'XYグラフの数値化', workspaceBody: '画像 → 軸の設定 → 点の抽出 → CSV保存',
           tabImage:'画像', tabAxis:'軸', tabExtract:'抽出', tabResults:'結果',
@@ -1287,8 +1510,8 @@ button:focus-visible,.axis-field input:focus-visible,.field input:focus-visible 
           helpNoteTemplate:'抽出値は画像の位置とユーザーが設定した目盛りに基づく推定値です。元の測定精度は保証できません。',
           helpOffline:'配布用HTMLはオフラインで開けます。対応ブラウザー：Chrome / Edge。',
 
-          buildInfo:'ビルド情報',appVersion:'アプリのバージョン',builtAt:'ビルド日時',dependencies:'内包ライブラリ',
-          footer:'グラフの読み取りはブラウザー内で完結',disclaimerTitle:'抽出値について',disclaimerBody:'画像から推定した値です。元の測定精度は保証できません。',
+          buildInfo:'アプリ情報',appVersion:'バージョン',appLicense:'ライセンス',builtAt:'生成日時',licenseTextTitle:'ライセンス全文',thirdPartyTitle:'使用ライブラリ・ライセンス',pdfjsLicensePurpose:'PDFのページを読み込み、画像に変換するために使っています。',
+          disclaimerTitle:'抽出値について',disclaimerBody:'画像から推定した値です。元の測定精度は保証できません。',
           confirmTitle:'変更を確認', confirmAction:'続ける',cancel:'キャンセル',
           resetTitle:'作業をリセットしますか？',resetBody:'画像、校正点、抽出点をすべて破棄します。この操作は元に戻せません。未保存なら、必要に応じて先に作業ファイルを保存してください。',
           replaceTitle:'画像を置き換えますか？',replaceBody:'現在の画像、軸の設定、抽出点が失われます。未保存なら、必要に応じて先に作業ファイルを保存してください。',
@@ -1339,9 +1562,8 @@ button:focus-visible,.axis-field input:focus-visible,.field input:focus-visible 
           precisionTitle:'位置を微調整',precisionHint:'矢印で1画像pxずつ調整して確定します。',precisionApply:'この位置に置く',nudgeUp:'上へ1px',nudgeDown:'下へ1px',nudgeLeft:'左へ1px',nudgeRight:'右へ1px',precisionAxis:'{axis} の位置を確認してください。',precisionPoint:'抽出点の位置を確認してください。',
         },
         en: {
-          brandMeta:'Graph image to XY data · Calibrate & auto-trace',
-          introTitle:'Extract numerical data from graph images',
-          lead:'Calibrate four axis ticks, click points manually or auto-trace the curve, and export a CSV file.',
+          brandMeta:'Axis calibration · Auto-tracing',
+          lead:'Read XY values from graph images or PDFs and save them as CSV.',
           localBadge:'Fully local processing',
           workspaceTitle:'Digitize an XY graph',workspaceBody:'Image → calibrate axes → pick points → save CSV',
           tabImage:'Image',tabAxis:'Axes',tabExtract:'Extract',tabResults:'Results',
@@ -1378,8 +1600,8 @@ button:focus-visible,.axis-field input:focus-visible,.field input:focus-visible 
           helpNoteTemplate:'The numerical output is an estimate derived from image locations and your calibration. Original measurement accuracy cannot be guaranteed.',
           helpOffline:'The standalone HTML can be opened offline. Target browsers: Chrome / Edge.',
 
-          buildInfo:'Build information',appVersion:'App version',builtAt:'Built at',dependencies:'Embedded libraries',
-          footer:'Graph digitizing stays in the browser',disclaimerTitle:'About extracted values',disclaimerBody:'Values are estimates based on an image; original measurement accuracy cannot be guaranteed.',
+          buildInfo:'About this app',appVersion:'Version',appLicense:'License',builtAt:'Built at',licenseTextTitle:'Full license text',thirdPartyTitle:'Third-party library & license',pdfjsLicensePurpose:'PDF.js renders PDF pages as images.',
+          disclaimerTitle:'About extracted values',disclaimerBody:'Values are estimates based on an image; original measurement accuracy cannot be guaranteed.',
           confirmTitle:'Confirm change',confirmAction:'Continue',cancel:'Cancel',
           resetTitle:'Reset this work?',resetBody:'The image, calibration and all points will be lost. This cannot be undone. Save a project file first if you need to keep unsaved work.',
           replaceTitle:'Replace the current image?',replaceBody:'This discards your image, calibration, and extracted points. Save a project file first if you need to keep unsaved work.',
@@ -2786,7 +3008,6 @@ button:focus-visible,.axis-field input:focus-visible,.field input:focus-visible 
         $('#languageButton').title=$('#languageButton').getAttribute('aria-label');
         document.title=APP_CONFIG.name;
         $('#brandName').textContent=APP_CONFIG.name;
-        $('#footerName').textContent=APP_CONFIG.name;
         if(touchDraft?.mode==='editPoint')updatePointCoordinateDraft();
         renderSeriesList();render();
       }
@@ -3068,10 +3289,12 @@ button:focus-visible,.axis-field input:focus-visible,.field input:focus-visible 
       window.addEventListener('resize',()=>{scheduleCanvasDraw();renderPdfCanvas();});
       window.addEventListener('pagehide',()=>{try{pdfWorkerPort?.terminate?.();}catch{}pdfWorkerPort=null;if(pdfWorkerUrl){URL.revokeObjectURL(pdfWorkerUrl);pdfWorkerUrl=null;}pdfModulePromise=null;});
       window.addEventListener('beforeunload',event=>{if(!state.image||!state.dirty)return;event.preventDefault();event.returnValue='';});
-      $('#versionBadge').textContent=`v${APP_CONFIG.version}`;
+      $('#footerVersion').textContent=`v${APP_CONFIG.version}`;
       $('#buildVersion').textContent=APP_CONFIG.version;
-      $('#builtAt').textContent=BUILD_MANIFEST.generatedAtUtc||'—';
-      $('#dependencyCount').textContent=String(BUILD_MANIFEST.dependencies?.length||0);
+      const buildDate=new Date(BUILD_MANIFEST.generatedAtUtc);
+      $('#builtAt').textContent=Number.isFinite(buildDate.getTime())?buildDate.toISOString().slice(0,16).replace('T',' ')+' UTC':'—';
+      const pdfjsVersion=BUILD_MANIFEST.dependencies?.find(dependency=>dependency.id==='pdfjs')?.version;
+      if(pdfjsVersion)$('#pdfjsVersion').textContent=pdfjsVersion+' · ';
       ensureSeriesName();renderSeriesList();applyLanguage();
 
     })();

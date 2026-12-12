@@ -238,15 +238,14 @@ function Invoke-ModalLayoutTests {
       $env:APP_HTML = Join-Path $Root $relative
       & node --test (Join-Path $Root "tests\dialog-layout.test.cjs")
       if ($LASTEXITCODE -ne 0) { throw "Modal layout regression tests failed: $relative" }
+      & node --test (Join-Path $Root "tests/header-consistency.test.cjs") (Join-Path $Root "tests/mobile-help-footer.test.cjs")
+      if ($LASTEXITCODE -ne 0) { throw "Header and app information regression tests failed: $relative" }
     }
   } finally {
     $env:APP_HTML = $previousAppHtml
   }
 }
 Invoke-ModalLayoutTests -Paths @("src/index.template.html")
-
-& node --test (Join-Path $Root "tests/header-consistency.test.cjs")
-if ($LASTEXITCODE -ne 0) { throw "Header consistency regression tests failed." }
 
 $buildArguments = @{}
 if ($ForceDownload) { $buildArguments.ForceDownload = $true }

@@ -15,7 +15,8 @@
 
 ## Unreleased
 
-- Hide the phone informational footer and place existing build details at the end of Help, preserving keyboard access and functional controls.
+- Remove the header version badge and separate hero title, keep the app name readable on narrow screens, and shorten the Japanese and English introduction.
+- Align About this app and the desktop footer with Large Print Tiler. Keep full MIT and PDF.js licenses available offline, and hide the privacy badge and informational footer on phones.
 
 - Added exact fractional image X/Y editing to the selected-point loupe, with per-field bounds/errors and atomic Apply/Cancel. Invalid and obsolete drafts cannot change point data; identity, calibration, project format, dependencies, and CSV/TSV behavior stay unchanged.
 - Fixed cancelled/return-to-start dragging and clamped keyboard nudges silently changing automatic/review metadata or consuming Undo/Redo. Only real movement marks a point manual/reviewed and creates one history entry.

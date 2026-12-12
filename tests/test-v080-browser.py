@@ -1,4 +1,5 @@
 """v0.8.0 robustness/accessibility regression."""
+import json
 import asyncio
 from pathlib import Path
 from PIL import Image
@@ -22,7 +23,7 @@ async def main():
       errors=[];network=[];page.on('pageerror',lambda e:errors.append(str(e)));page.on('request',lambda r:network.append(r.url) if r.url.startswith(('http:','https:')) else None)
       await page.set_content(html,wait_until='load')
       await page.evaluate("Object.defineProperty(navigator,'deviceMemory',{get:()=>2,configurable:true})")
-      assert await page.locator('#versionBadge').text_content()=='v1.0.0'
+      assert await page.locator('#buildVersion').text_content()==json.loads((R/'app.config.json').read_text())['version']
       assert await page.evaluate("matchMedia('(prefers-reduced-motion: reduce)') !== null")
       # Help: factual local-processing and unsupported scope; focus returns to opener.
       await page.locator('#helpButton').focus();await page.locator('#helpButton').click();assert await page.locator('#helpDialog').is_visible()

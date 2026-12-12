@@ -1,6 +1,6 @@
 # Graph Digitizer
 
-Header: v1.0.2. The privacy badge reads “Fully local processing”; the language button shows EN in Japanese and JA in English, with localized target-language and Help descriptions.
+Find the version, licenses, and UTC build time in **How to use & notes → About this app**. On desktop, the footer shows the version, MIT license, and GitHub link.
 
 [![GitHub Pages](https://github.com/ttomohisa/htmlapps-graph-digitizer/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/ttomohisa/htmlapps-graph-digitizer/actions/workflows/deploy-pages.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)

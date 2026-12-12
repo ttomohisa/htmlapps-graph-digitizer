@@ -407,9 +407,9 @@ Project
 - 受入確認：日英、PC、狭いスマートフォン、393×252pxの短い表示で、背景へのホイール操作がページを動かさず、ヘルプ末尾および確認のキャンセル／実行へ本文内スクロールで到達できる。閉じるボタンが残り、閉じた後のページスクロールと再表示が正常であること。
 - `tests/dialog-layout.test.cjs` はCSS・HTML契約と実ハンドラーを検証し、`APP_HTML` で読みやすいHTML／自己展開HTMLを指定できる。`scripts/check-repository.ps1` からソースとビルド後の両形式を検証する。実レイアウト・ホイール／タッチ・セーフエリアは別途ブラウザーで確認する。
 
-## Phone footer and Help build information
+## ヘッダー・アプリ情報・フッター
 
-- Hide only the informational page footer at the existing 600px phone layout breakpoint; preserve media controls, mobile navigation, and their spacing.
-- Keep existing canonical local-processing labels and the header version unchanged.
-- Move existing build details, with their IDs, populated values, and collapsed/expanded interaction, to the final quiet section of Help. Preserve phone availability and keyboard activation without dismissing Help.
-- Generated reports/forms and their footers are unchanged.
+- アプリ名は見出しとして残し、狭い画面では必要に応じて折り返す。言語切替とヘルプのボタンは縮めない。ヘッダーにバージョンや別のヒーロー見出しを置かない。
+- 600 px 以下では「完全ローカル処理」バッジと案内用フッターだけを隠す。画像・軸・抽出・結果のナビゲーションや、ヘルプ内のプライバシー説明は維持する。
+- PC のフッターにはバージョン、MIT License、GitHub へのリンクを表示する。
+- ヘルプ末尾の「アプリ情報」にはバージョン、ライセンス、生成日時（UTC）を表示する。本体と PDF.js のライセンス全文はオフラインでも読める。初期状態では閉じておき、キーボードで開閉できる。

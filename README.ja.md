@@ -1,6 +1,6 @@
 # Graph Digitizer
 
-ヘッダーのバージョンは v1.0.2。プライバシーバッジは「完全ローカル処理」、言語ボタンは日本語表示中に EN、英語表示中に JA と表示します。切替先と言語に合ったヘルプの説明を表示します。
+バージョン、ライセンス、生成日時（UTC）は「使い方と注意事項」の末尾にある「アプリ情報」で確認できます。PCではフッターにもバージョンを表示します。
 
 [![GitHub Pages](https://github.com/ttomohisa/htmlapps-graph-digitizer/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/ttomohisa/htmlapps-graph-digitizer/actions/workflows/deploy-pages.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
