@@ -12,7 +12,7 @@ async function main() {
   if (!files.length) files.push('dist/index.html', 'dist/index.self-extract.html');
   try {
     for (const file of files) {
-      for (const [width, height, language] of [[320, 568, 'ja'], [393, 720, 'en'], [393, 252, 'ja'], [1360, 900, 'en']]) {
+      for (const [width, height, language] of [[320, 568, 'ja'], [393, 720, 'en'], [393, 252, 'ja'], [1024, 640, 'ja'], [1360, 900, 'en']]) {
         const mobile = width <= 600;
         const context = await browser.newContext({
           viewport: { width, height }, locale: language, hasTouch: mobile, isMobile: mobile, reducedMotion: 'reduce',
@@ -30,6 +30,10 @@ async function main() {
           const inputHelp = page.locator('[data-i18n="pasteHint"]');
           assert.equal(await inputHelp.isVisible(), !mobile);
           assert.equal(await at('dropPrompt').isVisible(), !mobile);
+          if (!mobile) {
+            assert.ok(!await page.locator('.input-source-group > .control-group-label').isVisible(), 'image pickers have no redundant input heading');
+            assert.ok(!await page.locator('.view-toolbar').isVisible(), 'empty desktop preview does not show unavailable zoom controls');
+          }
           assert.equal(await at('fileFallbackButton').isVisible(), mobile);
           for (const id of ['chooseImageButton','choosePdfButton','projectOpenButton','sampleButton']) assert.ok(await at(id).isVisible());
           if (mobile) {
@@ -62,9 +66,44 @@ async function main() {
           const x1 = at('axisValueX1'), x2 = at('axisValueX2');
           if (!mobile) {
             await place(.14,.57);
+            assert.equal(await page.evaluate(() => document.activeElement.id), 'axisValueX1', 'clicking X1 puts focus in its value field');
+            assert.deepEqual(await x1.evaluate(e => [e.selectionStart,e.selectionEnd]), [0,1]);
+            assert.match(await at('canvasHint').textContent(), /X1.*Enter/);
             assert.equal(await at('touchPrecision').isVisible(), false);
-            assert.equal(await x1.inputValue(), '0');
-            assert.notEqual(await page.locator('[data-axis-point="x1"]').textContent(), 'Unset');
+            await x1.fill('-2.5');
+            await x1.dispatchEvent('keydown', {key:'Enter',isComposing:true,bubbles:true,cancelable:true});
+            assert.equal(await page.evaluate(() => document.activeElement.id), 'axisValueX1', 'IME confirmation is not treated as navigation');
+            await x1.press('Enter');
+            assert.equal(await page.evaluate(() => document.activeElement.id), 'graphCanvas');
+            assert.equal(await x1.inputValue(), '-2.5');
+            assert.match(await at('canvasHint').textContent(), /X2/);
+            await place(.87,.57);
+            assert.equal(await page.evaluate(() => document.activeElement.id), 'axisValueX2');
+            await x2.fill('22.5');
+            await x2.press('Enter');
+            await place(.21,.8);
+            await at('axisValueY1').fill('0');
+            await at('axisValueY1').press('Enter');
+            await place(.21,.2);
+            await at('axisValueY2').fill('55');
+            await at('axisValueY2').press('Enter');
+            assert.equal(await page.evaluate(() => document.activeElement.id), 'toExtractButton');
+            assert.ok(await at('toExtractButton').isEnabled());
+            assert.equal(await at('previewPanel').evaluate(el => getComputedStyle(el).position), height>=720?'sticky':'static');
+            if (height>=720) {
+              await at('toExtractButton').press('Enter');
+              const bounds = await page.evaluate(() => {
+                const p = document.getElementById('previewPanel');
+                const h = document.querySelector('.app-header').getBoundingClientRect().bottom;
+                const editor = document.querySelector('.editor-layout').getBoundingClientRect();
+                const scroller = document.scrollingElement;
+                // Scroll into a long set of extraction controls, leaving content after the preview.
+                const max = Math.min(scroller.scrollHeight-innerHeight, editor.bottom+scrollY-p.offsetHeight-h-22);
+                window.scrollTo({top:Math.max(0,max),behavior:'instant'});
+                return {top:p.getBoundingClientRect().top,header:h,scroll:scrollY};
+              });
+              assert.ok(bounds.scroll>0 && bounds.top>=bounds.header-1, 'preview stays below the header as extraction controls scroll');
+            }
           } else {
             await place(.14,.57);
             await draft.waitFor();

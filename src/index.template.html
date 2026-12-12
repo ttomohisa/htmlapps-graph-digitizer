@@ -640,7 +640,35 @@
 .result-chart-head strong{color:var(--text);font-size:12px}
 #resultChart{display:block;width:100%;height:160px;border-radius:7px;background:#fbfcfa}
 button:focus-visible,.axis-field input:focus-visible,.field input:focus-visible {outline:2px solid var(--focus);outline-offset:2px}
-@media(min-width:601px){.control-panel.is-results-mode{max-height:calc(100vh - 120px);overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}}
+@media(min-width:601px){
+ .workflow-head{align-items:center;margin-bottom:14px;gap:8px 14px}
+ .workflow-head .step-nav{margin:0}
+ .workflow-head #workStatus:empty{display:none}
+ #imagePage > .hint,.input-source-group > .control-group-label,#cropModeButton:disabled,#toAxisButton:disabled{display:none}
+ #imagePage .input-source-group{padding:0;border:0;background:none;margin:12px 0 8px}
+ #projectOpenButton,#sampleButton{min-height:40px;border-color:transparent;background:transparent;color:var(--accent)}
+ #projectOpenButton:hover,#sampleButton:hover{background:var(--accent-soft)}
+ #previewPanel:has(#dropPrompt:not([hidden])) .view-toolbar{display:none}
+ #previewPanel:has(#dropPrompt:not([hidden])) .preview-area{min-height:300px}
+ #dropPrompt{width:min(340px,100%);border:1px dashed var(--line-strong);border-radius:13px;background:var(--surface);padding:24px 14px;gap:6px}
+ .is-drop-target #dropPrompt{border-color:var(--accent);background:var(--accent-soft)}
+ #dropPrompt svg{width:32px;height:32px}
+ .axis-field input,#toExtractButton,#graphCanvas{scroll-margin-top:calc(var(--header-height) + 14px)}
+ .axis-field:has(input:focus){border-color:var(--accent);background:var(--accent-soft)}
+ .axis-field input:focus{border-color:var(--accent);background:#f7fcfa}
+ .axis-list:has(input:focus) .axis-field.active:not(:focus-within){border-color:var(--line);background:transparent}
+ .axis-list:has(input:focus) .axis-field.active:not(:focus-within) button{border-color:var(--line);color:var(--text)}
+ #axisStatus:not(.is-error){position:absolute;width:1px;height:1px;padding:0;margin:-1px;border:0;clip-path:inset(50%);overflow:hidden}
+ .control-panel.is-results-mode{max-height:calc(100dvh - 120px);overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+}
+@media(min-width:821px){
+ .axis-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .axis-field{grid-template-columns:minmax(0,1fr);gap:5px;padding:7px}
+ .axis-field button{min-height:36px}
+}
+@media(min-width:901px) and (min-height:720px){
+ #previewPanel:has(#previewCanvasWrap:not([hidden])){position:sticky;top:calc(var(--header-height) + 12px)}
+}
 @media(max-width:820px){.editor-layout {grid-template-columns:minmax(230px,290px) minmax(0,1fr);gap:10px}.control-panel{padding:15px}.preview-area{min-height:240px}}
 @media(max-width:600px){
  body.has-mobile-bottom-bar {padding-bottom:calc(76px + env(safe-area-inset-bottom))}
@@ -723,14 +751,17 @@ button:focus-visible,.axis-field input:focus-visible,.field input:focus-visible 
     </div>
 
     <!-- APP:BEGIN Graph Digitizer workbench -->
-    <section class="workflow" aria-label="Graph Digitizer workbench">
-      <div class="workflow-head"><div><h2 id="workspaceTitle" data-i18n="workspaceTitle">XYグラフの数値化</h2><p data-i18n="workspaceBody">画像を読み込み、4点で軸を設定して点を追加します。</p></div><span class="preview-metrics" id="workStatus" role="status" aria-live="polite"></span></div>
+    <section class="workflow" aria-labelledby="workspaceTitle">
+      <h2 class="visually-hidden" id="workspaceTitle" data-i18n="workspaceTitle">XYグラフの数値化</h2>
+      <div class="workflow-head">
       <nav class="step-nav" aria-label="Workflow" id="stepNavigation">
         <button type="button" data-step="image" aria-current="step"><span class="step-index">1</span><span data-i18n="tabImage">画像</span></button>
         <button type="button" data-step="axis" disabled><span class="step-index">2</span><span data-i18n="tabAxis">軸</span></button>
         <button type="button" data-step="extract" disabled><span class="step-index">3</span><span data-i18n="tabExtract">抽出</span></button>
         <button type="button" data-step="results" disabled><span class="step-index">4</span><span data-i18n="tabResults">結果</span></button>
       </nav>
+        <span class="preview-metrics" id="workStatus" role="status" aria-live="polite"></span>
+      </div>
       <div class="editor-layout">
         <section class="preview-panel" id="previewPanel" aria-labelledby="previewTitle">
           <div class="preview-head"><div><h3 id="previewTitle" data-i18n="previewTitle">グラフのプレビュー</h3><span class="preview-metrics" id="imageMeta"></span></div>
@@ -744,8 +775,8 @@ button:focus-visible,.axis-field input:focus-visible,.field input:focus-visible 
             </div></div>
           <div class="preview-area" id="previewArea">
             <div class="drop-prompt" id="dropPrompt">
-              <svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="9" width="50" height="46" rx="6"/><path d="M18 43h31M18 35l8-8 8 6 9-14"/><circle cx="44" cy="19" r="3"/></svg>
-              <strong data-i18n="emptyTitle">グラフ画像またはPDFを追加</strong><p data-i18n="emptyBody">PNG・JPEG・WebP・PDFを選択またはドロップ。画像は貼り付けにも対応</p>
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+              <strong data-i18n="emptyTitle">ファイルをドロップ</strong><p data-i18n="emptyBody">画像・PDF・作業ファイル</p>
 
             </div>
             <div class="preview-canvas-wrap" id="previewCanvasWrap" hidden><canvas id="graphCanvas" tabindex="0" role="img" aria-label="Graph image with calibration and extracted point overlays" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Shift+ArrowLeft Shift+ArrowRight Shift+ArrowUp Shift+ArrowDown" data-mode="view"></canvas></div>
@@ -1500,9 +1531,9 @@ SOFTWARE.</pre>
           brandMeta: '軸校正・自動追跡',
           lead: 'グラフ画像やPDFからXY座標を読み取り、CSVに保存できます。',
           localBadge: '完全ローカル処理',
-          workspaceTitle: 'XYグラフの数値化', workspaceBody: '画像 → 軸の設定 → 点の抽出 → CSV保存',
+          workspaceTitle: 'XYグラフの数値化',
           tabImage:'画像', tabAxis:'軸', tabExtract:'抽出', tabResults:'結果',
-          previewTitle:'グラフのプレビュー', emptyTitle:'ここへファイルをドロップ',emptyBody:'画像・PDF・作業ファイルをドロップできます。画像は貼り付けにも対応',
+          previewTitle:'グラフのプレビュー', emptyTitle:'ファイルをドロップ',emptyBody:'画像・PDF・作業ファイル',
           emptyHint:'ファイルは外部に送信されません。',chooseImage:'画像を選択',fileFallback:'ファイルから選択',choosePdf:'PDFを選択',imageTitle:'1. 画像 / PDFを追加',
           imageHint:'画像またはPDFのページからXYグラフを読み込みます。', sample:'サンプルで試す',
           projectTitle:'作業ファイル',projectLead:'画像・軸設定・系列・抽出点を1つのファイルに保存して、あとから再開できます。',openProject:'作業ファイルを開く',saveProject:'作業ファイルを保存',
@@ -1510,7 +1541,7 @@ SOFTWARE.</pre>
           projectSaveStarted:'{filename} のダウンロードを開始しました。',projectSaveError:'作業ファイルを作成できませんでした。画像や端末の空きメモリを確認してください。',projectSaveTooLarge:'作業ファイルが96 MiBを超えるため保存できません。作業画像を切り抜くか縮小してください。',projectSaveNeedsImage:'保存する作業画像がありません。',
           projectTypeError:'Graph Digitizerの作業ファイル（.graphdigitizer.json）を選択してください。',projectTooLarge:'作業ファイルが96 MiBを超えています。読み込めません。',projectReadError:'作業ファイルを読み込めませんでした。ファイルが壊れているか、形式が正しくありません。現在の作業は保持しています。',projectUnsupported:'この作業ファイルは新しい形式で保存されています。このバージョンでは開けません。現在の作業は保持しています。',projectInvalidImage:'作業ファイル内の画像を復元できませんでした。現在の作業は保持しています。',
           projectLoadConfirmTitle:'保存した作業を開きますか？',projectLoadConfirmBody:'現在の未保存の作業は置き換わります。必要なら先に作業ファイルを保存してください。',projectLoadedToast:'作業を復元しました。',projectStatusUnsaved:'未保存',projectSizeLimit:'作業ファイルは96 MiBまで。元PDF全体は保存せず、選んだ作業画像だけを含めます。',
-          pasteHint:'画像・PDF・作業ファイルはドラッグ＆ドロップ、画像はCtrl / ⌘ + Vの貼り付けにも対応します。',replaceImage:'画像を交換',
+          pasteHint:'画像は Ctrl / ⌘ + V でも追加できます。',replaceImage:'画像を交換',
           reset:'作業をリセット', sizeLimit:'画像：20 MiB／1600万画素まで。PDF：80 MiBまで。作業は自動保存されません。続きから再開する場合は作業ファイルを保存してください。',
           nextAxis:'次へ：軸を設定',axisTitle:'2. 軸を設定',axisHint:'X軸とY軸にある目盛りを各2か所クリックし、目盛りの数値を入力します。',
           axisLimit:'線形／log10を軸ごとに選べます。わずかに回転した直線XY軸にも対応し、数値を変更しても抽出点の画像位置は保持します。',xAxisScale:'X軸の種類',yAxisScale:'Y軸の種類',scaleLinear:'線形',scaleLog10:'log10',
@@ -1527,7 +1558,7 @@ SOFTWARE.</pre>
           download:'CSVを保存',backExtract:'抽出に戻る',
           helpTitle:'使い方と注意事項',close:'閉じる',helpBasicsTitle:'基本操作',
           helpStep1:'画像またはPDFを追加します。PDFはページを選んで必要な範囲を作業画像として切り出せます。',
-          helpStep2:'X軸とY軸で、数値がわかる目盛りを2つずつ選びます。スマホでは目盛りをタップし、ルーペで位置を合わせて値を入力します。',
+          helpStep2:'X軸とY軸で、数値がわかる目盛りを2つずつ選びます。PCは目盛りをクリックして値を入力し、Enterで次へ。スマホはルーペで位置と値を合わせます。',
           helpStep3:'「抽出」で曲線を手動クリックするか自動追跡します。自動結果はプレビューしてから系列へ反映し、必要な点を修正してCSVを保存します。',
           helpPrivacyTitle:'プライバシー',helpPrivacyBody:'読み込んだ画像・PDF・数値、作業ファイルの内容はこのブラウザー内だけで処理します。実行時に入力データをサーバーへアップロードしません。PDF.jsも単一HTML内に含めています。',
           helpNotesTitle:'できること・できないこと',helpNoteStorage:'作業は自動保存されません。編集を続ける場合は、ページを閉じる前に作業ファイルを保存してください。CSVは数値の再利用用、作業ファイルは編集再開用です。',
@@ -1544,7 +1575,7 @@ SOFTWARE.</pre>
           imageTypeError:'PNG・JPEG・WebPの画像を選択してください。',imageSizeError:'画像サイズが20 MiBを超えています。小さい画像を選んでください。',
           imagePixelsError:'画像が1600万画素を超えています。事前に切り抜きや縮小をしてください。',
           imageReadError:'画像を読み込めませんでした。形式やファイルの破損を確認してください。現在の作業は保持しています。',imageMemoryError:'画像の展開に必要なメモリを確保できませんでした。画像を縮小するか、他のタブを閉じてからもう一度試してください。現在の作業は保持しています。',imageMemoryWarning:'この画像は大きいため、この端末では自動追跡や作業保存が重くなる可能性があります。必要なら先にグラフ部分を切り抜いてください。',
-          imageMissing:'まず画像を追加してください。',axisNext:'次に {axis} の目盛りを画像上でクリックしてください。',
+          imageMissing:'まず画像を追加してください。',axisNext:'次に {axis} の目盛りを画像上でクリックしてください。',desktopAxisValueHint:'{axis}の値を入力して Enter。',
           axisDone:'校正が完了しました。曲線をクリックして点を追加できます。',
           axisInvalid:'4つの目盛りの位置と数値を確認してください。',
           axisSameValue:'{axis}の2点には異なる数値を入力してください。',
@@ -1591,9 +1622,9 @@ SOFTWARE.</pre>
           brandMeta:'Axis calibration · Auto-tracing',
           lead:'Read XY values from graph images or PDFs and save them as CSV.',
           localBadge:'Fully local processing',
-          workspaceTitle:'Digitize an XY graph',workspaceBody:'Image → calibrate axes → pick points → save CSV',
+          workspaceTitle:'Digitize an XY graph',
           tabImage:'Image',tabAxis:'Axes',tabExtract:'Extract',tabResults:'Results',
-          previewTitle:'Graph preview',emptyTitle:'Drop a file here',emptyBody:'Drop an image, PDF, or project file. Images can also be pasted.',
+          previewTitle:'Graph preview',emptyTitle:'Drop a file here',emptyBody:'Image, PDF, or project file',
           emptyHint:'Your file is not sent to a server.',chooseImage:'Choose image',fileFallback:'Choose from files',choosePdf:'Choose PDF',imageTitle:'1. Add image / PDF',
           imageHint:'Load an XY graph from an image or a PDF page.',sample:'Try sample',
           projectTitle:'Project file',projectLead:'Save the working image, calibration, series, and extracted points in one file so you can resume later.',openProject:'Open project file',saveProject:'Save project file',
@@ -1601,7 +1632,7 @@ SOFTWARE.</pre>
           projectSaveStarted:'Started downloading {filename}.',projectSaveError:'Could not create the project file. Check the working image and available memory.',projectSaveTooLarge:'The project would exceed 96 MiB. Crop or reduce the working image before saving.',projectSaveNeedsImage:'There is no working image to save.',
           projectTypeError:'Choose a Graph Digitizer project file (.graphdigitizer.json).',projectTooLarge:'This project file is over 96 MiB and cannot be opened.',projectReadError:'Could not open this project file. It may be damaged or invalid. Your current work is unchanged.',projectUnsupported:'This project uses a newer file format that this version cannot open. Your current work is unchanged.',projectInvalidImage:'The working image inside this project could not be restored. Your current work is unchanged.',
           projectLoadConfirmTitle:'Open this saved project?',projectLoadConfirmBody:'Your current unsaved work will be replaced. Save a project file first if you need to keep it.',projectLoadedToast:'Project restored.',projectStatusUnsaved:'Unsaved',projectSizeLimit:'Project files up to 96 MiB are supported. Only the selected working image is saved; the original PDF is not included.',
-          pasteHint:'Drag and drop images, PDFs, or project files; images can also be pasted with Ctrl / ⌘ + V.',replaceImage:'Replace image',
+          pasteHint:'Paste an image with Ctrl / ⌘ + V.',replaceImage:'Replace image',
           reset:'Reset work',sizeLimit:'Image: up to 20 MiB / 16 megapixels. PDF: up to 80 MiB. Work is not autosaved; save a project file if you want to resume later.',
           nextAxis:'Next: calibrate axes',axisTitle:'2. Calibrate axes',axisHint:'Click two known tick marks on each axis and enter their values.',
           axisLimit:'Choose linear or log10 independently for X and Y. Slightly rotated straight XY axes are supported, and changing values keeps picked image positions.',xAxisScale:'X axis scale',yAxisScale:'Y axis scale',scaleLinear:'Linear',scaleLog10:'log10',
@@ -1618,7 +1649,7 @@ SOFTWARE.</pre>
           download:'Save CSV',backExtract:'Back to extract',
           helpTitle:'How to use & limitations',close:'Close',helpBasicsTitle:'Basic steps',
           helpStep1:'Add an image or PDF. For a PDF, choose a page and optionally crop the graph area before using it as the working image.',
-          helpStep2:'Choose two ticks with known values on each axis. On a phone, tap a tick, fine-tune its position in the magnifier, and enter its value there.',
+          helpStep2:'Choose two ticks on each axis. On a computer, click a tick, type its value, and press Enter. On a phone, set the position and value in the magnifier.',
           helpStep3:'In Extract, click the curve manually or use auto-trace. Preview automatic results before applying them, then fix points as needed and save CSV.',
           helpPrivacyTitle:'Privacy',helpPrivacyBody:'Images, PDFs, values, and project data are processed in your browser. Input data is not uploaded at runtime, and PDF.js is embedded in the standalone HTML.',
           helpNotesTitle:'What it can and cannot do',helpNoteStorage:'Work is not autosaved. Save a project file before closing the page if you want to continue editing later. CSV is for reusing values; project files are for resuming edits.',
@@ -1635,7 +1666,7 @@ SOFTWARE.</pre>
           imageTypeError:'Choose a PNG, JPEG, or WebP image.',imageSizeError:'The image is over 20 MiB. Choose a smaller one.',
           imagePixelsError:'The image exceeds 16 megapixels. Crop or resize it before importing.',
           imageReadError:'Could not decode this image. Check the file type or integrity. Your current work is unchanged.',imageMemoryError:'There was not enough memory to decode this image. Reduce the image size or close other tabs, then try again. Your current work is unchanged.',imageMemoryWarning:'This is a large image for this device. Auto-tracing and project saving may be slower; crop to the graph area first if needed.',
-          imageMissing:'Add an image first.',axisNext:'Click the {axis} tick on the graph image.',
+          imageMissing:'Add an image first.',axisNext:'Click the {axis} tick on the graph image.',desktopAxisValueHint:'Enter the value for {axis}, then press Enter.',
           axisDone:'Calibration is complete. You can now pick points on the curve.',
           axisInvalid:'Check all four tick positions and numerical values.',
           axisSameValue:'Enter two different numerical values for {axis}.',
@@ -2377,6 +2408,13 @@ SOFTWARE.</pre>
           $('#previewPanel').scrollIntoView({block:'start',behavior:'instant'});
         }
       }
+      function axisCanvasHint(validation,includeFocused=true) {
+        const entry=includeFocused?document.activeElement?.dataset.axisInput:null;
+        if(entry&&matchMedia('(min-width:601px)').matches)return format('desktopAxisValueHint',{axis:entry.toUpperCase()});
+        const pending=state.currentAxis||nextAxis();
+        if(pending)return format('axisNext',{axis:pending.toUpperCase()});
+        return validation.ok?translate('axisDone'):format(validation.reason,{axis:validation.axis});
+      }
       function render() {
         if(touchDraft?.mode==='editPoint'&&!isPointEditDraftCurrent())clearTouchDraft();
         const validation = currentCalibration();
@@ -2447,7 +2485,7 @@ SOFTWARE.</pre>
         const workText=!state.image ? translate('statusEmpty') : !validation.ok ? translate('statusCalibrating') : state.points.length ? format('statusPoints',{count:state.points.length}) : translate('statusReady');
         $('#workStatus').textContent=state.image&&state.dirty?`${workText} · ${translate('projectStatusUnsaved')}`:workText;
         const projectStatus=$('#projectStatus');projectStatus.textContent=state.projectLoading?translate('projectLoading'):!state.image?translate('projectEmpty'):state.dirty?translate('projectUnsaved'):format('projectSaved',{filename:state.projectFileName||safeProjectFilename()});projectStatus.classList.toggle('is-warning',!!state.image&&state.dirty);projectStatus.classList.toggle('is-success',!!state.image&&!state.dirty);
-        $('#canvasHint').textContent = pdfActive ? (pdfState.cropMode?translate('pdfCropHint'):pdfStatusText()) : state.view.cropMode?translate('cropHint'):state.trace.colorPickMode?translate('tracePickColorHint'):state.trace.rangeMode?translate('traceRangeHint'):state.trace.startMode?translate('traceStartHint'):!state.image ? translate('emptyHint') : state.step === 'axis' ? (validation.ok ? translate('axisDone') : format('axisNext',{axis:(state.currentAxis || nextAxis() || 'x1').toUpperCase()})) : state.step === 'extract' ? (state.trace.preview?.mode==='marker'?translate('traceMarkerDeleteHint'):translate('extractHint')) : state.step === 'results'?translate('resultOverlayHint'):translate('imagePreviewHint');
+        $('#canvasHint').textContent = pdfActive ? (pdfState.cropMode?translate('pdfCropHint'):pdfStatusText()) : state.view.cropMode?translate('cropHint'):state.trace.colorPickMode?translate('tracePickColorHint'):state.trace.rangeMode?translate('traceRangeHint'):state.trace.startMode?translate('traceStartHint'):!state.image ? translate('emptyHint') : state.step === 'axis' ? axisCanvasHint(validation) : state.step === 'extract' ? (state.trace.preview?.mode==='marker'?translate('traceMarkerDeleteHint'):translate('extractHint')) : state.step === 'results'?translate('resultOverlayHint'):translate('imagePreviewHint');
         $('#graphCanvas').dataset.mode=state.view.cropMode?'crop':state.trace.rangeMode?'trace-range':state.trace.colorPickMode?'trace-color':state.trace.startMode?'trace-start':pointerAction?.kind==='pan'&&pointerAction?.moved?'drag':state.step==='axis'||state.step==='extract'?'edit':'view';
         renderRows(validation);renderReview(validation);renderCsvPreview(validation);
         drawResultChart(validation);
@@ -3027,6 +3065,12 @@ SOFTWARE.</pre>
         if (px<0||py<0||px>state.imageWidth||py>state.imageHeight)return null;
         return {px,py};
       }
+      function focusDesktopAxisControl(control) {
+        control.focus({preventScroll:true});
+        const headerBottom=$('.app-header').getBoundingClientRect().bottom;
+        const box=control.getBoundingClientRect();
+        if(box.top<headerBottom || box.bottom>window.innerHeight)control.scrollIntoView({block:'nearest',behavior:'instant'});
+      }
       function onCanvasClick(event) {
         if(!state.image || state.view.cropMode || state.trace.rangeMode || spaceHeld || skipClick){skipClick=false;return;}
         const point=imagePointFromEvent(event);if(!point)return;
@@ -3050,6 +3094,10 @@ SOFTWARE.</pre>
           // Once all four markers exist, a new canvas click must not silently move the last marker.
           // The user can explicitly select a marker to re-calibrate it.
           state.currentAxis=nextAxis();render();
+          if(matchMedia('(min-width:601px)').matches){
+            const input=document.querySelector(`[data-axis-input="${axis}"]`);
+            focusDesktopAxisControl(input);input.select();
+          }
         } else if(state.step==='extract' && currentCalibration().ok) {
           const near=findNearestPoint(event,11);
           if(near) {state.selectedId=near.id;state.activeSeriesId=near.seriesId;renderSeriesList();render();return;}
@@ -3213,12 +3261,25 @@ SOFTWARE.</pre>
         state.currentAxis=button.dataset.axisSelect;render();$('#graphCanvas').focus({preventScroll:true});
       }));
       document.querySelectorAll('[data-axis-input]').forEach(input=>{
-        input.addEventListener('focus',()=>{input.dataset.undoOrigin=state.values[input.dataset.axisInput];input.dataset.undoDirty=state.dirty?'1':'0';});
+        input.addEventListener('focus',()=>{
+          input.dataset.undoOrigin=state.values[input.dataset.axisInput];input.dataset.undoDirty=state.dirty?'1':'0';
+          if(state.step==='axis'&&matchMedia('(min-width:601px)').matches)$('#canvasHint').textContent=axisCanvasHint(currentCalibration());
+        });
+        input.addEventListener('blur',()=>{
+          if(state.step==='axis'&&matchMedia('(min-width:601px)').matches)$('#canvasHint').textContent=axisCanvasHint(currentCalibration(),false);
+        });
         input.addEventListener('change',()=>{if(input.dataset.undoOrigin!==undefined&&input.value!==input.dataset.undoOrigin){
           const previous=snapshot();previous.values[input.dataset.axisInput]=input.dataset.undoOrigin;previous.dirty=input.dataset.undoDirty==='1';recordHistory(previous);
         }delete input.dataset.undoOrigin;delete input.dataset.undoDirty;});
         input.addEventListener('input',()=>{
-        state.values[input.dataset.axisInput]=input.value;markDirty();render();
+          state.values[input.dataset.axisInput]=input.value;markDirty();render();
+        });
+        input.addEventListener('keydown',event=>{
+          if(event.key!=='Enter'||event.isComposing||event.keyCode===229||!matchMedia('(min-width:601px)').matches)return;
+          event.preventDefault();
+          if(state.step!=='axis')return;
+          if(nextAxis())focusDesktopAxisControl($('#graphCanvas'));
+          else if(currentCalibration().ok)focusDesktopAxisControl($('#toExtractButton'));
         });
       });
       for(const [selector,axis] of [['#xAxisScale','x'],['#yAxisScale','y']]){

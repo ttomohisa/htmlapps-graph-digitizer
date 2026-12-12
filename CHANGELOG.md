@@ -15,6 +15,8 @@
 
 ## Unreleased
 
+- Simplify desktop file selection and keep the graph visible while scrolling on larger screens. Clicking an axis tick focuses its value field; Enter continues calibration.
+
 - On phones, enter each axis tick value in the magnifier and confirm it with its position. Keep image and PDF pickers prominent and retain the Files fallback without desktop drag-and-drop instructions.
 
 - Keep the last note readable above the fixed mobile tabs when scrolling to the bottom.
