@@ -717,7 +717,58 @@ button:focus-visible,.axis-field input:focus-visible,.field input:focus-visible 
       *,*::before,*::after { scroll-behavior:auto!important; transition-duration:.001ms!important; animation-duration:.001ms!important; animation-iteration-count:1!important; }
     }
     @media (max-width: 600px) { body > footer, .local-badge { display: none; } }
-</style>
+
+    /* Browser Kitty header controls. Keep the touch targets on both layouts. */
+    [data-bk-actions] {
+      --bk-control-color: #666963;
+      --bk-control-hover: #20211f;
+      justify-content: flex-end;
+      align-items: center;
+      column-gap: 16px;
+    }
+    [data-bk-actions] > button[data-bk-action] {
+      box-sizing: border-box;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      flex: 0 0 44px;
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      min-height: 44px;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      box-shadow: none;
+      color: var(--bk-control-color);
+      font: 750 12px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      letter-spacing: normal;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    [data-bk-actions] > [data-bk-action="help"] svg {
+      display: block;
+      width: 20px;
+      height: 20px;
+    }
+    [data-bk-actions] > button[data-bk-action]:hover {
+      color: var(--bk-control-hover);
+      background: transparent;
+      box-shadow: none;
+    }
+    [data-bk-actions] > button[data-bk-action]:active { transform: none; opacity: .65; }
+    [data-bk-actions] > button[data-bk-action]:focus:not(:focus-visible) { outline: none; }
+    [data-bk-actions] > button[data-bk-action]:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: -3px;
+    }
+    @media (max-width: 680px), (pointer: coarse) {
+      [data-bk-actions] { column-gap: 8px; }
+    }
+  </style>
 </head>
 <body class="has-mobile-bottom-bar">
   <div id="appAnnouncer" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div>
@@ -732,9 +783,9 @@ button:focus-visible,.axis-field input:focus-visible,.field input:focus-visible 
           <p class="brand-meta" data-i18n="brandMeta">軸校正・自動追跡</p>
         </div>
       </div>
-      <div class="header-actions">
-        <button class="language-button" id="languageButton" type="button" aria-label="英語に切り替え" title="英語に切り替え">EN</button>
-        <button class="icon-button header-icon-button" id="helpButton" type="button" data-i18n-title="helpTitle" data-i18n-aria-label="helpTitle" title="使い方と注意事項" aria-label="使い方と注意事項">
+      <div class="header-actions" data-bk-actions>
+        <button class="language-button" id="languageButton" type="button" aria-label="英語に切り替え" title="英語に切り替え" data-bk-action="language">EN</button>
+        <button class="icon-button header-icon-button" id="helpButton" type="button" data-i18n-title="helpTitle" data-i18n-aria-label="helpTitle" title="使い方と注意事項" aria-label="使い方と注意事項" data-bk-action="help" aria-haspopup="dialog" aria-controls="helpDialog">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.8 9a2.35 2.35 0 1 1 3.72 1.9c-.92.67-1.52 1.12-1.52 2.1"/><path d="M12 17h.01"/></svg>
         </button>
       </div>
@@ -991,7 +1042,7 @@ button:focus-visible,.axis-field input:focus-visible,.field input:focus-visible 
     </div>
   </dialog>
 
-  <dialog id="helpDialog" aria-labelledby="helpTitle">
+  <dialog id="helpDialog" aria-labelledby="helpTitle" data-bk-panel="help">
     <div class="dialog-header">
       <h2 id="helpTitle" data-i18n="helpTitle">使い方と注意事項</h2>
       <button class="dialog-close" id="closeHelpButton" type="button" data-i18n-title="close" data-i18n-aria-label="close" title="閉じる" aria-label="閉じる">
@@ -1647,7 +1698,7 @@ SOFTWARE.</pre>
           csvPreviewTitle:'CSV preview',csvPreviewLead:'Choose the series and format, inspect the content, then save it.',csvSeriesTargetLabel:'Series to save',csvSeriesAll:'All series',csvPreviewMeta:'{points} points · {series} series · {segments} segments · {filename}',csvPreviewTruncated:'Showing first {shown} lines of {total}',copyCsv:'Copy CSV',selectCsv:'Select preview',csvCopied:'CSV copied to the clipboard.',csvCopyFailed:'Automatic copy was unavailable. Select the preview and copy it manually.',
           copySpreadsheet:'Copy for spreadsheet',spreadsheetHint:'Copy the selected series and format as tab-separated text, then paste into Excel or Google Sheets.',spreadsheetCopied:'All spreadsheet rows copied.',spreadsheetCopyFailed:'Automatic copy was unavailable. Manually copy the selected full text.',spreadsheetFallbackTitle:'Spreadsheet text (all rows)',selectSpreadsheet:'Select all rows',helpSpreadsheet:'Copy for spreadsheet copies all rows in the selected series, format, and order as TSV. Tabs, line breaks, and control characters in series names become spaces; names starting with formula markers or quotes receive an apostrophe prefix. Some paste targets display that apostrophe; numeric interpretation depends on locale. Original series names and CSV are unchanged. If clipboard access fails, select and copy the full text shown.',
           download:'Save CSV',backExtract:'Back to extract',
-          helpTitle:'How to use & limitations',close:'Close',helpBasicsTitle:'Basic steps',
+          helpTitle:'How to use & notes',close:'Close',helpBasicsTitle:'Basic steps',
           helpStep1:'Add an image or PDF. For a PDF, choose a page and crop the graph if needed. Try sample opens a graph with its axes already set.',
           helpStep2:'Choose two ticks on each axis. On a computer, click a tick, type its value, and press Enter. On a phone, set the position and value in the magnifier.',
           helpStep3:'In Extract, click the curve manually or use auto-trace. Preview automatic results before applying them, then fix points as needed and save CSV.',
