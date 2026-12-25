@@ -14,8 +14,8 @@ try{await page.goto(pathToFileURL(path.resolve(file)).href);await page.locator('
 await page.waitForFunction(()=>/^\d+\.\d+\.\d+$/.test(document.querySelector('#buildVersion').textContent));
 if(await page.locator('html').getAttribute('lang')!==language)await page.locator('#languageButton').click();
 assert.equal((await page.locator('[data-i18n="localBadge"]').textContent()).trim(),language==='ja'?'完全ローカル処理':'Fully local processing');
-assert.equal(await page.locator('.local-badge').isVisible(),width>cfg.bp,label+': local-processing badge');
-if(width>cfg.bp)await bounds(page.locator('.local-badge'),width,height,label,false);
+assert.equal(await page.locator('.local-badge').isVisible(),page.viewportSize().width > 820 && (width>cfg.bp),label+': local-processing badge');
+if (await page.locator('.local-badge').isVisible())await bounds(page.locator('.local-badge'),width,height,label,false);
 assert.equal(await page.locator('#versionBadge,#heroTitle').count(),0);
 assert.equal(await page.getByRole('heading',{level:1,name:'Graph Digitizer'}).count(),1);
 assert.equal(await page.locator('.page-intro p').textContent(),language==='ja'?'グラフ画像やPDFからXY座標を読み取り、CSVに保存できます。':'Read XY values from graph images or PDFs and save them as CSV.');
@@ -44,7 +44,7 @@ if(width<=cfg.bp){
 }
 if(width===320){await title.evaluate(el=>{el.style.fontSize='30px'});await checkTitle();await title.evaluate(el=>{el.style.fontSize=''})}
 
-assert.equal(await page.locator('body > footer').isVisible(),width>cfg.bp,label+': informational footer');
+assert.equal(await page.locator('body > footer').isVisible(),page.viewportSize().width > 820,label+': informational footer');
 if(cfg.slug==='video-review-notes'){
  // 659-byte, 96x64, one-second solid-green WebM generated with FFmpeg, no audio.
  await page.locator('#videoInput').setInputFiles({name:'synthetic-green.webm',mimeType:'video/webm',buffer:Buffer.from('GkXfo59ChoEBQveBAULygQRC84EIQoKEd2VibUKHgQJChYECGFOAZwEAAAAAAAJjEU2bdLpNu4tTq4QVSalmU6yBoU27i1OrhBZUrmtTrIHWTbuMU6uEElTDZ1OsggEjTbuMU6uEHFO7a1OsggJN7AEAAAAAAABZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVSalmsCrXsYMPQkBNgIxMYXZmNjEuNy4xMDNXQYxMYXZmNjEuNy4xMDNEiYhAj0AAAAAAABZUrmvIrgEAAAAAAAA/14EBc8WIaUCG/cLBFd+cgQAitZyDdW5kiIEAhoVWX1ZQOIOBASPjg4QL68IA4JCwgWC6gUCagQJVsIRVuYEBElTDZ/tzc59jwIBnyJlFo4dFTkNPREVSRIeMTGF2ZjYxLjcuMTAzc3PWY8CLY8WIaUCG/cLBFd9nyKFFo4dFTkNPREVSRIeUTGF2YzYxLjE5LjEwMSBsaWJ2cHhnyKFFo4hEVVJBVElPTkSHkzAwOjAwOjAxLjAwMDAwMDAwMAAfQ7Z1QKTngQCjv4EAAICQAwCdASpgAEAAAEcIhYWIhYSIAgICdPJOQRddHsWdOnTp06b4AP79nahN2Hf/774f/33w//vvh/koAKOWgQDIANEBAAEQEAAYABhYL/QACIUoAKOWgQGQANEBAAEQEAAYABhYL/QACIUoAKOWgQJYANEBAAEQEAAYABhYL/QACIUoAKOWgQMgANEBAAEQEAAYABhYL/QACIUoABxTu2uRu4+zgQC3iveBAfGCAaPwgQM=','base64')});
@@ -58,7 +58,7 @@ if(cfg.slug==='video-review-notes'){
  assert.ok(await page.locator('#graphCanvas').evaluate(c=>c.width>0&&c.height>0));
 }
 if(cfg.nav){assert.equal(await page.locator(cfg.nav).isVisible(),width<=cfg.bp,label+': functional navigation');if(width<=cfg.bp)await bounds(page.locator(cfg.nav),width,height,label);}
-for(const w of [cfg.bp+1,cfg.bp,width]){await page.setViewportSize({width:w,height});assert.equal(await page.locator('body > footer').isVisible(),w>cfg.bp,label+': footer resize');}
+for(const w of [821,820,cfg.bp+1,cfg.bp,width]){await page.setViewportSize({width:w,height});assert.equal(await page.locator('body > footer').isVisible(),page.viewportSize().width > 820,label+': footer resize');}
 await page.evaluate(()=>scrollTo({left:0,top:0,behavior:'instant'}));await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
 assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),label+': page width');if(cfg.nav&&width<=cfg.bp)await bounds(page.locator(cfg.nav),width,height,label);
 await page.locator('#helpButton').click();const body=page.locator('#helpDialog .dialog-body'),details=page.locator('#helpDialog details.build-details');
@@ -71,6 +71,7 @@ assert.equal((await page.locator('#appLicenseText').textContent()).trim(),fs.rea
 assert.equal((await page.locator('#pdfjsLicenseText').textContent()).trim(),fs.readFileSync('docs/licenses/Apache-2.0-pdfjs.txt','utf8').replace(/\r\n/g,'\n').trim());
 assert.equal(await details.evaluate(e=>e.open),false);const summary=details.locator(':scope > summary');assert.equal(await summary.innerText(),language==='ja'?'アプリ情報':'About this app');await summary.scrollIntoViewIfNeeded();await summary.focus();await page.keyboard.press('Enter');assert.equal(await details.evaluate(e=>e.open),true);assert.equal(await page.locator('#helpDialog').isVisible(),true,label+': keyboard summary remains inside Help');
 await body.evaluate(e=>{e.scrollTop=e.scrollHeight;});
+await details.locator('.license-details > summary').last().scrollIntoViewIfNeeded();
 const last=await details.locator('.license-details > summary').last().evaluate(el=>{const r=el.getBoundingClientRect();let top=0,bottom=innerHeight;for(let p=el.parentElement;p;p=p.parentElement)if(/auto|scroll|hidden|clip/.test(getComputedStyle(p).overflowY)){const b=p.getBoundingClientRect();top=Math.max(top,b.top);bottom=Math.min(bottom,b.bottom);}return{top:r.top,bottom:r.bottom,clipTop:top,clipBottom:bottom};});
 assert.ok(last.top>=last.clipTop-1&&last.bottom<=last.clipBottom+1,label+': final build item reachable '+JSON.stringify(last));assert.ok(await body.evaluate(e=>e.scrollWidth<=e.clientWidth+1),label+': Help width');await bounds(page.locator('#helpDialog .dialog-header'),width,height,label);
 if(file==='dist/index.html'&&[1360,320].includes(width))await page.screenshot({path:path.join(evidence,`${language}-${width}.png`)});

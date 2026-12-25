@@ -1,0 +1,50 @@
+{
+  "license": "MIT License",
+  "licenseHeading": "MIT License",
+  "copyright": "Copyright (c) 2026 ttomohisa",
+  "repository": "",
+  "includeNotices": true,
+  "bundled": [
+    {
+      "name": "pdfjs-dist 6.3.289",
+      "file": "licenses/bundled/pdfjs-dist-LICENSE.txt",
+      "sha256": "4bf96504d6e83ce5c6fc7167f1795d9ceaa68e70ab86bc5d08ab93184262bbbe"
+    },
+    {
+      "name": "pdfjs-dist 6.3.289 · wasm/LICENSE_JBIG2",
+      "file": "licenses/bundled/pdfjs-dist-wasm-LICENSE_JBIG2.txt",
+      "sha256": "a09def2a0a251705320a5eaf16ea8fc0ea4fc2a654d6a3eeac01c5c5ce97afd1"
+    },
+    {
+      "name": "pdfjs-dist 6.3.289 · wasm/LICENSE_OPENJPEG",
+      "file": "licenses/bundled/pdfjs-dist-wasm-LICENSE_OPENJPEG.txt",
+      "sha256": "c6eabdaa28c0bf5e77d7b6cce35bff0a1a0397448a8facbe33e6297bbf4a0c05"
+    },
+    {
+      "name": "pdfjs-dist 6.3.289 · wasm/LICENSE_PDFJS_JBIG2",
+      "file": "licenses/bundled/pdfjs-dist-wasm-LICENSE_PDFJS_JBIG2.txt",
+      "sha256": "e56959853f2b7763bc22e521184717965e7164ffb439ca63c2b0689a3eaf76bd"
+    },
+    {
+      "name": "pdfjs-dist 6.3.289 · wasm/LICENSE_PDFJS_OPENJPEG",
+      "file": "licenses/bundled/pdfjs-dist-wasm-LICENSE_PDFJS_OPENJPEG.txt",
+      "sha256": "5b8278280548d21c84c86195843a1dee213884e72e9be62649ec60d28f239f9a"
+    },
+    {
+      "name": "pdfjs-dist 6.3.289 · wasm/LICENSE_PDFJS_QCMS",
+      "file": "licenses/bundled/pdfjs-dist-wasm-LICENSE_PDFJS_QCMS.txt",
+      "sha256": "1847e0e0698142ed4347c1441a9fa81c8fbddd44b1d8bbcd5e3647f991759d7f"
+    },
+    {
+      "name": "pdfjs-dist 6.3.289 · wasm/LICENSE_QCMS",
+      "file": "licenses/bundled/pdfjs-dist-wasm-LICENSE_QCMS.txt",
+      "sha256": "15ded6b861790e9ebffe2092617ef711e08ebaead94232394dbd972546beabe4"
+    }
+  ],
+  "sources": [
+    {
+      "component": "pdfjs-dist 6.3.289",
+      "sha256": "06f25e887adc6489f04c9fcb14198c77e4e5623a59a0bba5c4cea5838a4f1241"
+    }
+  ]
+}
