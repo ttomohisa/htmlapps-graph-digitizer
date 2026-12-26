@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.4 - 2026-12-26
+
+- Status messages stay clear of controls and allow clicks and taps through the message text.
+
 ## Unreleased
 
 - Place the version and app license in the desktop footer. Make version details, source and the license available offline in Help on phones and desktops.
