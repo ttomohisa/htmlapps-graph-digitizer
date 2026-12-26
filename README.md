@@ -229,3 +229,9 @@ In Help, open **About this app** for the version, UTC build time, full app licen
 ## v1.0.4
 
 Status messages stay clear of controls and allow clicks and taps through the message text.
+
+## v1.0.5
+
+Keep zoom, fit and calibration controls visible after loading an image. The brief confirmation uses the title area beside the app icon on narrow screens.
+
+After building, run `node scripts/verify-ux.cjs` with Playwright available to check these interactions in Japanese and English.

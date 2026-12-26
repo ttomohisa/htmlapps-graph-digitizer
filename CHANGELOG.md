@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.5 - 2026-12-26
+
+- Keep zoom, fit and calibration controls visible after loading an image. The brief confirmation uses the title area beside the app icon on narrow screens.
+
 ## 1.0.4 - 2026-12-26
 
 - Status messages stay clear of controls and allow clicks and taps through the message text.
