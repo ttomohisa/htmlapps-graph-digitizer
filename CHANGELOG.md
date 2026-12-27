@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.6 - 2026-12-27
+
+- Controls for the current step now have distinct names for assistive technology.
+
 ## 1.0.5 - 2026-12-26
 
 - Keep zoom, fit and calibration controls visible after loading an image. The brief confirmation uses the title area beside the app icon on narrow screens.
