@@ -235,3 +235,7 @@ Status messages stay clear of controls and allow clicks and taps through the mes
 Keep zoom, fit and calibration controls visible after loading an image. The brief confirmation uses the title area beside the app icon on narrow screens.
 
 After building, run `node scripts/verify-ux.cjs` with Playwright available to check these interactions in Japanese and English.
+
+## v1.0.6
+
+Controls for the current step now have distinct names for assistive technology.

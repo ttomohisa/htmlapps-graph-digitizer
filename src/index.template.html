@@ -887,7 +887,7 @@ button:focus-visible,.axis-field input:focus-visible,.field input:focus-visible 
           </div>
           <div class="preview-foot"><span id="canvasHint" data-i18n="emptyHint">画像は外部に送信されません。</span><strong id="canvasCoordinates" aria-live="off"></strong></div>
         </section>
-        <aside class="control-panel" aria-label="Current step controls">
+        <div role="group" class="control-panel" aria-label="現在のステップの操作" data-i18n-aria-label="stepControls">
           <section class="step-pane app-mobile-page is-mobile-active" id="imagePage" data-page="image">
             <h3 data-i18n="imageTitle">1. 画像を追加</h3><p class="hint" data-i18n="imageHint">線形XYグラフの画像を1枚読み込みます。</p>
             <input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp" hidden aria-label="Choose PNG, JPEG or WebP image">
@@ -1040,7 +1040,7 @@ button:focus-visible,.axis-field input:focus-visible,.field input:focus-visible 
               <div class="results-footer-actions"><button class="button primary" type="button" id="downloadButton" data-i18n="download" disabled>CSVを保存</button><div class="results-secondary-actions"><button class="button" type="button" id="projectSaveResultButton" data-i18n="saveProject" disabled>作業ファイルを保存</button><button class="button" type="button" id="backExtractButton" data-i18n="backExtract">抽出に戻る</button></div></div>
             </section>
           </section>
-        </aside>
+        </div>
       </div>
       <div class="touch-precision" id="touchPrecision" hidden role="dialog" aria-modal="false" aria-labelledby="touchPrecisionTitle">
         <div class="touch-precision-head"><canvas id="touchMagnifier" width="216" height="216" aria-hidden="true"></canvas><div><strong id="touchPrecisionTitle" data-i18n="precisionTitle">位置を微調整</strong><output id="touchPrecisionCoords">—</output><span class="field-note" data-i18n="precisionHint">矢印で1画像pxずつ調整して確定します。</span></div></div>
@@ -1714,7 +1714,7 @@ SOFTWARE.</pre>
           axisPreview:'点を配置するとここに画像座標が表示されます。',imagePreviewHint:'ドラッグで移動、ホイールで拡大縮小できます。',resultOverlayHint:'元画像上の抽出点と一覧の数値を照らし合わせてください。',
           statusEmpty:'画像未設定',statusCalibrating:'軸を設定中',statusReady:'抽出できます',statusPoints:'{count}点',
           selectPoint:'点を選択',pointPosition:'画像位置',
-          zoomControls:'表示倍率と画像の移動',zoomIn:'拡大',zoomOut:'縮小',zoomReset:'100%に戻す',fitView:'全体表示',panView:'移動',
+          stepControls:'現在のステップの操作',zoomControls:'表示倍率と画像の移動',zoomIn:'拡大',zoomOut:'縮小',zoomReset:'100%に戻す',fitView:'全体表示',panView:'移動',
           cropStart:'画像を切り抜く',cropApply:'切り抜きを確定',cropHint:'画像上で切り抜く範囲をドラッグしてください。校正点と抽出点を残す必要があります。',cropMissing:'切り抜く範囲をドラッグして指定してください。',cropTooSmall:'切り抜き範囲が小さすぎます。',cropOutside:'軸の校正点・抽出点が切り抜き範囲の外にあります。残す領域を選び直してください。',cropConfirmTitle:'画像を切り抜きますか？',cropConfirmBody:'画像外の部分を削除します。画像の切り抜きはUndoで戻せません。',cropApplied:'画像を切り抜きました。校正点と抽出点は保持しました。',
           seriesTitle:'系列を選択・編集',seriesHelp:'左の丸で系列を選択、隣の四角で色を変更します。非表示の系列もCSVに含まれます。',addSeries:'＋ 系列を追加',seriesName:'系列 {count}',seriesColor:'系列の色',seriesSelect:'系列を選択',seriesShow:'系列を表示',seriesHide:'系列を非表示',seriesDelete:'系列を削除',seriesDeleteTitle:'系列を削除しますか？',seriesDeleteBody:'「{name}」とその抽出点 {count} 個を削除します。Undoで戻せます。',seriesNeedOne:'系列は最低1つ必要です。',seriesLimit:'系列は最大12個です。',redo:'やり直す',csvFormatLabel:'CSVの形式',csvStandard:'標準：系列・区間・X・Y',csvSimple:'簡易：X・Y',csvSimpleUnavailable:'簡易CSVは1系列・1区間の場合に選べます。',
           inputActionsLabel:'入力',pointEditTitle:'手動で点を追加・修正',pointEditLead:'画像をクリックして追加。既存点は画像上で選び、修正ボタンまたはドラッグで位置を直せます。',selectedPointNone:'修正する点を画像上で選択してください',selectedPointSummary:'点 {index} · {source} · {px}, {py} px',sourceManual:'手動',sourceAuto:'自動追跡',editSelectedPoint:'選択した点を修正',manualCoordinatesSummary:'座標を直接入力して追加',historyActionsLabel:'編集履歴',nextActionsLabel:'次の操作',pointActionsLabel:'点の操作',segmentActionsLabel:'区間の操作',dataReviewSummary:'再描画グラフ・数値表を確認',exportTitle:'CSVを保存',exportLead:'対象系列・形式・ファイル名を確認して保存します。',csvPreviewSummary:'CSVの内容を確認',precisionEditPoint:'選択した点を修正',pointUpdated:'点の位置を更新しました。',
@@ -1805,7 +1805,7 @@ SOFTWARE.</pre>
           axisPreview:'Placed ticks will show their image coordinates here.',imagePreviewHint:'Drag to pan and use the mouse wheel to zoom.',resultOverlayHint:'Compare the highlighted points with the extracted values.',
           statusEmpty:'No image',statusCalibrating:'Calibrating axes',statusReady:'Ready to extract',statusPoints:'{count} points',
           selectPoint:'Select point',pointPosition:'Image position',
-          zoomControls:'Zoom and pan image',zoomIn:'Zoom in',zoomOut:'Zoom out',zoomReset:'Reset to 100%',fitView:'Fit',panView:'Pan',
+          stepControls:'Current step controls',zoomControls:'Zoom and pan image',zoomIn:'Zoom in',zoomOut:'Zoom out',zoomReset:'Reset to 100%',fitView:'Fit',panView:'Pan',
           cropStart:'Crop image',cropApply:'Apply crop',cropHint:'Drag on the image to choose a crop area. Keep all calibration marks and picked points within the selection.',cropMissing:'Drag a rectangle on the image to choose a crop area.',cropTooSmall:'Choose a larger crop area.',cropOutside:'Some calibration marks or extracted points are outside the crop. Select an area that includes them.',cropConfirmTitle:'Crop this image?',cropConfirmBody:'The area outside the selection will be discarded. Cropping cannot be undone.',cropApplied:'Image cropped. Calibration and point locations were retained.',
           seriesTitle:'Select and edit series',seriesHelp:'Choose a series with the round button and its color with the square control. Hidden series still export.',addSeries:'＋ Add series',seriesName:'Series {count}',seriesColor:'Series color',seriesSelect:'Select series',seriesShow:'Show series',seriesHide:'Hide series',seriesDelete:'Delete series',seriesDeleteTitle:'Delete series?',seriesDeleteBody:'Delete “{name}” and its {count} extracted points? Undo can restore them.',seriesNeedOne:'At least one series is required.',seriesLimit:'Maximum of 12 series.',redo:'Redo',csvFormatLabel:'CSV format',csvStandard:'Standard: series, segment, x, y',csvSimple:'Simple: x, y',csvSimpleUnavailable:'Simple CSV is available for a single series and segment.',
           inputActionsLabel:'Input',pointEditTitle:'Add or repair points manually',pointEditLead:'Click the image to add a point. Select an existing point, then use Edit or drag it to correct the position.',selectedPointNone:'Select a point on the image to edit it',selectedPointSummary:'Point {index} · {source} · {px}, {py} px',sourceManual:'Manual',sourceAuto:'Auto-trace',editSelectedPoint:'Edit selected point',manualCoordinatesSummary:'Add by image coordinates',historyActionsLabel:'Edit history',nextActionsLabel:'Next actions',pointActionsLabel:'Point actions',segmentActionsLabel:'Segment actions',dataReviewSummary:'Review redrawn graph and values',exportTitle:'Save CSV',exportLead:'Confirm the series, format, and file name before saving.',csvPreviewSummary:'Review CSV contents',precisionEditPoint:'Edit selected point',pointUpdated:'Point position updated.',
