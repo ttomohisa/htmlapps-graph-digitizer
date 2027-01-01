@@ -35,6 +35,20 @@
       "type": "string",
       "format": "date-time"
     },
+    "defaultNames": {
+      "type": "object",
+      "required": ["sample", "seriesIds"],
+      "properties": {
+        "sample": { "type": "boolean" },
+        "seriesIds": {
+          "type": "array",
+          "maxItems": 12,
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^s-[1-9][0-9]*$" }
+        }
+      },
+      "additionalProperties": false
+    },
     "workingImage": {
       "type": "object",
       "required": [

@@ -22,6 +22,12 @@ const project={
 assert.equal(core.validateProjectDocument(project).ok,true);
 assert.equal(core.PROJECT_FORMAT,'browser-kitty.graph-digitizer');
 assert.equal(core.PROJECT_FORMAT_VERSION,1);assert.equal(core.PROJECT_EXTENSION,'.graphdigitizer.json');
+const withDefaults=structuredClone(project);
+withDefaults.defaultNames={sample:true,seriesIds:['s-1']};
+assert.equal(core.validateProjectDocument(withDefaults).ok,true);
+for(const defaults of [null,{sample:'yes',seriesIds:[]},{sample:false,seriesIds:['s-1','s-1']},{sample:true,seriesIds:['s-99']}]){
+  assert.equal(core.validateProjectDocument({...project,defaultNames:defaults}).ok,false);
+}
 const future=structuredClone(project);future.formatVersion=2;assert.equal(core.validateProjectDocument(future).reason,'unsupported');
 const badPoint=structuredClone(project);badPoint.points[1].px=901;assert.equal(core.validateProjectDocument(badPoint).ok,false);
 const dup=structuredClone(project);dup.points[1].id='p-1';assert.equal(core.validateProjectDocument(dup).ok,false);

@@ -39,21 +39,15 @@ async def main():
         if 'very-long' in (await page.locator('#imageMeta').text_content()): break
         await page.wait_for_timeout(100)
       assert await page.evaluate('document.documentElement.scrollWidth<=innerWidth')
-      # >16MP rejection preserves current image/work.
+      # Reject oversized or unreadable replacements before asking to discard work.
+      await page.locator('[data-mobile-key="image"]').tap()
       before=await page.locator('#imageMeta').text_content()
-      await page.locator('#imageInput').set_input_files(str(TMP/'too-many-pixels.png'));await confirm(page)
-      for _ in range(30):
-        if '1600' in (await page.locator('#imageStatus').text_content()): break
-        await page.wait_for_timeout(100)
-      after=await page.locator('#imageMeta').text_content()
-      assert before==after and '1600' in (await page.locator('#imageStatus').text_content())
-      # Invalid image bytes preserve current work and tell the user what happened.
-      await page.locator('#imageInput').set_input_files(str(TMP/'broken.png'));await confirm(page)
-      for _ in range(30):
-        if '読み込めません' in (await page.locator('#imageStatus').text_content()): break
-        await page.wait_for_timeout(100)
-      assert await page.locator('#imageMeta').text_content()==after
-      assert '読み込めません' in (await page.locator('#imageStatus').text_content())
+      for file,message in [(str(TMP/'too-many-pixels.png'),'1600'), (str(TMP/'broken.png'),'読み込めません'),
+                           ({'name':'empty.png','mimeType':'image/png','buffer':b''},'読み込めません')]:
+        await page.locator('#imageInput').set_input_files(file)
+        await page.locator('#imageStatus.is-error').filter(has_text=message).wait_for(timeout=5000)
+        assert await page.locator('#appConfirmDialog').is_hidden()
+        assert await page.locator('#imageMeta').text_content()==before
       # 200% browser zoom equivalent via CSS zoom should not create horizontal overflow at short mobile height.
       await page.evaluate("document.documentElement.style.zoom='2'");await page.wait_for_timeout(100)
       assert await page.evaluate('document.documentElement.scrollWidth<=innerWidth*1.05')

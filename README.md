@@ -23,7 +23,7 @@ GitHub Pages delivers the initial HTML. After it loads, image/PDF decoding, PDF 
 - **Calibrate real graph axes** — Place X1, X2, Y1, and Y2, enter the corresponding values, and choose Linear or log10 independently for each axis. Reversed numerical directions and mildly rotated straight XY axes are supported.
 - **Digitize by hand with precise repair tools** — Click the graph to add points, drag existing points, or open the selected-point repair view with a loupe, 1-pixel nudging, and exact image X/Y pixel inputs (including fractions). Multiple named/color-coded series and Undo/Redo are supported.
 - **Trace colored curves before committing them** — Pick a curve color, use the calibrated axis area or a custom rectangle, optionally choose a start point, tune tolerance/continuity/sampling, and preview the detected result before applying it to a series.
-- **Extract visible data markers as points** — Marker mode detects the centers of visible square/circle-style plot markers instead of sampling the connecting line. Select a false detection in the preview and press `Delete` / `Backspace` to exclude it before applying the result.
+- **Extract visible data markers as points** — Marker mode detects the centers of visible square/circle-style plot markers instead of sampling the connecting line. Remove false detections by touch or keyboard before applying the result.
 - **Review rather than trust blindly** — Review-needed points and segment boundaries stay visible. The source overlay, redrawn numeric graph, review list, and coordinate table share the same selected point; points and segments can be repaired from Results.
 - **Open graph images or PDF pages** — Load PNG/JPEG/WebP, paste an image, or open a PDF, select the page, and optionally crop the graph area before using it as the working image.
 - **Resume long jobs later** — Save the current state as a versioned `.graphdigitizer.json` project containing the working image, calibration, series, segments, extracted points, tracing settings, and export settings. A project created from a PDF does not embed the original PDF.
@@ -54,13 +54,19 @@ The standalone build uses Windows PowerShell and the built-in `tar.exe`. Node.js
 ## Usage
 
 1. Add a graph image or PDF from the **Image** step. You can also drag a supported file onto the preview or paste an image from the clipboard.
-2. For PDF input, choose a page, optionally drag a crop rectangle, and confirm **Use this page**. Merely opening a PDF does not replace the current work.
+2. For a PDF, choose a page and use the whole page or select an area. On an image or PDF, drag inside the crop rectangle to move it, or drag an edge or corner to resize it. Confirm an image crop below the preview. Press `Esc` or leave **Image** to cancel an unfinished crop.
 3. In **Axis**, choose Linear or log10 for each axis, then place X1, X2, Y1, and Y2 on known tick positions and enter their values.
 4. In **Extract**, either click points manually or use Auto-trace. For marker-bearing line charts, switch Auto-trace to **Markers** so the visible plot markers become the data points.
-5. Auto-trace always shows a preview first. Click an unwanted detected marker in the preview and press `Delete` / `Backspace` to exclude it, or adjust the tracing settings and run again. After applying the preview, selected manual or auto-traced points can be deleted with the same keys. Apply the preview only when it looks right.
+5. Review the purple auto-trace preview. Tap or click an unwanted marker and choose **Exclude selected marker** below the graph, or press `Delete` / `Backspace`. Use **Undo** in the notification to restore it. Apply the preview to the series when ready.
 6. Drag the working image to pan and use the mouse wheel to zoom. The percentage control returns the image to 100%, while the adjacent Fit icon shows the whole image.
 7. Save a `.graphdigitizer.json` project whenever you want to resume later. Project files are validated before they replace current work.
 8. In **Results**, inspect review-needed points and segment boundaries, repair them if necessary, choose the target series/CSV format, check the CSV preview, and save the CSV.
+
+The app checks a replacement image before asking you to replace your work. If an image or PDF fails to load, the current graph, ticks and points stay visible.
+
+Under **Add points to**, choose an existing segment or **Start a new segment**. By default, manual points join the selected point’s segment, or the last segment of the current series when no point is selected. On narrow screens, each row in Results shows the series, segment and status above X and Y.
+
+Changing languages updates the sample name and default series names in the table and CSV. Custom names and names from older projects without this information stay as saved.
 
 On a computer, clicking a tick selects its value field. Enter takes you back to the graph for the next tick. On a phone, tap each axis tick, fine-tune its position in the magnifier, and enter its value there before confirming. Use **Choose from files** if the image picker cannot open an image.
 
@@ -158,6 +164,8 @@ node --test tests/test-point-editing.mjs
 node --test tests/dialog-layout.test.cjs
 node tests/test-standalone.mjs
 ```
+
+With Playwright and Chromium installed, run `node scripts/workflow.browser.cjs` after the build to check both offline variants at desktop and phone widths.
 
 The point-editing suite executes actual app functions/handlers with numerical fixtures and a small DOM seam; it does not verify native pointer capture, rendered loupe alignment, mobile keyboard/layout, or visual selection. Set `GD_HTML` to a generated HTML path to repeat it against that artifact.
 

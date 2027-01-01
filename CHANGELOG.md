@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- Cancel unfinished crops on Esc or when leaving Image. Move and resize crop rectangles on images and PDF pages, with image controls directly below the preview.
+- Check that a replacement image decodes and fits the size limits before asking to replace work. Keep the graph, calibration and points visible when a PDF fails.
+- Exclude preview markers with a button or the keyboard and restore them with Undo. Distinguish pending traces from applied points and hide tracing guides outside Extract.
+- Add manual points to the selected segment, another existing segment, or a new one. Keep the segment and status visible in narrow result tables and focus the heading when opening Results.
+- Localize default names in the UI and CSV while preserving user names, correct English counts, translate control names and associate invalid tick values with their errors.
+- Place the version and app license in the desktop footer. Make version details, source and the license available offline in Help on phones and desktops.
+- Add a version-only copy action with a manual fallback when clipboard access is denied.
+
 ## 1.0.6 - 2026-12-27
 
 - Controls for the current step now have distinct names for assistive technology.
@@ -11,11 +21,6 @@
 ## 1.0.4 - 2026-12-26
 
 - Status messages stay clear of controls and allow clicks and taps through the message text.
-
-## Unreleased
-
-- Place the version and app license in the desktop footer. Make version details, source and the license available offline in Help on phones and desktops.
-- Add a version-only copy action with a manual fallback when clipboard access is denied.
 
 ## 1.0.3 - 2026-12-12
 

@@ -505,13 +505,17 @@
 .info-block:empty {display:none}
 .axis-list {display:grid;gap:9px;margin-bottom:12px}
 .axis-field {padding:10px;border:1px solid var(--line);border-radius:10px;display:grid;grid-template-columns:minmax(0,1fr) minmax(80px,1fr);gap:8px;align-items:center}
+.axis-field input[aria-invalid="true"]{border-color:var(--danger)}
+.axis-error{grid-column:1/-1;font-size:12px;color:var(--danger);overflow-wrap:anywhere}
 .axis-field.active {border-color:var(--accent);background:var(--accent-soft)}
 .axis-field button {min-height:40px;padding:5px 9px;text-align:left;border:1px solid var(--line);border-radius:8px;background:white;cursor:pointer;font-size:12px;font-weight:700}
 .axis-field.active button {border-color:var(--accent);color:var(--accent)}
 .axis-field input {min-width:0;max-width:100%;min-height:40px;padding:7px;border:1px solid var(--line);border-radius:8px;background:white;color:var(--text);font-size:14px}
 .axis-scale-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 12px}
 .axis-scale-grid label{display:grid;gap:5px;color:var(--muted);font-size:11px;font-weight:750}
-.axis-scale-grid select{width:100%;min-height:40px;padding:7px 9px;border:1px solid var(--line);border-radius:9px;background:white;color:var(--text);font-size:13px}
+.manual-segment{display:flex;gap:10px;align-items:center;margin-block:10px;font-size:12px;font-weight:700}
+.manual-segment select{min-width:0;flex:1}
+.axis-scale-grid select,.manual-segment select{width:100%;min-height:40px;padding:7px 9px;border:1px solid var(--line);border-radius:9px;background:white;color:var(--text);font-size:13px}
 .muted-label {display:block;color:var(--muted);font-size:10px;font-weight:500;white-space:normal}
 .preview-head {display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line)}
 .preview-head h3 {margin:0;font-size:13px}
@@ -547,8 +551,10 @@
 .series-entry button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--accent)}
 .series-entry button:disabled{opacity:.4;cursor:not-allowed}
 .series-help{font-size:11px;color:var(--muted)}
-.crop-actions{margin-top:8px;display:flex;flex-wrap:wrap;gap:7px}
-.crop-actions [hidden]{display:none!important}
+.preview-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.preview-actions .button{min-height:44px;margin-block:8px}
+#cropModeButton{margin-top:8px}
+#previewPanel,.control-panel{scroll-margin-top:calc(var(--header-height) + 10px)}
 #graphCanvas[data-mode="crop"]{cursor:crosshair;touch-action:none}
 .pdf-stage-wrap{width:100%;min-width:0;display:flex;justify-content:center;align-items:center;overflow:hidden;user-select:none}
 #pdfCanvas{display:block;max-width:100%;height:auto;border:1px solid #c8ceca;box-shadow:0 5px 18px rgba(22,45,36,.06);background:white;touch-action:manipulation}
@@ -616,13 +622,34 @@
 .preview-panel.is-drop-target {outline:3px dashed var(--accent);outline-offset:2px}
 .preview-foot {min-height:41px;padding:10px 14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;color:var(--muted);font-size:11px;border-top:1px solid var(--line)}
 .preview-foot strong {color:var(--accent)}
-.point-table-wrap {max-height:240px;overflow:auto;border:1px solid var(--line);border-radius:9px;margin-top:10px}
-.point-table {width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:11px}
+.point-table-wrap {container-type:inline-size;min-width:0;max-width:100%;max-height:240px;overflow:auto;overscroll-behavior-x:contain;border:1px solid var(--line);border-radius:9px;margin-top:10px}
+.point-table td:nth-child(2){max-width:12em;white-space:normal;overflow-wrap:anywhere}
+.point-table {width:max-content;min-width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:11px}
 .point-table th {background:var(--surface-muted);color:var(--muted);text-align:left;position:sticky;top:0;z-index:1}
-.point-table td,.point-table th {padding:9px 7px;border-bottom:1px solid var(--line);white-space:nowrap}
+.point-table td,.point-table th {padding:7px 5px;border-bottom:1px solid var(--line);white-space:nowrap}
 .point-table button {padding:5px 7px;border:1px solid transparent;border-radius:6px;background:transparent;color:inherit;cursor:pointer;text-align:left;min-height:28px}
 .point-table tr.selected {background:var(--accent-soft)}
 .point-table tr.selected button {font-weight:800;color:var(--accent)}
+/* Keep all six fields in the same table row, with a second line for coordinates. */
+@container (max-width:420px){
+ .point-table{display:block;width:100%}
+ .point-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .point-table tbody{display:block}
+ .point-table tbody tr{
+   display:grid;grid-template-columns:minmax(32px,auto) repeat(4,minmax(0,1fr));
+   grid-template-areas:"index series series segment status" "index x x y y";
+   align-items:center;gap:4px;padding:7px 5px;border-bottom:1px solid var(--line)
+ }
+ .point-table tbody td{padding:0;border:0;white-space:normal;overflow-wrap:anywhere}
+ .point-table td:first-child{grid-area:index}
+ .point-table button{padding:3px;min-height:36px;min-width:30px;color:var(--accent);font-weight:700}
+ .point-table td:nth-child(2){grid-area:series;font-weight:700;max-width:none}
+ .point-table td:nth-child(3){grid-area:x}
+ .point-table td:nth-child(4){grid-area:y}
+ .point-table td:nth-child(5){grid-area:segment}
+ .point-table td:nth-child(6){grid-area:status;text-align:right}
+ .point-table td[data-label]::before{content:attr(data-label) " ";color:var(--muted);font-weight:600}
+}
 .result-cards {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:9px 0}
 .review-panel{margin:9px 0;padding:10px;border:1px solid var(--line);border-radius:11px;background:#fbfcfa}
 .review-panel-head{display:grid;gap:5px;margin-bottom:8px}.review-title-row{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}.review-title-row h4{white-space:nowrap}.review-panel-head h4{margin:0;font-size:13px}.review-panel-head p{margin:0;color:var(--muted);font-size:10px;line-height:1.5}.review-next-button{justify-self:start;margin-top:2px}.review-badge{display:inline-flex;align-items:center;min-height:24px;flex:0 0 auto;padding:4px 9px;border-radius:999px;background:#fff4df;color:#8a561a;font-size:10px;font-weight:800;line-height:1}.review-badge.is-clear{background:var(--accent-soft);color:var(--accent)}
@@ -639,7 +666,7 @@
 .result-chart-head{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:7px;color:var(--muted);font-size:11px}
 .result-chart-head strong{color:var(--text);font-size:12px}
 #resultChart{display:block;width:100%;height:160px;border-radius:7px;background:#fbfcfa}
-button:focus-visible,.axis-field input:focus-visible,.field input:focus-visible {outline:2px solid var(--focus);outline-offset:2px}
+#resultsHeading:focus-visible,.point-table-wrap:focus-visible,select:focus-visible,button:focus-visible,.axis-field input:focus-visible,.field input:focus-visible {outline:2px solid var(--focus);outline-offset:2px}
 @media(min-width:601px){
  .workflow-head{align-items:center;margin-bottom:14px;gap:8px 14px}
  .workflow-head .step-nav{margin:0}
@@ -857,7 +884,7 @@ button:focus-visible,.axis-field input:focus-visible,.field input:focus-visible 
     <section class="workflow" aria-labelledby="workspaceTitle">
       <h2 class="visually-hidden" id="workspaceTitle" data-i18n="workspaceTitle">XYグラフの数値化</h2>
       <div class="workflow-head">
-      <nav class="step-nav" aria-label="Workflow" id="stepNavigation">
+      <nav class="step-nav" data-i18n-aria-label="workflowLabel" aria-label="作業ステップ" id="stepNavigation">
         <button type="button" data-step="image" aria-current="step"><span class="step-index">1</span><span data-i18n="tabImage">画像</span></button>
         <button type="button" data-step="axis" disabled><span class="step-index">2</span><span data-i18n="tabAxis">軸</span></button>
         <button type="button" data-step="extract" disabled><span class="step-index">3</span><span data-i18n="tabExtract">抽出</span></button>
@@ -869,7 +896,7 @@ button:focus-visible,.axis-field input:focus-visible,.field input:focus-visible 
         <section class="preview-panel" id="previewPanel" aria-labelledby="previewTitle">
           <div class="preview-head"><div><h3 id="previewTitle" data-i18n="previewTitle">グラフのプレビュー</h3><span class="preview-metrics" id="imageMeta"></span></div>
             <div class="view-toolbar" role="group" data-i18n-aria-label="zoomControls" aria-label="表示倍率と画像の移動">
-              <div class="zoom-group" role="group" aria-label="Zoom controls">
+              <div class="zoom-group" role="group" data-i18n-aria-label="zoomGroup" aria-label="表示倍率">
                 <button class="zoom-segment" type="button" id="zoomOutButton" data-i18n-aria-label="zoomOut" data-i18n-title="zoomOut" aria-label="縮小" title="縮小" disabled>−</button>
                 <button class="zoom-readout" type="button" id="zoomResetButton" data-i18n-aria-label="zoomReset" data-i18n-title="zoomReset" aria-label="100%に戻す" title="100%に戻す" disabled><span id="zoomLabel" aria-live="off">100%</span></button>
                 <button class="zoom-segment" type="button" id="zoomInButton" data-i18n-aria-label="zoomIn" data-i18n-title="zoomIn" aria-label="拡大" title="拡大" disabled>+</button>
@@ -882,18 +909,23 @@ button:focus-visible,.axis-field input:focus-visible,.field input:focus-visible 
               <strong data-i18n="emptyTitle">ファイルをドロップ</strong><p data-i18n="emptyBody">画像・PDF・作業ファイル</p>
 
             </div>
-            <div class="preview-canvas-wrap" id="previewCanvasWrap" hidden><canvas id="graphCanvas" tabindex="0" role="img" aria-label="Graph image with calibration and extracted point overlays" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Shift+ArrowLeft Shift+ArrowRight Shift+ArrowUp Shift+ArrowDown" data-mode="view"></canvas></div>
-            <div class="pdf-stage-wrap" id="pdfStageWrap" hidden><canvas id="pdfCanvas" tabindex="0" role="img" aria-label="Selected PDF page preview" data-crop="false"></canvas></div>
+            <div class="preview-canvas-wrap" id="previewCanvasWrap" hidden><canvas id="graphCanvas" tabindex="0" role="img" data-i18n-aria-label="graphCanvasLabel" aria-label="校正点と抽出点を重ねたグラフ画像" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Shift+ArrowLeft Shift+ArrowRight Shift+ArrowUp Shift+ArrowDown" data-mode="view"></canvas></div>
+            <div class="pdf-stage-wrap" id="pdfStageWrap" hidden><canvas id="pdfCanvas" tabindex="0" role="img" data-i18n-aria-label="pdfCanvasLabel" aria-label="選択したPDFページのプレビュー" data-crop="false"></canvas></div>
+          </div>
+          <div class="preview-actions">
+            <button class="button primary" type="button" id="cropApplyButton" data-i18n="cropApply" hidden disabled>切り抜きを確定</button>
+            <button class="button" type="button" id="cropCancelButton" data-i18n="cancel" hidden>キャンセル</button>
+            <button class="button" type="button" id="traceMarkerDeleteButton" data-i18n="traceMarkerDelete" hidden disabled>選択したマーカーを除外</button>
           </div>
           <div class="preview-foot"><span id="canvasHint" data-i18n="emptyHint">画像は外部に送信されません。</span><strong id="canvasCoordinates" aria-live="off"></strong></div>
         </section>
         <div role="group" class="control-panel" aria-label="現在のステップの操作" data-i18n-aria-label="stepControls">
           <section class="step-pane app-mobile-page is-mobile-active" id="imagePage" data-page="image">
             <h3 data-i18n="imageTitle">1. 画像を追加</h3><p class="hint" data-i18n="imageHint">線形XYグラフの画像を1枚読み込みます。</p>
-            <input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp" hidden aria-label="Choose PNG, JPEG or WebP image">
-            <input id="pdfInput" type="file" accept="application/pdf,.pdf" hidden aria-label="Choose PDF file">
-            <input id="projectInput" type="file" accept=".graphdigitizer.json,application/json" hidden aria-label="Choose Graph Digitizer project file">
-            <input id="fileFallbackInput" type="file" hidden aria-label="Choose from files">
+            <input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp" hidden data-i18n-aria-label="chooseImage" aria-label="画像を選択">
+            <input id="pdfInput" type="file" accept="application/pdf,.pdf" hidden data-i18n-aria-label="choosePdf" aria-label="PDFを選択">
+            <input id="projectInput" type="file" accept=".graphdigitizer.json,application/json" hidden data-i18n-aria-label="openProject" aria-label="作業ファイルを開く">
+            <input id="fileFallbackInput" type="file" hidden data-i18n-aria-label="fileFallback" aria-label="ファイルから選択">
             <div class="control-group input-source-group">
               <span class="control-group-label" data-i18n="inputActionsLabel">入力</span>
               <div class="input-source-grid">
@@ -913,29 +945,29 @@ button:focus-visible,.axis-field input:focus-visible,.field input:focus-visible 
             <div class="pdf-card" id="pdfCard" hidden>
               <h4 data-i18n="pdfTitle">PDFからグラフを切り出す</h4><p data-i18n="pdfLead">ページを選び、必要なら範囲をドラッグしてから作業画像にします。</p>
               <div class="pdf-meta"><strong id="pdfMeta">—</strong><span id="pdfRenderMeta"></span></div>
-              <div class="pdf-progress" id="pdfProgressRow" hidden><progress id="pdfProgress" max="100" value="0"></progress><span id="pdfProgressText"></span></div>
-              <div class="pdf-pages"><button class="button" type="button" id="pdfPrevButton" data-i18n-aria-label="pdfPrev" aria-label="前のページ">‹</button><select id="pdfPageSelect" aria-label="PDF page"></select><button class="button" type="button" id="pdfNextButton" data-i18n-aria-label="pdfNext" aria-label="次のページ">›</button></div>
+              <div class="pdf-progress" id="pdfProgressRow" hidden><progress id="pdfProgress" aria-labelledby="pdfStatus" max="100" value="0"></progress><span id="pdfProgressText"></span></div>
+              <div class="pdf-pages"><button class="button" type="button" id="pdfPrevButton" data-i18n-aria-label="pdfPrev" aria-label="前のページ">‹</button><select id="pdfPageSelect" data-i18n-aria-label="pdfPageLabel" aria-label="PDFのページ"></select><button class="button" type="button" id="pdfNextButton" data-i18n-aria-label="pdfNext" aria-label="次のページ">›</button></div>
               <div class="pdf-actions"><button class="button" type="button" id="pdfCropButton" data-i18n="pdfCrop">範囲を指定</button><button class="button primary" type="button" id="pdfUseButton" data-i18n="pdfUse">このページを使う</button><button class="button" type="button" id="pdfCancelButton" data-i18n="pdfCancel">PDFを閉じる</button></div>
               <div class="info-block" id="pdfStatus" role="status" aria-live="polite"></div>
             </div>
             <p class="inline-note desktop-input-hint" data-i18n="pasteHint">ドラッグ＆ドロップ、Ctrl/⌘ + Vでも追加できます。</p>
             <div class="info-block" id="imageStatus" role="status" aria-live="polite"></div><div class="info-block" id="resourceStatus" role="status" aria-live="polite"></div>
-            <div class="crop-actions"><button class="button" type="button" id="cropModeButton" data-i18n="cropStart" disabled>画像を切り抜く</button><button class="button primary" type="button" id="cropApplyButton" data-i18n="cropApply" hidden>切り抜きを確定</button><button class="button" type="button" id="cropCancelButton" data-i18n="cancel" hidden>キャンセル</button></div>
+            <button class="button" type="button" id="cropModeButton" data-i18n="cropStart" disabled>画像を切り抜く</button>
             <div class="row-actions"><button type="button" class="button" id="replaceButton" data-i18n="replaceImage" hidden>画像を交換</button><button type="button" class="button danger" id="resetButton" data-i18n="reset" hidden>作業をリセット</button></div>
             <p class="inline-note" data-i18n="sizeLimit">20 MiB／1600万画素まで。作業はこのタブ内の一時的な状態で、閉じると失われます。</p>
             <button type="button" class="button primary" id="toAxisButton" data-i18n="nextAxis" disabled>次へ：軸を設定</button>
           </section>
           <section class="step-pane app-mobile-page" id="axisPage" data-page="axis" hidden>
             <h3 data-i18n="axisTitle">2. 軸を設定</h3><p class="hint" data-i18n="axisHint">X軸の異なる2つの目盛りとY軸の異なる2つの目盛りを指定します。</p>
-            <div class="axis-scale-grid" aria-label="Axis scales">
+            <div class="axis-scale-grid" role="group" data-i18n-aria-label="axisScales" aria-label="軸の種類">
               <label><span data-i18n="xAxisScale">X軸の種類</span><select id="xAxisScale"><option value="linear" data-i18n="scaleLinear">線形</option><option value="log10" data-i18n="scaleLog10">log10</option></select></label>
               <label><span data-i18n="yAxisScale">Y軸の種類</span><select id="yAxisScale"><option value="linear" data-i18n="scaleLinear">線形</option><option value="log10" data-i18n="scaleLog10">log10</option></select></label>
             </div>
             <div class="axis-list" id="axisList">
-              <div class="axis-field" data-axis="x1"><button type="button" data-axis-select="x1" aria-pressed="true"><span>X1</span><span class="muted-label" data-axis-point="x1" data-i18n="pointUnset">未設定</span></button><input id="axisValueX1" data-axis-input="x1" type="text" inputmode="decimal" autocomplete="off" value="0" aria-label="X1 value"></div>
-              <div class="axis-field" data-axis="x2"><button type="button" data-axis-select="x2"><span>X2</span><span class="muted-label" data-axis-point="x2" data-i18n="pointUnset">未設定</span></button><input id="axisValueX2" data-axis-input="x2" type="text" inputmode="decimal" autocomplete="off" value="100" aria-label="X2 value"></div>
-              <div class="axis-field" data-axis="y1"><button type="button" data-axis-select="y1"><span>Y1</span><span class="muted-label" data-axis-point="y1" data-i18n="pointUnset">未設定</span></button><input id="axisValueY1" data-axis-input="y1" type="text" inputmode="decimal" autocomplete="off" value="0" aria-label="Y1 value"></div>
-              <div class="axis-field" data-axis="y2"><button type="button" data-axis-select="y2"><span>Y2</span><span class="muted-label" data-axis-point="y2" data-i18n="pointUnset">未設定</span></button><input id="axisValueY2" data-axis-input="y2" type="text" inputmode="decimal" autocomplete="off" value="50" aria-label="Y2 value"></div>
+              <div class="axis-field" data-axis="x1"><button type="button" data-axis-select="x1" aria-pressed="true"><span>X1</span><span class="muted-label" data-axis-point="x1" data-i18n="pointUnset">未設定</span></button><input id="axisValueX1" data-axis-input="x1" type="text" inputmode="decimal" autocomplete="off" value="0" data-i18n-aria-label="axisLabelX1" aria-label="X1の値" aria-describedby="axisErrorX1"><span class="axis-error" id="axisErrorX1" hidden></span></div>
+              <div class="axis-field" data-axis="x2"><button type="button" data-axis-select="x2"><span>X2</span><span class="muted-label" data-axis-point="x2" data-i18n="pointUnset">未設定</span></button><input id="axisValueX2" data-axis-input="x2" type="text" inputmode="decimal" autocomplete="off" value="100" data-i18n-aria-label="axisLabelX2" aria-label="X2の値" aria-describedby="axisErrorX2"><span class="axis-error" id="axisErrorX2" hidden></span></div>
+              <div class="axis-field" data-axis="y1"><button type="button" data-axis-select="y1"><span>Y1</span><span class="muted-label" data-axis-point="y1" data-i18n="pointUnset">未設定</span></button><input id="axisValueY1" data-axis-input="y1" type="text" inputmode="decimal" autocomplete="off" value="0" data-i18n-aria-label="axisLabelY1" aria-label="Y1の値" aria-describedby="axisErrorY1"><span class="axis-error" id="axisErrorY1" hidden></span></div>
+              <div class="axis-field" data-axis="y2"><button type="button" data-axis-select="y2"><span>Y2</span><span class="muted-label" data-axis-point="y2" data-i18n="pointUnset">未設定</span></button><input id="axisValueY2" data-axis-input="y2" type="text" inputmode="decimal" autocomplete="off" value="50" data-i18n-aria-label="axisLabelY2" aria-label="Y2の値" aria-describedby="axisErrorY2"><span class="axis-error" id="axisErrorY2" hidden></span></div>
             </div>
             <div class="info-block" role="status" id="axisStatus" aria-live="polite"></div>
             <p class="inline-note" data-i18n="axisLimit">線形／log10を軸ごとに選べます。わずかに回転した直線XY軸にも対応し、数値を変更しても抽出点の画像位置は保持します。</p>
@@ -945,7 +977,7 @@ button:focus-visible,.axis-field input:focus-visible,.field input:focus-visible 
             <h3 data-i18n="extractTitle">3. 点を抽出</h3><p class="hint" data-i18n="extractHint">系列を選び、曲線を手動でクリックするか自動追跡します。</p>
             <div class="info-block" id="extractStatus" role="status" aria-live="polite"></div>
             <div class="field"><span class="field-title" data-i18n="seriesTitle">系列を選択・編集</span>
-              <div id="seriesList" class="series-list" aria-label="Series"></div>
+              <div id="seriesList" class="series-list" role="group" data-i18n-aria-label="series" aria-label="系列"></div>
               <button type="button" id="addSeriesButton" class="button" data-i18n="addSeries">＋ 系列を追加</button>
               <span class="series-help" data-i18n="seriesHelp">系列を選択して点を追加できます。名前を編集、表示を切替できます。</span>
             </div>
@@ -992,9 +1024,9 @@ button:focus-visible,.axis-field input:focus-visible,.field input:focus-visible 
                   <label class="trace-curve-only"><span data-i18n="traceGap">短い欠損の許容列数</span><input id="traceGap" type="number" min="0" max="12" step="1" value="3"></label>
                 </div>
               </details>
-              <div class="trace-progress" id="traceProgressRow" hidden><progress id="traceProgress" max="100" value="0"></progress><button class="button" type="button" id="traceCancelButton" data-i18n="traceCancel">中止</button></div>
+              <div class="trace-progress" id="traceProgressRow" hidden><progress id="traceProgress" aria-labelledby="traceSummary" max="100" value="0"></progress><button class="button" type="button" id="traceCancelButton" data-i18n="traceCancel">中止</button></div>
               <div class="trace-summary" id="traceSummary" hidden></div>
-              <p class="inline-note" id="traceMarkerDeleteHint" data-i18n="traceMarkerDeleteHint" hidden>マーカーをクリックして選択し、Deleteキーで除外できます。</p>
+              <p class="inline-note" id="traceMarkerDeleteHint" data-i18n="traceMarkerDeleteHint" hidden>マーカーを選び、「選択したマーカーを除外」またはDeleteキーで除外できます。</p>
               <div class="trace-actions">
                 <button class="button primary" type="button" id="traceRunButton" data-i18n="traceRun">自動追跡を実行</button>
                 <button class="button primary" type="button" id="traceApplyButton" data-i18n="traceApply" hidden>この結果を系列に反映</button>
@@ -1004,16 +1036,20 @@ button:focus-visible,.axis-field input:focus-visible,.field input:focus-visible 
 
             <section class="control-group" aria-labelledby="pointEditTitle">
               <div class="control-group-head"><div><h4 id="pointEditTitle" data-i18n="pointEditTitle">手動で点を追加・修正</h4><p data-i18n="pointEditLead">画像をクリックして追加。既存点は画像上で選び、修正ボタンまたはドラッグで位置を直せます。</p></div></div>
+              <div class="manual-segment">
+                <label for="manualSegment" data-i18n="manualSegment">点の追加先</label>
+                <select id="manualSegment"></select>
+              </div>
               <div class="selected-point-summary" id="selectedPointSummary"><strong data-i18n="selectedPointNone">修正する点を画像上で選択してください</strong></div>
               <div class="button-cluster"><button class="button primary" type="button" id="editSelectedPointButton" data-i18n="editSelectedPoint" disabled>選択した点を修正</button><button type="button" class="button danger" id="deletePointButton" data-i18n="deletePoint" disabled>選択した点を削除</button></div>
-              <details class="compact-details" id="manualCoordinatesDetails"><summary data-i18n="manualCoordinatesSummary">座標を直接入力して追加</summary><div class="compact-details-body"><div class="field" style="margin:0"><label for="manualPx" data-i18n="manualPoint">座標を直接入力する場合（画像px）</label><div class="row-actions"><input style="width:min(45%,120px)" id="manualPx" type="number" step="any" placeholder="px" aria-label="Image X position in pixels"><input style="width:min(45%,120px)" id="manualPy" type="number" step="any" placeholder="py" aria-label="Image Y position in pixels"></div><button class="button" type="button" id="manualAddButton" data-i18n="addPoint">座標から点を追加</button></div></div></details>
+              <details class="compact-details" id="manualCoordinatesDetails"><summary data-i18n="manualCoordinatesSummary">座標を直接入力して追加</summary><div class="compact-details-body"><div class="field" style="margin:0"><label for="manualPx" data-i18n="manualPoint">座標を直接入力する場合（画像px）</label><div class="row-actions"><input style="width:min(45%,120px)" id="manualPx" type="number" step="any" placeholder="px" data-i18n-aria-label="manualLabelX" aria-label="画像のX座標（px）"><input style="width:min(45%,120px)" id="manualPy" type="number" step="any" placeholder="py" data-i18n-aria-label="manualLabelY" aria-label="画像のY座標（px）"></div><button class="button" type="button" id="manualAddButton" data-i18n="addPoint">座標から点を追加</button></div></div></details>
             </section>
             <div class="control-group"><span class="control-group-label" data-i18n="historyActionsLabel">編集履歴</span><div class="button-cluster"><button class="button" type="button" id="undoButton" data-i18n="undo" disabled>元に戻す</button><button class="button" type="button" id="redoButton" data-i18n="redo" disabled>やり直す</button></div></div>
             <div class="control-group"><span class="control-group-label" data-i18n="nextActionsLabel">次の操作</span><div class="action-stack"><button type="button" class="button primary" id="toResultButton" data-i18n="nextResults" disabled>結果を見る</button><button class="button" type="button" id="projectSaveExtractButton" data-i18n="saveProject" disabled>作業ファイルを保存</button></div></div>
             <p class="inline-note" data-i18n="keyboardHint">点をドラッグして移動できます。矢印キーで1px、Shift＋矢印キーで10px微調整できます。移動モードでは画像をドラッグします。</p>
           </section>
           <section class="step-pane app-mobile-page" id="resultsPage" data-page="results" hidden>
-            <h3 data-i18n="resultsTitle">4. 結果を確認・保存</h3><p class="hint" data-i18n="resultsHint">元画像上の点と数値を確認してからCSVを保存してください。</p>
+            <h3 id="resultsHeading" tabindex="-1" data-i18n="resultsTitle">4. 結果を確認・保存</h3><p class="hint" data-i18n="resultsHint">元画像上の点と数値を確認してからCSVを保存してください。</p>
             <div class="result-cards"><div class="result-stat"><strong id="resultPoints">0</strong><span data-i18n="points">抽出点</span></div><div class="result-stat"><strong id="resultSeries">1</strong><span data-i18n="series">系列</span></div><div class="result-stat"><strong id="resultReview">0</strong><span data-i18n="reviewCountLabel">要確認</span></div><div class="result-stat"><strong id="resultSegments">0</strong><span data-i18n="segmentCountLabel">区間</span></div></div>
             <div id="resultInfo" class="info-block" role="status" aria-live="polite"></div>
             <section class="review-panel" id="reviewPanel" aria-labelledby="reviewTitle">
@@ -1026,14 +1062,14 @@ button:focus-visible,.axis-field input:focus-visible,.field input:focus-visible 
               </div>
             </section>
             <details class="compact-details" id="dataReviewDetails"><summary data-i18n="dataReviewSummary">再描画グラフ・数値表を確認</summary><div class="compact-details-body">
-              <div class="result-chart-wrap" id="resultChartWrap"><div class="result-chart-head"><strong data-i18n="resultChartTitle">数値から再描画</strong><span id="resultChartScale">X: linear · Y: linear</span></div><canvas id="resultChart" tabindex="0" aria-keyshortcuts="Enter Space" role="img" aria-label="Redrawn graph from extracted numerical values"></canvas></div>
-              <div class="point-table-wrap" id="pointTableWrap"><table class="point-table"><thead><tr><th>#</th><th data-i18n="series">系列</th><th>X</th><th>Y</th><th data-i18n="segmentShort">区間</th><th data-i18n="pointStatus">状態</th></tr></thead><tbody id="pointRows"></tbody></table></div>
+              <div class="result-chart-wrap" id="resultChartWrap"><div class="result-chart-head"><strong data-i18n="resultChartTitle">数値から再描画</strong><span id="resultChartScale">X: linear · Y: linear</span></div><canvas id="resultChart" tabindex="0" aria-keyshortcuts="Enter Space" role="img" data-i18n-aria-label="resultChartLabel" aria-label="抽出した数値から再描画したグラフ"></canvas></div>
+              <div class="point-table-wrap" id="pointTableWrap" tabindex="0" role="region" data-i18n-aria-label="pointTable" aria-label="抽出点の数値表"><table class="point-table"><thead><tr><th>#</th><th data-i18n="series">系列</th><th>X</th><th>Y</th><th data-i18n="segmentShort">区間</th><th data-i18n="pointStatus">状態</th></tr></thead><tbody id="pointRows"></tbody></table></div>
             </div></details>
             <section class="export-panel" aria-labelledby="exportTitle">
               <div class="control-group-head"><div><h4 id="exportTitle" data-i18n="exportTitle">CSVを保存</h4><p data-i18n="exportLead">対象系列・形式・ファイル名を確認して保存します。</p></div></div>
               <div class="csv-review-grid"><div class="field" style="margin:0"><label for="csvSeriesTarget" data-i18n="csvSeriesTargetLabel">保存する系列</label><select id="csvSeriesTarget" class="filename-input" style="border:1px solid var(--line);border-radius:9px;background:var(--surface)"><option value="all" data-i18n="csvSeriesAll">すべての系列</option></select></div><div class="field" style="margin:0"><label for="csvFormat" data-i18n="csvFormatLabel">CSVの形式</label><select id="csvFormat" class="filename-input" style="border:1px solid var(--line);border-radius:9px;background:var(--surface)"><option value="standard" data-i18n="csvStandard">標準：系列・区間・X・Y</option><option value="simple" data-i18n="csvSimple">簡易：X・Y</option></select></div></div>
               <div class="field field-output"><label for="outputFilename" data-i18n="outputFilename">出力ファイル名</label><div class="filename-control"><input id="outputFilename" class="filename-input" type="text" maxlength="120" value="graph-data" autocomplete="off" spellcheck="false" aria-describedby="csvHint"><span class="filename-extension">.csv</span></div><span class="field-note" id="csvHint" data-i18n="csvHint">UTF-8 BOM付き／系列ごとにX昇順</span></div>
-              <details class="compact-details" id="csvPreviewDetails"><summary data-i18n="csvPreviewSummary">CSVの内容を確認</summary><div class="compact-details-body"><div class="csv-preview-meta" id="csvPreviewMeta"></div><textarea class="csv-preview" id="csvPreview" readonly spellcheck="false" aria-label="CSV preview"></textarea><div class="button-cluster"><button class="button" type="button" id="copyCsvButton" data-i18n="copyCsv" disabled>CSVをコピー</button><button class="button" type="button" id="selectCsvButton" data-i18n="selectCsv" disabled>プレビューを選択</button></div></div></details>
+              <details class="compact-details" id="csvPreviewDetails"><summary data-i18n="csvPreviewSummary">CSVの内容を確認</summary><div class="compact-details-body"><div class="csv-preview-meta" id="csvPreviewMeta"></div><textarea class="csv-preview" id="csvPreview" readonly spellcheck="false" data-i18n-aria-label="csvPreviewTitle" aria-label="CSVプレビュー"></textarea><div class="button-cluster"><button class="button" type="button" id="copyCsvButton" data-i18n="copyCsv" disabled>CSVをコピー</button><button class="button" type="button" id="selectCsvButton" data-i18n="selectCsv" disabled>プレビューを選択</button></div></div></details>
               <div class="csv-review-actions"><button class="button" type="button" id="copySpreadsheetButton" data-i18n="copySpreadsheet" aria-describedby="spreadsheetHint" disabled>表計算用にコピー</button></div>
               <p class="hint" id="spreadsheetHint" data-i18n="spreadsheetHint">選択中の系列・形式をタブ区切りでコピーし、ExcelやGoogle Sheetsへ貼り付けます。</p>
               <details class="compact-details" id="spreadsheetFallback" hidden><summary data-i18n="spreadsheetFallbackTitle">表計算用テキスト（全行）</summary><div class="compact-details-body"><label for="spreadsheetText" data-i18n="spreadsheetCopyFailed">自動コピーできませんでした。選択済みの全行を手動でコピーしてください。</label><textarea class="csv-preview" id="spreadsheetText" readonly spellcheck="false"></textarea><button class="button" type="button" id="selectSpreadsheetButton" data-i18n="selectSpreadsheet">全行を選択</button></div></details>
@@ -1044,7 +1080,7 @@ button:focus-visible,.axis-field input:focus-visible,.field input:focus-visible 
       </div>
       <div class="touch-precision" id="touchPrecision" hidden role="dialog" aria-modal="false" aria-labelledby="touchPrecisionTitle">
         <div class="touch-precision-head"><canvas id="touchMagnifier" width="216" height="216" aria-hidden="true"></canvas><div><strong id="touchPrecisionTitle" data-i18n="precisionTitle">位置を微調整</strong><output id="touchPrecisionCoords">—</output><span class="field-note" data-i18n="precisionHint">矢印で1画像pxずつ調整して確定します。</span></div></div>
-        <div class="touch-nudge" aria-label="Position nudge">
+        <div class="touch-nudge" role="group" data-i18n-aria-label="nudgeLabel" aria-label="位置の微調整">
           <button class="button left" type="button" data-nudge="-1,0" data-i18n-aria-label="nudgeLeft" aria-label="左へ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
           <button class="button up" type="button" data-nudge="0,-1" data-i18n-aria-label="nudgeUp" aria-label="上へ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>
           <button class="button down" type="button" data-nudge="0,1" data-i18n-aria-label="nudgeDown" aria-label="下へ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
@@ -1105,24 +1141,27 @@ button:focus-visible,.axis-field input:focus-visible,.field input:focus-visible 
       <!-- APP:HELP:BEGIN -->
       <h3 data-i18n="helpBasicsTitle">基本操作</h3>
       <ol>
-        <li data-i18n="helpStep1">画像を追加します。PNG・JPEG・WebPに対応します。</li>
-        <li data-i18n="helpStep2">4つの目盛りを順にクリックし、数値を入力します。</li>
-        <li data-i18n="helpStep3">曲線を手動クリックするか自動追跡し、結果を確認してCSVを保存します。</li>
+        <li data-i18n="helpStep1">画像かPDFを選びます。PDFはページを選んで作業画像にします。読み込みに失敗しても今のグラフと点は残ります。「サンプルで試す」では軸が設定済みです。</li>
+        <li data-i18n="helpStep2">X軸とY軸で、数値がわかる目盛りを2つずつ選びます。PCは目盛りをクリックして値を入力し、Enterで次へ。スマホはルーペで位置と値を合わせます。</li>
+        <li data-i18n="helpStep3">「抽出」で点を置くか、自動追跡の候補を確認して系列に反映します。「結果」で区間と状態を確かめてCSVを保存します。</li>
       </ol>
 
       <h3 data-i18n="helpPrivacyTitle">プライバシー</h3>
-      <p data-i18n="helpPrivacyBody">画像と数値はブラウザー内だけで処理します。外部送信は行いません。</p>
+      <p data-i18n="helpPrivacyBody">読み込んだ画像・PDF・数値、作業ファイルの内容はこのブラウザー内だけで処理します。実行時に入力データをサーバーへアップロードしません。PDF.jsも単一HTML内に含めています。</p>
 
-      <h3 data-i18n="helpNotesTitle">注意事項</h3>
+      <h3 data-i18n="helpNotesTitle">できること・できないこと</h3>
       <ul>
-        <li data-i18n="helpSpreadsheet"></li>
-
-        <li data-i18n="helpNoteStorage">作業は自動保存されません。ページを閉じる前にCSVを保存してください。</li>
-        <li data-i18n="helpNoteBrowser">この版では水平X軸・垂直Y軸の線形グラフに対応します。</li>
-        <li data-i18n="helpNoteTemplate">抽出数値は画像からの推定で、測定精度は保証できません。</li>
-        <li data-i18n="helpEditing">選択した点はルーペの矢印や画像X／Y座標（小数可）で修正し、確定でまとめて変更できます。キャンセルや同じ位置の確定はデータ・履歴を変えません。位置の変更は手動・確認済みとなり、Undo／Redoで戻せます。切り抜きは元に戻せません。</li><li data-i18n="helpAutoTrace">自動追跡は色と連続性を使います。結果を必ず確認してください。</li>
+        <li data-i18n="helpCrop">切り抜き枠は内側をドラッグして移動し、辺や角で大きさを変えます。画像下で確定します。Escまたは別のステップへの移動で未確定の枠を取り消せます。</li>
+        <li data-i18n="helpSegments">手動点は選択した点と同じ区間に入ります。未選択ならその系列の最後の区間です。「点の追加先」で別の区間を選ぶか、新しい区間を開始できます。</li>
+        <li data-i18n="helpMarkers">マーカーをタップまたはクリックし、「選択したマーカーを除外」かDeleteキーで候補から外します。間違えたら通知の「元に戻す」を押します。</li>
+        <li data-i18n="helpNames">言語を切り替えるとサンプル名と既定の系列名が表やCSVでも切り替わります。自分で入力した名前は変わりません。</li>
+        <li data-i18n="helpSpreadsheet">「表計算用にコピー」は選択中の系列・形式・行順で全行をタブ区切りにします。系列名の改行・タブ・制御文字は空白に、数式や引用符で始まる名前は先頭にアポストロフィを付けます。貼付先によってはアポストロフィが表示され、数値解釈も地域設定に依存します。元の系列名・CSVは変更しません。コピー不可なら表示された全行を手動コピーできます。</li>
+        <li data-i18n="helpNoteStorage">作業は自動保存されません。編集を続ける場合は、ページを閉じる前に作業ファイルを保存してください。CSVは数値の再利用用、作業ファイルは編集再開用です。</li>
+        <li data-i18n="helpNoteBrowser">線形／log10のXYグラフ、わずかに回転した直線軸、手動抽出、色指定の自動追跡、PDFページ入力に対応します。棒グラフ・極座標・透視変形の補正・パスワード保護PDFには対応していません。</li>
+        <li data-i18n="helpNoteTemplate">抽出値は画像の位置とユーザーが設定した目盛りに基づく推定値です。元の測定精度は保証できません。</li>
+        <li data-i18n="helpEditing">選択した点の修正では、ルーペの矢印または画像X／Y座標（小数可）を使い、確定で両座標をまとめて変更します。キャンセルや同じ位置の確定ではデータ・履歴・要確認状態は変わりません。位置の変更は手動・確認済みとなり、Undo／Redoで戻せます。画像の拡大・移動、複数系列、切り抜きにも対応します。切り抜きは元に戻せません。</li><li data-i18n="helpAutoTrace">自動追跡は選択した色に近い画素と曲線の連続性を使います。グリッド線、交差、破線、低画質画像では誤認識や欠損が起こるため、プレビューを確認して手動修正してください。</li>
       </ul>
-      <p class="dialog-note" data-i18n="helpOffline">単一HTMLとして保存し、オフラインで利用できます。</p>
+      <p class="dialog-note" data-i18n="helpOffline">配布用HTMLはオフラインで開けます。対応ブラウザー：Chrome / Edge。</p>
       <!-- APP:HELP:END -->
         <details data-bk-about class="build-details">
           <summary>
@@ -1375,7 +1414,7 @@ SOFTWARE.</pre>
               <span data-bk-ja>バージョン情報をコピー</span><span data-bk-en>Copy version info</span>
             </button>
             <span role="status" aria-live="polite"></span>
-            <textarea data-bk-select hidden readonly rows="4" aria-label="Version info"></textarea>
+            <textarea data-bk-select hidden readonly rows="4" data-i18n-aria-label="versionInfoLabel" aria-label="バージョン情報"></textarea>
           </div>
         </div>
         <details class="bk-rights" data-bk-notices>
@@ -1386,7 +1425,7 @@ SOFTWARE.</pre>
     </div>
   </dialog>
 
-  <nav class="app-mobile-bottom-bar" id="appMobileBottomBar" aria-label="Mobile navigation" style="--app-mobile-bottom-items:4">
+  <nav class="app-mobile-bottom-bar" id="appMobileBottomBar" data-i18n-aria-label="mobileNavigation" aria-label="作業ステップの切り替え" style="--app-mobile-bottom-items:4">
     <button class="app-mobile-bottom-item is-active" type="button" data-mobile-key="image" data-mobile-page-target="imagePage" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.5"/><path d="m4 17 5-5 4 3 3-4 5 5"/></svg><span data-i18n="tabImage">画像</span></button>
     <button class="app-mobile-bottom-item" type="button" data-mobile-key="axis" data-mobile-page-target="axisPage" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3v17h17M4 9h6m-6 6h9M12 20v-6m6 6v-9"/></svg><span data-i18n="tabAxis">軸</span></button>
     <button class="app-mobile-bottom-item" type="button" data-mobile-key="extract" data-mobile-page-target="extractPage" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19h18M3 3v16M5 16l4-5 4 2 6-9"/><circle cx="9" cy="11" r="2"/><circle cx="19" cy="4" r="2"/></svg><span data-i18n="tabExtract">抽出</span></button>
@@ -1671,14 +1710,20 @@ SOFTWARE.</pre>
           keyboardHint:'既存の点をドラッグするか、矢印で1画像px、Shift＋矢印で10画像px移動できます。',
           resultsTitle:'4. 結果を確認・保存',resultsHint:'画像・再描画グラフ・数値表を照らし合わせ、必要な箇所を直してからCSVを保存します。',
           points:'抽出点',series:'系列',reviewCountLabel:'要確認',segmentCountLabel:'区間',segmentShort:'区間',pointStatus:'状態',pointStatusReview:'要確認',pointStatusReady:'確認済み',outputFilename:'出力ファイル名',csvHint:'UTF-8 BOM付き／系列・区間・X・Y列／系列ごとにX昇順',csvStandardNote:'UTF-8 BOM付き／系列・区間・X・Y列／系列ごとにX昇順',csvSimpleNote:'UTF-8 BOM付き／X・Y列／X昇順',
-          reviewTitle:'確認・修正',reviewLead:'要確認点や区間の切れ目を確認し、選択した点を画像・グラフ・表で連動表示します。',reviewEmpty:'自動追跡で要確認になった点はありません。区間の切れ目がある場合は一覧に表示します。',reviewClear:'要確認なし',reviewSummary:'要確認 {points}点',reviewPointLabel:'要確認点',reviewGapLabel:'区間の切れ目',reviewNext:'要確認を先に見る',reviewMark:'確認済みにする',reviewEdit:'画像で修正',reviewMarked:'選択した点を確認済みにしました。',segmentSplit:'ここで区間を分割',segmentMerge:'前の区間と結合',segmentSplitDone:'選択した点の手前で区間を分割しました。',segmentMergeDone:'選択した区間を前の区間と結合しました。',segmentSplitUnavailable:'区間の最初の点では分割できません。',segmentMergeUnavailable:'この区間より前に結合できる区間がありません。',
-          csvPreviewTitle:'CSVプレビュー',csvPreviewLead:'保存対象と形式を選び、内容を確認してから保存できます。',csvSeriesTargetLabel:'保存する系列',csvSeriesAll:'すべての系列',csvPreviewMeta:'{points}点 · {series}系列 · {segments}区間 · {filename}',csvPreviewTruncated:'先頭{shown}行を表示（全{total}行）',copyCsv:'CSVをコピー',selectCsv:'プレビューを選択',csvCopied:'CSVをクリップボードにコピーしました。',csvCopyFailed:'自動コピーできませんでした。プレビューを選択してコピーしてください。',
+          reviewTitle:'確認・修正',reviewLead:'要確認点や区間の切れ目を確認し、選択した点を画像・グラフ・表で連動表示します。',reviewEmpty:'自動追跡で要確認になった点はありません。区間の切れ目がある場合は一覧に表示します。',reviewClear:'要確認なし',reviewSummary:'要確認 {points}点',reviewPointLabel:'要確認点',reviewGapLabel:'区間の切れ目',reviewNext:'要確認を先に見る',reviewMark:'確認済みにする',reviewEdit:'画像で修正',reviewMarked:'選択した点を確認済みにしました。',segmentTotal:'{count}区間',
+          manualSegment:'点の追加先',segmentNumber:'区間 {id}',newSegment:'新しい区間を開始',pointTable:'抽出点の数値表',
+          segmentSplit:'ここで区間を分割',segmentMerge:'前の区間と結合',segmentSplitDone:'選択した点の手前で区間を分割しました。',segmentMergeDone:'選択した区間を前の区間と結合しました。',segmentSplitUnavailable:'区間の最初の点では分割できません。',segmentMergeUnavailable:'この区間より前に結合できる区間がありません。',
+          csvPreviewTitle:'CSVプレビュー',csvPreviewLead:'保存対象と形式を選び、内容を確認してから保存できます。',csvSeriesTargetLabel:'保存する系列',csvSeriesAll:'すべての系列',csvPreviewMeta:'{points} · {series}系列 · {segments} · {filename}',csvPreviewTruncated:'先頭{shown}行を表示（全{total}行）',copyCsv:'CSVをコピー',selectCsv:'プレビューを選択',csvCopied:'CSVをクリップボードにコピーしました。',csvCopyFailed:'自動コピーできませんでした。プレビューを選択してコピーしてください。',
           copySpreadsheet:'表計算用にコピー',spreadsheetHint:'選択中の系列・形式をタブ区切りでコピーし、ExcelやGoogle Sheetsへ貼り付けます。',spreadsheetCopied:'表計算用の全行をコピーしました。',spreadsheetCopyFailed:'自動コピーできませんでした。選択済みの全行を手動でコピーしてください。',spreadsheetFallbackTitle:'表計算用テキスト（全行）',selectSpreadsheet:'全行を選択',helpSpreadsheet:'「表計算用にコピー」は選択中の系列・形式・行順で全行をタブ区切りにします。系列名の改行・タブ・制御文字は空白に、数式や引用符で始まる名前は先頭にアポストロフィを付けます。貼付先によってはアポストロフィが表示され、数値解釈も地域設定に依存します。元の系列名・CSVは変更しません。コピー不可なら表示された全行を手動コピーできます。',
           download:'CSVを保存',backExtract:'抽出に戻る',
           helpTitle:'使い方と注意事項',close:'閉じる',helpBasicsTitle:'基本操作',
-          helpStep1:'画像またはPDFを追加します。PDFはページを選んで必要な範囲を作業画像として切り出せます。「サンプルで試す」では、軸は設定済みです。',
+          helpStep1:'画像かPDFを選びます。PDFはページを選んで作業画像にします。読み込みに失敗しても今のグラフと点は残ります。「サンプルで試す」では軸が設定済みです。',
           helpStep2:'X軸とY軸で、数値がわかる目盛りを2つずつ選びます。PCは目盛りをクリックして値を入力し、Enterで次へ。スマホはルーペで位置と値を合わせます。',
-          helpStep3:'「抽出」で曲線を手動クリックするか自動追跡します。自動結果はプレビューしてから系列へ反映し、必要な点を修正してCSVを保存します。',
+          helpStep3:'「抽出」で点を置くか、自動追跡の候補を確認して系列に反映します。「結果」で区間と状態を確かめてCSVを保存します。',
+          helpCrop:'切り抜き枠は内側をドラッグして移動し、辺や角で大きさを変えます。画像下で確定します。Escまたは別のステップへの移動で未確定の枠を取り消せます。',
+          helpSegments:'手動点は選択した点と同じ区間に入ります。未選択ならその系列の最後の区間です。「点の追加先」で別の区間を選ぶか、新しい区間を開始できます。',
+          helpMarkers:'マーカーをタップまたはクリックし、「選択したマーカーを除外」かDeleteキーで候補から外します。間違えたら通知の「元に戻す」を押します。',
+          helpNames:'言語を切り替えるとサンプル名と既定の系列名が表やCSVでも切り替わります。自分で入力した名前は変わりません。',
           helpPrivacyTitle:'プライバシー',helpPrivacyBody:'読み込んだ画像・PDF・数値、作業ファイルの内容はこのブラウザー内だけで処理します。実行時に入力データをサーバーへアップロードしません。PDF.jsも単一HTML内に含めています。',
           helpNotesTitle:'できること・できないこと',helpNoteStorage:'作業は自動保存されません。編集を続ける場合は、ページを閉じる前に作業ファイルを保存してください。CSVは数値の再利用用、作業ファイルは編集再開用です。',
           helpNoteBrowser:'線形／log10のXYグラフ、わずかに回転した直線軸、手動抽出、色指定の自動追跡、PDFページ入力に対応します。棒グラフ・極座標・透視変形の補正・パスワード保護PDFには対応していません。',
@@ -1714,8 +1759,14 @@ SOFTWARE.</pre>
           axisPreview:'点を配置するとここに画像座標が表示されます。',imagePreviewHint:'ドラッグで移動、ホイールで拡大縮小できます。',resultOverlayHint:'元画像上の抽出点と一覧の数値を照らし合わせてください。',
           statusEmpty:'画像未設定',statusCalibrating:'軸を設定中',statusReady:'抽出できます',statusPoints:'{count}点',
           selectPoint:'点を選択',pointPosition:'画像位置',
+          workflowLabel:'作業ステップ',zoomGroup:'表示倍率',graphCanvasLabel:'校正点と抽出点を重ねたグラフ画像',
+          pdfCanvasLabel:'選択したPDFページのプレビュー',pdfPageLabel:'PDFのページ',axisScales:'軸の種類',
+          nudgeLabel:'位置の微調整',resultChartLabel:'抽出した数値から再描画したグラフ',mobileNavigation:'作業ステップの切り替え',
+          versionInfoLabel:'バージョン情報',axisLabelX1:'X1の値',axisLabelX2:'X2の値',
+          axisLabelY1:'Y1の値',axisLabelY2:'Y2の値',manualLabelX:'画像のX座標（px）',
+          manualLabelY:'画像のY座標（px）',
           stepControls:'現在のステップの操作',zoomControls:'表示倍率と画像の移動',zoomIn:'拡大',zoomOut:'縮小',zoomReset:'100%に戻す',fitView:'全体表示',panView:'移動',
-          cropStart:'画像を切り抜く',cropApply:'切り抜きを確定',cropHint:'画像上で切り抜く範囲をドラッグしてください。校正点と抽出点を残す必要があります。',cropMissing:'切り抜く範囲をドラッグして指定してください。',cropTooSmall:'切り抜き範囲が小さすぎます。',cropOutside:'軸の校正点・抽出点が切り抜き範囲の外にあります。残す領域を選び直してください。',cropConfirmTitle:'画像を切り抜きますか？',cropConfirmBody:'画像外の部分を削除します。画像の切り抜きはUndoで戻せません。',cropApplied:'画像を切り抜きました。校正点と抽出点は保持しました。',
+          cropStart:'画像を切り抜く',cropApply:'切り抜きを確定',cropHint:'ドラッグで範囲を指定し、枠内で移動、辺や角でサイズを調整します。すべての校正点と抽出点を含めてください。Escで取り消せます。',cropMissing:'切り抜く範囲をドラッグして指定してください。',cropTooSmall:'切り抜き範囲が小さすぎます。',cropOutside:'軸の校正点・抽出点が切り抜き範囲の外にあります。残す領域を選び直してください。',cropConfirmTitle:'画像を切り抜きますか？',cropConfirmBody:'画像外の部分を削除します。画像の切り抜きはUndoで戻せません。',cropApplied:'画像を切り抜きました。校正点と抽出点は保持しました。',
           seriesTitle:'系列を選択・編集',seriesHelp:'左の丸で系列を選択、隣の四角で色を変更します。非表示の系列もCSVに含まれます。',addSeries:'＋ 系列を追加',seriesName:'系列 {count}',seriesColor:'系列の色',seriesSelect:'系列を選択',seriesShow:'系列を表示',seriesHide:'系列を非表示',seriesDelete:'系列を削除',seriesDeleteTitle:'系列を削除しますか？',seriesDeleteBody:'「{name}」とその抽出点 {count} 個を削除します。Undoで戻せます。',seriesNeedOne:'系列は最低1つ必要です。',seriesLimit:'系列は最大12個です。',redo:'やり直す',csvFormatLabel:'CSVの形式',csvStandard:'標準：系列・区間・X・Y',csvSimple:'簡易：X・Y',csvSimpleUnavailable:'簡易CSVは1系列・1区間の場合に選べます。',
           inputActionsLabel:'入力',pointEditTitle:'手動で点を追加・修正',pointEditLead:'画像をクリックして追加。既存点は画像上で選び、修正ボタンまたはドラッグで位置を直せます。',selectedPointNone:'修正する点を画像上で選択してください',selectedPointSummary:'点 {index} · {source} · {px}, {py} px',sourceManual:'手動',sourceAuto:'自動追跡',editSelectedPoint:'選択した点を修正',manualCoordinatesSummary:'座標を直接入力して追加',historyActionsLabel:'編集履歴',nextActionsLabel:'次の操作',pointActionsLabel:'点の操作',segmentActionsLabel:'区間の操作',dataReviewSummary:'再描画グラフ・数値表を確認',exportTitle:'CSVを保存',exportLead:'対象系列・形式・ファイル名を確認して保存します。',csvPreviewSummary:'CSVの内容を確認',precisionEditPoint:'選択した点を修正',pointUpdated:'点の位置を更新しました。',
           pointEditX:'画像 X (px)',pointEditY:'画像 Y (px)',pointEditRange:'0〜{max} px（小数可）',pointEditInvalid:'0〜{max} の有限な数値を入力してください。',
@@ -1729,11 +1780,12 @@ SOFTWARE.</pre>
           traceColorPicked:'追跡色を設定しました。',traceRangeSet:'追跡範囲を設定しました。',traceStartSet:'開始点を設定しました。',
           traceNeedColor:'まず画像から曲線の色を選んでください。',traceNeedRange:'追跡範囲を指定してください。',traceRunning:'曲線を追跡しています…',
           traceCancelled:'自動追跡を中止しました。',traceNoPoints:'この設定では曲線を追跡できませんでした。色・範囲・許容差を確認してください。',
-          tracePreview:'{count}点を検出 · カバー率 {coverage}% · 要確認 {review}点 · 区間 {segments}',traceMarkerPreview:'{count}個のマーカーを検出 · 要確認 {review}点',traceMarkerDeleteHint:'マーカーをクリックして選択し、Deleteキーで除外できます。',traceMarkerDeleted:'選択したマーカーを除外しました。',traceNoMarkers:'マーカーを検出できませんでした。曲線色と範囲を確認するか、「曲線」に切り替えてください。',tracePreviewWarning:'要確認箇所や欠損区間があります。画像上のプレビューを確認し、必要なら設定を変えて再実行してください。',
+          tracePreview:'{points}を検出 · カバー率 {coverage}% · 要確認 {review}点 · {segments}',traceMarkerPreview:'{count}個のマーカーを検出 · 要確認 {review}点',traceMarkerDelete:'選択したマーカーを除外',
+          traceMarkerDeleteHint:'マーカーを選び、「選択したマーカーを除外」またはDeleteキーで除外できます。',traceMarkerDeleted:'選択したマーカーを除外しました。',traceNoMarkers:'マーカーを検出できませんでした。曲線色と範囲を確認するか、「曲線」に切り替えてください。',tracePreviewWarning:'要確認箇所や欠損区間があります。画像上のプレビューを確認し、必要なら設定を変えて再実行してください。',
           traceApplied:'自動追跡の{count}点を「{series}」へ反映しました。',traceReplaceTitle:'系列の点を置き換えますか？',traceReplaceBody:'「{series}」には既に{count}点あります。自動追跡結果でこの系列の点を置き換えます。Undoで戻せます。',
           traceConfigChanged:'追跡設定が変わったため、プレビューを破棄しました。',traceRangeAuto:'軸の範囲',traceRangeCustom:'{w} × {h}px',traceStartNone:'未指定',traceReviewPending:'{count}点は確認が必要です。オレンジの輪の点を確認・修正してください。',
           helpAutoTrace:'自動追跡は選択した色に近い画素と曲線の連続性を使います。グリッド線、交差、破線、低画質画像では誤認識や欠損が起こるため、プレビューを確認して手動修正してください。',
-          pdfTitle:'PDFからグラフを切り出す',pdfLead:'ページを選び、必要なら範囲をドラッグしてから作業画像にします。',pdfPrev:'前のページ',pdfNext:'次のページ',pdfPage:'{page} / {count} ページ',pdfCrop:'範囲を指定',pdfCropAgain:'範囲を選び直す',pdfUse:'このページを使う',pdfUseCrop:'選択範囲を使う',pdfCancel:'PDFを閉じる',pdfLoading:'PDFを読み込んでいます…',pdfRendering:'{page}ページ目を描画しています…',pdfReady:'{count}ページのPDFを読み込みました。使うページを選んでください。',pdfCropHint:'PDFページ上で使うグラフ範囲をドラッグしてください。',pdfCropSet:'切り抜く範囲を指定しました。',pdfPassword:'パスワードで保護されたPDFはこのバージョンでは開けません。現在の作業は保持しています。',pdfTooLarge:'PDFが80 MiBを超えています。小さいPDFを選んでください。',pdfReadError:'PDFを開けませんでした。ファイルが破損しているか、対応していないPDFの可能性があります。現在の作業は保持しています。',pdfRenderError:'このPDFページを描画できませんでした。別のページを選ぶかPDFを確認してください。',pdfUseConfirmTitle:'PDFページを作業画像にしますか？',pdfUseConfirmBody:'現在の画像・軸設定・抽出点は置き換わります。PDF自体は外部に送信されません。',pdfApplied:'PDFの{page}ページ目を作業画像にしました。次は軸を設定してください。',pdfFullPage:'ページ全体',pdfSelection:'選択範囲 {w} × {h}px',
+          pdfTitle:'PDFからグラフを切り出す',pdfLead:'ページを選び、必要なら範囲をドラッグしてから作業画像にします。',pdfPrev:'前のページ',pdfNext:'次のページ',pdfPage:'{page} / {count} ページ',pdfCrop:'範囲を指定',pdfClearCrop:'範囲を解除',pdfUse:'このページを使う',pdfUseCrop:'選択範囲を使う',pdfCancel:'PDFを閉じる',pdfLoading:'PDFを読み込んでいます…',pdfRendering:'{page}ページ目を描画しています…',pdfReady:'{count}ページのPDFを読み込みました。使うページを選んでください。',pdfCropHint:'PDF上をドラッグして範囲を指定します。枠内で移動、辺や角でサイズを調整し、Escで取り消せます。',pdfCropSet:'切り抜く範囲を指定しました。',pdfPassword:'パスワードで保護されたPDFはこのバージョンでは開けません。現在の作業は保持しています。',pdfTooLarge:'PDFが80 MiBを超えています。小さいPDFを選んでください。',pdfReadError:'PDFを開けませんでした。ファイルが破損しているか、対応していないPDFの可能性があります。現在の作業は保持しています。',pdfRenderError:'このPDFページを描画できませんでした。別のページを選ぶかPDFを確認してください。',pdfUseConfirmTitle:'PDFページを作業画像にしますか？',pdfUseConfirmBody:'現在の画像・軸設定・抽出点は置き換わります。PDF自体は外部に送信されません。',pdfApplied:'PDFの{page}ページ目を作業画像にしました。次は軸を設定してください。',pdfFullPage:'ページ全体',pdfSelection:'選択範囲 {w} × {h}px',
           precisionAxisValue:'{axis}の値',precisionAxisApply:'確定',precisionAxisNumber:'目盛りの数値を入力してください。',precisionAxisPositive:'対数軸では0より大きい値を入力してください。',precisionAxisDistinct:'同じ軸に設定済みの値とは違う値を入力してください。',
           precisionTitle:'位置を微調整',precisionHint:'矢印で1画像pxずつ調整して確定します。',precisionApply:'この位置に置く',nudgeUp:'上へ1px',nudgeDown:'下へ1px',nudgeLeft:'左へ1px',nudgeRight:'右へ1px',precisionAxis:'{axis}の位置',precisionPoint:'抽出点の位置を確認してください。',
         },
@@ -1762,14 +1814,20 @@ SOFTWARE.</pre>
           keyboardHint:'Drag selected points or use arrows (1 image px, 10 with Shift) to refine positions.',
           resultsTitle:'4. Review and save',resultsHint:'Compare the source image, redrawn graph, and values; repair anything questionable before saving CSV.',
           points:'Points',series:'Series',reviewCountLabel:'To review',segmentCountLabel:'Segments',segmentShort:'Segment',pointStatus:'Status',pointStatusReview:'Review',pointStatusReady:'Checked',outputFilename:'Output filename',csvHint:'UTF-8 with BOM / columns based on format / sorted by series then X',csvStandardNote:'UTF-8 BOM / series, segment, x, y / X order per series',csvSimpleNote:'UTF-8 BOM / x, y / X ascending',
-          reviewTitle:'Review and repair',reviewLead:'Review flagged points and segment gaps. A selected point stays linked across the image, chart, and table.',reviewEmpty:'No auto-traced points are flagged. Segment boundaries are still listed when present.',reviewClear:'No flagged points',reviewSummary:'{points} flagged',reviewPointLabel:'Flagged point',reviewGapLabel:'Segment gap',reviewNext:'Review flagged points first',reviewMark:'Mark as checked',reviewEdit:'Edit on image',reviewMarked:'Marked the selected point as checked.',segmentSplit:'Split segment here',segmentMerge:'Merge with previous segment',segmentSplitDone:'Split the segment before the selected point.',segmentMergeDone:'Merged the selected segment with the previous one.',segmentSplitUnavailable:'You cannot split at the first point of a segment.',segmentMergeUnavailable:'There is no previous segment to merge with.',
-          csvPreviewTitle:'CSV preview',csvPreviewLead:'Choose the series and format, inspect the content, then save it.',csvSeriesTargetLabel:'Series to save',csvSeriesAll:'All series',csvPreviewMeta:'{points} points · {series} series · {segments} segments · {filename}',csvPreviewTruncated:'Showing first {shown} lines of {total}',copyCsv:'Copy CSV',selectCsv:'Select preview',csvCopied:'CSV copied to the clipboard.',csvCopyFailed:'Automatic copy was unavailable. Select the preview and copy it manually.',
+          reviewTitle:'Review and repair',reviewLead:'Review flagged points and segment gaps. A selected point stays linked across the image, chart, and table.',reviewEmpty:'No auto-traced points are flagged. Segment boundaries are still listed when present.',reviewClear:'No flagged points',reviewSummary:'{points} flagged',reviewPointLabel:'Flagged point',reviewGapLabel:'Segment gap',reviewNext:'Review flagged points first',reviewMark:'Mark as checked',reviewEdit:'Edit on image',reviewMarked:'Marked the selected point as checked.',segmentTotal:'{count} segments',
+          manualSegment:'Add points to',segmentNumber:'Segment {id}',newSegment:'Start a new segment',pointTable:'Extracted point values',
+          segmentSplit:'Split segment here',segmentMerge:'Merge with previous segment',segmentSplitDone:'Split the segment before the selected point.',segmentMergeDone:'Merged the selected segment with the previous one.',segmentSplitUnavailable:'You cannot split at the first point of a segment.',segmentMergeUnavailable:'There is no previous segment to merge with.',
+          csvPreviewTitle:'CSV preview',csvPreviewLead:'Choose the series and format, inspect the content, then save it.',csvSeriesTargetLabel:'Series to save',csvSeriesAll:'All series',csvPreviewMeta:'{points} · {series} series · {segments} · {filename}',csvPreviewTruncated:'Showing first {shown} lines of {total}',copyCsv:'Copy CSV',selectCsv:'Select preview',csvCopied:'CSV copied to the clipboard.',csvCopyFailed:'Automatic copy was unavailable. Select the preview and copy it manually.',
           copySpreadsheet:'Copy for spreadsheet',spreadsheetHint:'Copy the selected series and format as tab-separated text, then paste into Excel or Google Sheets.',spreadsheetCopied:'All spreadsheet rows copied.',spreadsheetCopyFailed:'Automatic copy was unavailable. Manually copy the selected full text.',spreadsheetFallbackTitle:'Spreadsheet text (all rows)',selectSpreadsheet:'Select all rows',helpSpreadsheet:'Copy for spreadsheet copies all rows in the selected series, format, and order as TSV. Tabs, line breaks, and control characters in series names become spaces; names starting with formula markers or quotes receive an apostrophe prefix. Some paste targets display that apostrophe; numeric interpretation depends on locale. Original series names and CSV are unchanged. If clipboard access fails, select and copy the full text shown.',
           download:'Save CSV',backExtract:'Back to extract',
           helpTitle:'How to use & notes',close:'Close',helpBasicsTitle:'Basic steps',
-          helpStep1:'Add an image or PDF. For a PDF, choose a page and crop the graph if needed. Try sample opens a graph with its axes already set.',
+          helpStep1:'Choose an image or PDF. For a PDF, choose the page to use. If the file cannot be read, your graph and points stay in view. Try sample opens a graph with calibrated axes.',
           helpStep2:'Choose two ticks on each axis. On a computer, click a tick, type its value, and press Enter. On a phone, set the position and value in the magnifier.',
-          helpStep3:'In Extract, click the curve manually or use auto-trace. Preview automatic results before applying them, then fix points as needed and save CSV.',
+          helpStep3:'In Extract, place points manually or review and apply an auto-trace preview. Check the segments and point status in Results before saving the CSV.',
+          helpCrop:'Drag inside a crop to move it or drag an edge or corner to resize it. Apply it below the image. Press Esc or leave Image to cancel a pending crop.',
+          helpSegments:'A new point joins the selected point’s segment, or the last segment in the series if no point is selected. Use “Add points to” to choose another segment or start a new one.',
+          helpMarkers:'Tap or click a marker, then choose “Exclude selected marker” or press Delete. Choose Undo in the notification to restore it.',
+          helpNames:'Switching languages updates the sample name and default series names, including the table and CSV. Names you entered stay as you typed them.',
           helpPrivacyTitle:'Privacy',helpPrivacyBody:'Images, PDFs, values, and project data are processed in your browser. Input data is not uploaded at runtime, and PDF.js is embedded in the standalone HTML.',
           helpNotesTitle:'What it can and cannot do',helpNoteStorage:'Work is not autosaved. Save a project file before closing the page if you want to continue editing later. CSV is for reusing values; project files are for resuming edits.',
           helpNoteBrowser:'Supports linear/log10 XY plots, slightly rotated straight axes, manual extraction, color auto-tracing, and PDF page input. Bar charts, polar plots, perspective correction, and password-protected PDFs are not supported.',
@@ -1805,8 +1863,21 @@ SOFTWARE.</pre>
           axisPreview:'Placed ticks will show their image coordinates here.',imagePreviewHint:'Drag to pan and use the mouse wheel to zoom.',resultOverlayHint:'Compare the highlighted points with the extracted values.',
           statusEmpty:'No image',statusCalibrating:'Calibrating axes',statusReady:'Ready to extract',statusPoints:'{count} points',
           selectPoint:'Select point',pointPosition:'Image position',
+          statusPointsOne:'1 point',extractReadyOne:'1 point added. Select it to adjust or delete it.',
+          resultReadyOne:'1 point will be saved.',axisOutsideWarningOne:'1 point is outside the calibrated tick range. Check the extrapolated value.',
+          saveStartedOne:'Started downloading {filename} (1 point).',seriesDeleteBodyOne:'Delete “{name}” and its extracted point? Undo can restore them.',
+          traceMarkerPreviewOne:'1 marker · {review} to review',traceAppliedOne:'Applied 1 auto-traced point to “{series}”.',
+          traceReplaceBodyOne:'“{series}” already has 1 point. Applying auto-trace will replace it. Undo can restore it.',
+          traceReviewPendingOne:'1 point needs review. Check the point with an orange ring.',pdfReadyOne:'PDF loaded (1 page).',
+          segmentTotalOne:'1 segment',
+          workflowLabel:'Workflow',zoomGroup:'Zoom controls',graphCanvasLabel:'Graph image with calibration and extracted point overlays',
+          pdfCanvasLabel:'Selected PDF page preview',pdfPageLabel:'PDF page',axisScales:'Axis scales',
+          nudgeLabel:'Position nudge',resultChartLabel:'Redrawn graph from extracted numerical values',mobileNavigation:'Mobile navigation',
+          versionInfoLabel:'Version info',axisLabelX1:'X1 value',axisLabelX2:'X2 value',
+          axisLabelY1:'Y1 value',axisLabelY2:'Y2 value',manualLabelX:'Image X position in pixels',
+          manualLabelY:'Image Y position in pixels',
           stepControls:'Current step controls',zoomControls:'Zoom and pan image',zoomIn:'Zoom in',zoomOut:'Zoom out',zoomReset:'Reset to 100%',fitView:'Fit',panView:'Pan',
-          cropStart:'Crop image',cropApply:'Apply crop',cropHint:'Drag on the image to choose a crop area. Keep all calibration marks and picked points within the selection.',cropMissing:'Drag a rectangle on the image to choose a crop area.',cropTooSmall:'Choose a larger crop area.',cropOutside:'Some calibration marks or extracted points are outside the crop. Select an area that includes them.',cropConfirmTitle:'Crop this image?',cropConfirmBody:'The area outside the selection will be discarded. Cropping cannot be undone.',cropApplied:'Image cropped. Calibration and point locations were retained.',
+          cropStart:'Crop image',cropApply:'Apply crop',cropHint:'Drag to select an area. Drag inside to move it or drag an edge or corner to resize. Include all ticks and points. Press Esc to cancel.',cropMissing:'Drag a rectangle on the image to choose a crop area.',cropTooSmall:'Choose a larger crop area.',cropOutside:'Some calibration marks or extracted points are outside the crop. Select an area that includes them.',cropConfirmTitle:'Crop this image?',cropConfirmBody:'The area outside the selection will be discarded. Cropping cannot be undone.',cropApplied:'Image cropped. Calibration and point locations were retained.',
           seriesTitle:'Select and edit series',seriesHelp:'Choose a series with the round button and its color with the square control. Hidden series still export.',addSeries:'＋ Add series',seriesName:'Series {count}',seriesColor:'Series color',seriesSelect:'Select series',seriesShow:'Show series',seriesHide:'Hide series',seriesDelete:'Delete series',seriesDeleteTitle:'Delete series?',seriesDeleteBody:'Delete “{name}” and its {count} extracted points? Undo can restore them.',seriesNeedOne:'At least one series is required.',seriesLimit:'Maximum of 12 series.',redo:'Redo',csvFormatLabel:'CSV format',csvStandard:'Standard: series, segment, x, y',csvSimple:'Simple: x, y',csvSimpleUnavailable:'Simple CSV is available for a single series and segment.',
           inputActionsLabel:'Input',pointEditTitle:'Add or repair points manually',pointEditLead:'Click the image to add a point. Select an existing point, then use Edit or drag it to correct the position.',selectedPointNone:'Select a point on the image to edit it',selectedPointSummary:'Point {index} · {source} · {px}, {py} px',sourceManual:'Manual',sourceAuto:'Auto-trace',editSelectedPoint:'Edit selected point',manualCoordinatesSummary:'Add by image coordinates',historyActionsLabel:'Edit history',nextActionsLabel:'Next actions',pointActionsLabel:'Point actions',segmentActionsLabel:'Segment actions',dataReviewSummary:'Review redrawn graph and values',exportTitle:'Save CSV',exportLead:'Confirm the series, format, and file name before saving.',csvPreviewSummary:'Review CSV contents',precisionEditPoint:'Edit selected point',pointUpdated:'Point position updated.',
           pointEditX:'Image X (px)',pointEditY:'Image Y (px)',pointEditRange:'0–{max} px (fractions allowed)',pointEditInvalid:'Enter a finite number from 0 to {max}.',
@@ -1820,11 +1891,12 @@ SOFTWARE.</pre>
           traceColorPicked:'Trace color selected.',traceRangeSet:'Trace area selected.',traceStartSet:'Start point selected.',
           traceNeedColor:'Pick the curve color from the image first.',traceNeedRange:'Select a trace area first.',traceRunning:'Tracing the curve…',
           traceCancelled:'Auto-trace cancelled.',traceNoPoints:'No curve was found with these settings. Check the color, area, and tolerance.',
-          tracePreview:'{count} points · {coverage}% coverage · {review} to review · {segments} segments',traceMarkerPreview:'{count} markers · {review} to review',traceMarkerDeleteHint:'Click a marker to select it, then press Delete to exclude it.',traceMarkerDeleted:'Removed the selected marker from the preview.',traceNoMarkers:'No markers were detected. Check the curve color and range, or switch to Curve.',tracePreviewWarning:'Some points or gaps need review. Check the overlay and rerun with adjusted settings if needed.',
+          tracePreview:'{points} · {coverage}% coverage · {review} to review · {segments}',traceMarkerPreview:'{count} markers · {review} to review',traceMarkerDelete:'Exclude selected marker',
+          traceMarkerDeleteHint:'Select a marker, then choose “Exclude selected marker” or press Delete.',traceMarkerDeleted:'Removed the selected marker from the preview.',traceNoMarkers:'No markers were detected. Check the curve color and range, or switch to Curve.',tracePreviewWarning:'Some points or gaps need review. Check the overlay and rerun with adjusted settings if needed.',
           traceApplied:'Applied {count} auto-traced points to “{series}”.',traceReplaceTitle:'Replace points in this series?',traceReplaceBody:'“{series}” already has {count} points. Applying auto-trace will replace points in this series. Undo can restore them.',
           traceConfigChanged:'The trace preview was discarded because trace settings changed.',traceRangeAuto:'Axis area',traceRangeCustom:'{w} × {h}px',traceStartNone:'Not set',traceReviewPending:'{count} points need review. Check or adjust points with an orange ring.',
           helpAutoTrace:'Auto-trace uses pixels close to the selected color plus curve continuity. Grid lines, crossings, dashed curves, and low-quality images can cause mistakes or gaps, so review the overlay and correct points manually.',
-          pdfTitle:'Crop a graph from a PDF',pdfLead:'Choose a page, optionally drag a crop area, then use it as the working image.',pdfPrev:'Previous page',pdfNext:'Next page',pdfPage:'Page {page} / {count}',pdfCrop:'Select area',pdfCropAgain:'Reselect area',pdfUse:'Use this page',pdfUseCrop:'Use selected area',pdfCancel:'Close PDF',pdfLoading:'Opening PDF…',pdfRendering:'Rendering page {page}…',pdfReady:'PDF loaded ({count} pages). Choose the page you want to use.',pdfCropHint:'Drag over the graph area you want to use from this PDF page.',pdfCropSet:'Crop area selected.',pdfPassword:'Password-protected PDFs cannot be opened in this version. Your current work is unchanged.',pdfTooLarge:'This PDF is over 80 MiB. Choose a smaller file.',pdfReadError:'Could not open this PDF. It may be damaged or unsupported. Your current work is unchanged.',pdfRenderError:'Could not render this PDF page. Try another page or check the PDF.',pdfUseConfirmTitle:'Use this PDF page as the working image?',pdfUseConfirmBody:'This replaces the current image, calibration, and extracted points. The PDF is not uploaded.',pdfApplied:'Using PDF page {page} as the working image. Calibrate the axes next.',pdfFullPage:'Full page',pdfSelection:'Selection {w} × {h}px',
+          pdfTitle:'Crop a graph from a PDF',pdfLead:'Choose a page, optionally drag a crop area, then use it as the working image.',pdfPrev:'Previous page',pdfNext:'Next page',pdfPage:'Page {page} / {count}',pdfCrop:'Select area',pdfClearCrop:'Clear selection',pdfUse:'Use this page',pdfUseCrop:'Use selected area',pdfCancel:'Close PDF',pdfLoading:'Opening PDF…',pdfRendering:'Rendering page {page}…',pdfReady:'PDF loaded ({count} pages). Choose the page you want to use.',pdfCropHint:'Drag to select an area on the page. Drag inside to move it or drag an edge or corner to resize. Press Esc to cancel.',pdfCropSet:'Crop area selected.',pdfPassword:'Password-protected PDFs cannot be opened in this version. Your current work is unchanged.',pdfTooLarge:'This PDF is over 80 MiB. Choose a smaller file.',pdfReadError:'Could not open this PDF. It may be damaged or unsupported. Your current work is unchanged.',pdfRenderError:'Could not render this PDF page. Try another page or check the PDF.',pdfUseConfirmTitle:'Use this PDF page as the working image?',pdfUseConfirmBody:'This replaces the current image, calibration, and extracted points. The PDF is not uploaded.',pdfApplied:'Using PDF page {page} as the working image. Calibrate the axes next.',pdfFullPage:'Full page',pdfSelection:'Selection {w} × {h}px',
           precisionAxisValue:'{axis} value',precisionAxisApply:'Confirm',precisionAxisNumber:'Enter a tick value.',precisionAxisPositive:'Enter a value greater than zero for a logarithmic axis.',precisionAxisDistinct:'Enter a different value from the other tick on this axis.',
           precisionTitle:'Refine position',precisionHint:'Nudge by 1 image pixel, then confirm.',precisionApply:'Place here',nudgeUp:'Up 1 px',nudgeDown:'Down 1 px',nudgeLeft:'Left 1 px',nudgeRight:'Right 1 px',precisionAxis:'Position of {axis}',precisionPoint:'Check the extracted point position.',
         }
@@ -2139,7 +2211,8 @@ SOFTWARE.</pre>
         image: null, imageWidth: 0, imageHeight: 0, sourceName: '', phase:'empty', generation:0,
         calibration: {x:{p1:null,p2:null},y:{p1:null,p2:null}},
         values:{x1:'0',x2:'100',y1:'0',y2:'50'},scales:{x:'linear',y:'linear'},
-        currentAxis:'x1', points:[], selectedId:null, idSequence:0,
+        currentAxis:'x1', points:[], selectedId:null, manualSegment:null, idSequence:0,
+        defaultNames:{sample:false,seriesIds:['s-1']},
         series:[{id:'s-1',name:'',color:SERIES_PALETTE[0],visible:true}],activeSeriesId:'s-1',seriesSequence:1,
         view:{zoom:1,panX:0,panY:0,panMode:false,cropMode:false,crop:null},
         trace:{mode:'curve',color:{r:22,g:98,b:79},colorPicked:false,colorPickMode:false,range:null,rangeMode:false,start:null,startMode:false,
@@ -2154,8 +2227,16 @@ SOFTWARE.</pre>
       let pointerAction=null,skipClick=false,spaceHeld=false,lastPointerType='mouse',touchDraft=null;let resultChartHitMap=[];
       let pdfState={phase:'empty',name:'',document:null,loadingTask:null,pageCount:0,pageNumber:1,pageCanvas:null,renderTask:null,renderToken:0,cropMode:false,crop:null,error:'',progress:0};
       let pdfModulePromise=null,pdfWorkerUrl=null,pdfWorkerPort=null,pdfOpenGeneration=0;
-      function snapshot() {return JSON.parse(JSON.stringify({points:state.points,series:state.series,activeSeriesId:state.activeSeriesId,
-        selectedId:state.selectedId,idSequence:state.idSequence,seriesSequence:state.seriesSequence,
+      let importRequest=0;
+      // A failed or cancelled read must not invalidate drafts or traces on the active image.
+      function beginImport(){
+        state.phase=state.image?'ready':'empty';
+        state.projectLoading=false;state.imageError='';
+        if(pdfState.phase!=='empty'&&pdfState.phase!=='ready')closePdfStage({render:false});
+        return ++importRequest;
+      }
+      function snapshot() {return JSON.parse(JSON.stringify({points:state.points,series:state.series,defaultNames:state.defaultNames,activeSeriesId:state.activeSeriesId,
+        selectedId:state.selectedId,manualSegment:state.manualSegment,idSequence:state.idSequence,seriesSequence:state.seriesSequence,
         calibration:state.calibration,values:state.values,scales:state.scales,currentAxis:state.currentAxis,dirty:state.dirty}));}
       function refreshHistoryButtons(){for(const id of ['undoButton','resultUndoButton'])$(`#${id}`).disabled=!undoStack.length;for(const id of ['redoButton','resultRedoButton'])$(`#${id}`).disabled=!redoStack.length;}
       function markDirty(){if(state.image)state.dirty=true;}
@@ -2167,7 +2248,23 @@ SOFTWARE.</pre>
       function undo(){if(!undoStack.length)return;const previous=undoStack.pop();redoStack.push(snapshot());restoreSnapshot(previous);refreshHistoryButtons();}
       function redo(){if(!redoStack.length)return;const next=redoStack.pop();undoStack.push(snapshot());restoreSnapshot(next);refreshHistoryButtons();}
       function activeSeries(){return state.series.find(series=>series.id===state.activeSeriesId)||state.series[0];}
-      function ensureSeriesName(){for(const series of state.series)if(!series.name)series.name=format('seriesName',{count:1});}
+      // Only translate app-generated names. A user may choose a name identical to a default.
+      function projectDefaultNames(project){
+        const defaults=project.defaultNames;
+        if(!defaults)return {sample:false,seriesIds:[]};
+        // A project may have been edited in another app that preserved old flags.
+        const languages=Object.values(translations);
+        const sample=defaults.sample&&languages.some(t=>t.sampleName===project.workingImage.name);
+        const seriesIds=project.series.filter(({id,name})=>defaults.seriesIds.includes(id)&&
+          languages.some(t=>t.seriesName.replace('{count}',id.slice(2))===name)).map(item=>item.id);
+        return {sample,seriesIds};
+      }
+      function localizeDefaultNames(){
+        if(state.defaultNames.sample)state.sourceName=translate('sampleName');
+        for(const item of state.series){
+          if(state.defaultNames.seriesIds.includes(item.id))item.name=format('seriesName',{count:item.id.slice(2)});
+        }
+      }
       function findSeries(id){return state.series.find(entry=>entry.id===id);}
       function csvSelection(){
         const target=state.csvTarget||'all';
@@ -2177,12 +2274,27 @@ SOFTWARE.</pre>
       }
       function canSimpleCSV(){const selection=csvSelection();return selection.series.length===1&&selection.points.every(point=>point.segmentId===1);}
       function segmentIdsForSeries(seriesId){return [...new Set(state.points.filter(point=>point.seriesId===seriesId).map(point=>point.segmentId))].sort((a,b)=>a-b);}
+      function manualSegmentId(ids=segmentIdsForSeries(state.activeSeriesId)){
+        const point=selectedPoint(),last=ids.at(-1)||1;
+        if(state.manualSegment==='new'&&ids.length)return last+1;
+        if(ids.includes(state.manualSegment))return state.manualSegment;
+        return point?.seriesId===state.activeSeriesId?point.segmentId:last;
+      }
+      function renderManualSegments(){
+        const select=$('#manualSegment'),ids=segmentIdsForSeries(state.activeSeriesId);
+        const target=manualSegmentId(ids);
+        select.replaceChildren();
+        for(const id of ids.length?ids:[1])select.add(new Option(format('segmentNumber',{id}),String(id)));
+        if(ids.length&&ids.at(-1)<1_000_000)select.add(new Option(translate('newSegment'),'new'));
+        select.value=state.manualSegment==='new'&&ids.length?'new':String(target);
+        select.disabled=!ids.length;
+      }
       function totalSegmentCount(points=state.points){const keys=new Set(points.map(point=>`${point.seriesId}:${point.segmentId}`));return keys.size;}
       function selectedPoint(){return state.points.find(point=>point.id===state.selectedId)||null;}
-      function selectPointById(id,{step=null,scrollRow=false}={}){const point=state.points.find(item=>item.id===id);if(!point)return;if(touchDraft?.mode==='editPoint'&&touchDraft.id!==id)clearTouchDraft();state.selectedId=id;state.activeSeriesId=point.seriesId;renderSeriesList();if(step)goStep(step);else render();if(scrollRow)requestAnimationFrame(()=>document.querySelector(`#pointRows tr[data-point-id="${CSS.escape(id)}"]`)?.scrollIntoView({block:'nearest'}));}
+      function selectPointById(id,{step=null,scrollRow=false}={}){const point=state.points.find(item=>item.id===id);if(!point)return;if(touchDraft?.mode==='editPoint'&&touchDraft.id!==id)clearTouchDraft();state.selectedId=id;state.activeSeriesId=point.seriesId;state.manualSegment=null;renderSeriesList();if(step)goStep(step);else render();if(scrollRow)requestAnimationFrame(()=>document.querySelector(`#pointRows tr[data-point-id="${CSS.escape(id)}"]`)?.scrollIntoView({block:'nearest'}));}
       function normalizeSeriesSegments(seriesId){const ids=segmentIdsForSeries(seriesId);const map=new Map(ids.map((id,index)=>[id,index+1]));for(const point of state.points)if(point.seriesId===seriesId)point.segmentId=map.get(point.segmentId)||1;}
-      function splitSelectedSegment(){const point=selectedPoint();if(!point)return;const seriesId=point.seriesId,originalSegmentId=point.segmentId;const same=state.points.filter(item=>item.seriesId===seriesId&&item.segmentId===originalSegmentId).map((item,insertion)=>({item,insertion,...mapImagePoint(currentCalibration().calibration,item.px,item.py)})).sort((a,b)=>a.x-b.x||a.insertion-b.insertion);const index=same.findIndex(row=>row.item.id===point.id);if(index<=0)return showToast(translate('segmentSplitUnavailable'),{tone:'warning'});recordHistory();for(const item of state.points)if(item.seriesId===seriesId&&item.segmentId>originalSegmentId)item.segmentId++;const nextSegmentId=originalSegmentId+1;for(let i=index;i<same.length;i++)same[i].item.segmentId=nextSegmentId;normalizeSeriesSegments(seriesId);render();showToast(translate('segmentSplitDone'),{tone:'success'});}
-      function mergeSelectedSegment(){const point=selectedPoint();if(!point)return;const seriesId=point.seriesId,originalSegmentId=point.segmentId,ids=segmentIdsForSeries(seriesId),index=ids.indexOf(originalSegmentId);if(index<=0)return showToast(translate('segmentMergeUnavailable'),{tone:'warning'});recordHistory();const previous=ids[index-1];for(const item of state.points)if(item.seriesId===seriesId&&item.segmentId===originalSegmentId)item.segmentId=previous;normalizeSeriesSegments(seriesId);render();showToast(translate('segmentMergeDone'),{tone:'success'});}
+      function splitSelectedSegment(){const point=selectedPoint();if(!point)return;const seriesId=point.seriesId,originalSegmentId=point.segmentId;const same=state.points.filter(item=>item.seriesId===seriesId&&item.segmentId===originalSegmentId).map((item,insertion)=>({item,insertion,...mapImagePoint(currentCalibration().calibration,item.px,item.py)})).sort((a,b)=>a.x-b.x||a.insertion-b.insertion);const index=same.findIndex(row=>row.item.id===point.id);if(index<=0)return showToast(translate('segmentSplitUnavailable'),{tone:'warning'});recordHistory();for(const item of state.points)if(item.seriesId===seriesId&&item.segmentId>originalSegmentId)item.segmentId++;const nextSegmentId=originalSegmentId+1;for(let i=index;i<same.length;i++)same[i].item.segmentId=nextSegmentId;normalizeSeriesSegments(seriesId);state.manualSegment=null;render();showToast(translate('segmentSplitDone'),{tone:'success'});}
+      function mergeSelectedSegment(){const point=selectedPoint();if(!point)return;const seriesId=point.seriesId,originalSegmentId=point.segmentId,ids=segmentIdsForSeries(seriesId),index=ids.indexOf(originalSegmentId);if(index<=0)return showToast(translate('segmentMergeUnavailable'),{tone:'warning'});recordHistory();const previous=ids[index-1];for(const item of state.points)if(item.seriesId===seriesId&&item.segmentId===originalSegmentId)item.segmentId=previous;normalizeSeriesSegments(seriesId);state.manualSegment=null;render();showToast(translate('segmentMergeDone'),{tone:'success'});}
       function markSelectedReviewed(){const point=selectedPoint();if(!point||!point.needsReview)return;recordHistory();point.needsReview=false;render();showToast(translate('reviewMarked'),{tone:'success'});}
       function reviewItems(validation){
         if(!validation.ok)return [];
@@ -2210,18 +2322,35 @@ SOFTWARE.</pre>
       function resetZoom(){if(!state.image)return;
         const size=currentSize();
         setZoomLevel(1,{x:size.width/2,y:size.height/2});}
-      function resetView(){Object.assign(state.view,{zoom:1,panX:0,panY:0,panMode:false,cropMode:false,crop:null});render();}
-      function cancelCrop(){state.view.cropMode=false;state.view.crop=null;render();}
-      function renderSeriesList(){const root=$('#seriesList');root.replaceChildren();
+      function resetView(){clearCrop();Object.assign(state.view,{zoom:1,panX:0,panY:0,panMode:false});render();}
+      function clearCrop(){
+        if(pointerAction?.kind==='crop'){pointerAction=null;skipClick=true;}
+        state.view.cropMode=false;state.view.crop=null;
+      }
+      function cancelCrop(){
+        clearCrop();render();
+        $('#cropModeButton').focus({preventScroll:true});
+      }
+      function renderSeriesList(){
+        localizeDefaultNames();
+        const root=$('#seriesList');root.replaceChildren();
         for(const item of state.series){const entry=document.createElement('div');entry.className='series-entry';entry.classList.toggle('is-active',item.id===state.activeSeriesId);
           const select=document.createElement('button');select.type='button';select.setAttribute('aria-label',`${translate('seriesSelect')}: ${item.name}`);
           select.setAttribute('aria-pressed',String(item.id===state.activeSeriesId));const dot=document.createElement('span');dot.className='swatch';dot.style.background=item.color;select.append(dot);
-          select.addEventListener('click',()=>{if(state.activeSeriesId!==item.id)clearTracePreview();state.activeSeriesId=item.id;if(!item.visible){recordHistory();item.visible=true;}renderSeriesList();render();});
+          select.addEventListener('click',()=>{if(state.activeSeriesId!==item.id){clearTracePreview();state.selectedId=null;state.manualSegment=null;}state.activeSeriesId=item.id;if(!item.visible){recordHistory();item.visible=true;}renderSeriesList();render();});
           const color=document.createElement('input');color.type='color';color.value=item.color;color.setAttribute('aria-label',`${translate('seriesColor')}: ${item.name}`);
           color.addEventListener('change',()=>{if(color.value!==item.color){recordHistory();item.color=color.value;renderSeriesList();render();}});
           const name=document.createElement('input');name.type='text';name.value=item.name;name.maxLength=80;name.setAttribute('aria-label',translate('seriesTitle'));
           name.addEventListener('change',()=>{const next=name.value.trim()||item.name;
-            if(next!==item.name){recordHistory();item.name=next;}name.value=item.name;render();});
+            if(next!==item.name){
+              recordHistory();item.name=next;
+              state.defaultNames.seriesIds=state.defaultNames.seriesIds.filter(id=>id!==item.id);
+              select.setAttribute('aria-label',translate('seriesSelect')+': '+item.name);
+              color.setAttribute('aria-label',translate('seriesColor')+': '+item.name);
+              remove.title=translate('seriesDelete')+': '+item.name;remove.setAttribute('aria-label',remove.title);
+            }
+            name.value=item.name;render();
+          });
           const eye=document.createElement('button');eye.type='button';eye.innerHTML=item.visible?'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.5"/></svg>':'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9.8 5.7A12 12 0 0 1 12 6c6 0 10 6 10 6a17 17 0 0 1-3.2 3.4M6.1 6.1A18 18 0 0 0 2 12s4 6 10 6c1.4 0 2.8-.4 4-1"/><path d="M3 3l18 18"/></svg>';eye.setAttribute('aria-label',translate(item.visible?'seriesHide':'seriesShow'));eye.title=eye.getAttribute('aria-label');
           eye.addEventListener('click',()=>{recordHistory();item.visible=!item.visible;renderSeriesList();render();});
           const remove=document.createElement('button');remove.type='button';remove.innerHTML='<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';remove.disabled=state.series.length===1;
@@ -2229,7 +2358,8 @@ SOFTWARE.</pre>
           remove.addEventListener('click',async()=>{const count=state.points.filter(point=>point.seriesId===item.id).length;
             if(count && !(await AppConfirm.ask({title:translate('seriesDeleteTitle'),message:format('seriesDeleteBody',{name:item.name,count}),confirmLabel:translate('seriesDelete'),cancelLabel:translate('cancel'),tone:'danger'})))return;
             recordHistory();state.points=state.points.filter(point=>point.seriesId!==item.id);state.series=state.series.filter(series=>series.id!==item.id);
-            if(state.activeSeriesId===item.id)state.activeSeriesId=state.series[0].id;clearTracePreview();
+            state.defaultNames.seriesIds=state.defaultNames.seriesIds.filter(id=>id!==item.id);
+            if(state.activeSeriesId===item.id){state.activeSeriesId=state.series[0].id;state.manualSegment=null;}clearTracePreview();
             if(!state.points.some(point=>point.id===state.selectedId))state.selectedId=null;
             renderSeriesList();render();showToast(translate('pointDeleted'),{actionLabel:translate('undo'),onAction:undo,duration:6500});});
           entry.append(select,color,name,eye,remove);root.append(entry);
@@ -2239,9 +2369,18 @@ SOFTWARE.</pre>
 
 
       function format(key, vars={}) {
-        return translate(key).replace(/\{(\w+)\}/g, (_,name) => String(vars[name] ?? ''));
+        const singular=vars.count===1?translations[language][key+'One']:null;
+        return (singular||translate(key)).replace(/\{(\w+)\}/g, (_,name) => String(vars[name] ?? ''));
       }
       function emptyCalibration() { return {x:{p1:null,p2:null},y:{p1:null,p2:null}}; }
+      function axisValueError(axis,raw,checkPair=true){
+        const value=raw.trim(),number=Number(value);
+        const direction=axis[0],other=direction+(axis[1]==='1'?'2':'1');
+        if(!value||!Number.isFinite(number))return 'axisNumbers';
+        if(state.scales[direction]==='log10'&&number<=0)return 'axisLogPositive';
+        if(checkPair&&state.values[other].trim()&&number===Number(state.values[other]))return 'axisSameValue';
+        return '';
+      }
       function currentCalibration() {
         if (!state.image) return {ok:false,reason:'imageMissing'};
         for (const axis of AXES) {
@@ -2249,18 +2388,13 @@ SOFTWARE.</pre>
           if (!coord) return {ok:false,reason:'axisNext',axis:axis.toUpperCase()};
         }
         const values = {};
-        for (const axis of AXES) {
-          const input = state.values[axis].trim();
-          if (!input || !Number.isFinite(Number(input))) return {ok:false,reason:'axisNumbers'};
-          values[axis] = Number(input);
-        }
-        for (const key of ['x','y']) {
-          if (state.scales[key]==='log10' && (values[`${key}1`]<=0 || values[`${key}2`]<=0)) return {ok:false,reason:'axisLogPositive',axis:key.toUpperCase()};
+        for(const axis of AXES){
+          const reason=axisValueError(axis,state.values[axis]);
+          if(reason)return {ok:false,reason,axis:axis[0].toUpperCase()};
+          values[axis]=Number(state.values[axis]);
         }
         const x1 = state.calibration.x.p1, x2 = state.calibration.x.p2;
         const y1 = state.calibration.y.p1, y2 = state.calibration.y.p2;
-        if (values.x1 === values.x2) return {ok:false,reason:'axisSameValue',axis:'X'};
-        if (values.y1 === values.y2) return {ok:false,reason:'axisSameValue',axis:'Y'};
         const xSpan = Math.hypot(x2.px-x1.px,x2.py-x1.py), ySpan = Math.hypot(y2.px-y1.px,y2.py-y1.py);
         if (xSpan < Math.max(2, Math.hypot(state.imageWidth,state.imageHeight)*.01)) return {ok:false,reason:'axisNear',axis:'X'};
         if (ySpan < Math.max(2, Math.hypot(state.imageWidth,state.imageHeight)*.01)) return {ok:false,reason:'axisNear',axis:'Y'};
@@ -2402,10 +2536,17 @@ SOFTWARE.</pre>
         $('#traceDiscardButton').hidden=!trace.preview||trace.running;
         $('#traceRunButton').hidden=trace.running||!!trace.preview;
         const summary=$('#traceSummary');
-        $('#traceMarkerDeleteHint').hidden=!(trace.preview?.mode==='marker'&&!trace.running);
+        const previewingMarkers=state.step==='extract'&&trace.preview?.mode==='marker'&&!trace.running;
+        $('#traceMarkerDeleteHint').hidden=!previewingMarkers;
+        $('#traceMarkerDeleteButton').hidden=!previewingMarkers;
+        $('#traceMarkerDeleteButton').disabled=!selectedTraceMarker();
         if(trace.preview){
           summary.hidden=false;
-          summary.textContent=trace.preview.mode==='marker'?format('traceMarkerPreview',{count:trace.preview.points.length,review:trace.preview.reviewCount}):format('tracePreview',{count:trace.preview.points.length,coverage:trace.preview.coverage.toFixed(1),review:trace.preview.reviewCount,segments:trace.preview.segmentCount});
+          const {points,reviewCount:review,coverage,segmentCount,mode}=trace.preview;
+          summary.textContent=mode==='marker'?format('traceMarkerPreview',{count:points.length,review}):format('tracePreview',{
+            points:format('statusPoints',{count:points.length}),coverage:coverage.toFixed(1),review,
+            segments:format('segmentTotal',{count:segmentCount})
+          });
           summary.classList.toggle('is-warning',trace.preview.reviewCount>0||trace.preview.segmentCount>1||(trace.preview.mode!=='marker'&&trace.preview.coverage<90));
         }else if(trace.running){
           summary.hidden=false;summary.classList.remove('is-warning');summary.textContent=translate('traceRunning');
@@ -2495,7 +2636,7 @@ SOFTWARE.</pre>
         recordHistory();
         state.points=state.points.filter(point=>point.seriesId!==series.id);
         for(const item of preview.points)state.points.push({id:`p-${++state.idSequence}`,seriesId:series.id,segmentId:item.segmentId,px:item.px,py:item.py,source:'auto',needsReview:item.needsReview});
-        state.activeSeriesId=series.id;state.selectedId=null;const count=preview.points.length;clearTracePreview();renderSeriesList();render();
+        state.activeSeriesId=series.id;state.selectedId=null;state.manualSegment=null;const count=preview.points.length;clearTracePreview();renderSeriesList();render();
         showToast(format('traceApplied',{count,series:series.name}),{tone:'success',duration:5500});
       }
       function nextAxis() {
@@ -2511,7 +2652,14 @@ SOFTWARE.</pre>
       }
       function goStep(step) {
         if (!allowedStep(step)) return;
-        if (step!=='axis'&&touchDraft?.mode==='axis')clearTouchDraft();
+        const enteringResults=step==='results'&&state.step!==step;
+        if(step!==state.step&&$('#appToastAction').hidden)AppToast.dismiss();
+        if(step!=='image'){
+          clearCrop();
+          pdfPointer=null;pdfState.cropMode=false;pdfState.crop=null;
+        }
+        if(step!=='extract')cancelTraceModes();
+        if(step!==state.step&&touchDraft)clearTouchDraft();
         state.step = step;
         $('.control-panel')?.classList.toggle('is-results-mode',step==='results');
         for (const pane of document.querySelectorAll('.step-pane')) {
@@ -2524,7 +2672,14 @@ SOFTWARE.</pre>
           else button.removeAttribute('aria-current');
         });
         render();
-        if (window.matchMedia('(max-width:600px)').matches) {
+        const mobile=window.matchMedia('(max-width:600px)').matches;
+        if(enteringResults){
+          const panel=$('.control-panel');
+          panel.scrollTop=0;
+          $('#resultsHeading').focus({preventScroll:true});
+          if(mobile||window.innerHeight<480)panel.scrollIntoView({block:'start',behavior:'instant'});
+          else window.scrollTo({top:0,behavior:'instant'});
+        }else if(mobile&&step!=='results'){
           $('#previewPanel').scrollIntoView({block:'start',behavior:'instant'});
         }
       }
@@ -2549,6 +2704,7 @@ SOFTWARE.</pre>
         $('#toResultButton').disabled = !(validation.ok && state.points.length);
         $('#downloadButton').disabled = !(validation.ok && state.points.length);
         for(const id of ['projectSaveButton','projectSaveExtractButton','projectSaveResultButton'])$(`#${id}`).disabled=!state.image||state.projectSaving||state.projectLoading;
+        if(state.step==='extract')renderManualSegments();
         const chosenPoint=selectedPoint();
         $('#deletePointButton').disabled = !chosenPoint;$('#editSelectedPointButton').disabled=!chosenPoint;
         const chosenSummary=$('#selectedPointSummary');
@@ -2559,8 +2715,10 @@ SOFTWARE.</pre>
         $('#zoomInButton').disabled=!state.image||state.view.zoom>=10;
         $('#zoomLabel').textContent=`${Math.round(state.view.zoom*100)}%`;
         $('#cropApplyButton').hidden=!state.view.cropMode;
+        $('#cropApplyButton').disabled=!validCrop(state.view.crop);
         $('#cropCancelButton').hidden=!state.view.cropMode;
-        $('#cropModeButton').hidden=state.view.cropMode;
+        // A pending PDF may replace the visible canvas as soon as rendering completes.
+        $('#cropModeButton').hidden=state.view.cropMode||!['empty','error'].includes(pdfState.phase);
         renderTraceControls();
         const csvTarget=$('#csvSeriesTarget'),previousTarget=state.csvTarget||'all';csvTarget.replaceChildren();const allOption=document.createElement('option');allOption.value='all';allOption.textContent=translate('csvSeriesAll');csvTarget.append(allOption);for(const item of state.series){const option=document.createElement('option');option.value=item.id;option.textContent=item.name;csvTarget.append(option);}state.csvTarget=state.series.some(item=>item.id===previousTarget)?previousTarget:'all';csvTarget.value=state.csvTarget;
         const simple=$('#csvFormat').querySelector('[value="simple"]');simple.disabled=!canSimpleCSV();
@@ -2569,13 +2727,14 @@ SOFTWARE.</pre>
         refreshHistoryButtons();
         $('#replaceButton').hidden = !state.image;
         $('#resetButton').hidden = !state.image;
-        const pdfActive=pdfState.phase!=='empty';
+        // A PDF error belongs to its status card. Only a rendered page replaces the graph.
+        const pdfActive=state.step==='image'&&pdfState.phase==='ready'&&!!pdfState.pageCanvas;
         $('#dropPrompt').hidden = !!state.image || pdfActive;
         $('#projectCard').hidden = !state.image;
         $('#previewCanvasWrap').hidden = !state.image || pdfActive;
         $('#pdfStageWrap').hidden = !pdfActive;
         $('#imageStatus').textContent = state.imageError ? translate(state.imageError) :
-          (state.phase==='loading' ? translate('imageLoading') : state.image ? translate('imageReady') : '');
+          (state.phase==='loading' ? translate('imageLoading') : state.image&&pdfState.phase==='empty' ? translate('imageReady') : '');
         $('#imageStatus').classList.toggle('is-error',!!state.imageError);
         $('#resourceStatus').textContent=state.resourceWarning?translate(state.resourceWarning):'';
         $('#resourceStatus').classList.toggle('is-warning',!!state.resourceWarning);
@@ -2586,6 +2745,11 @@ SOFTWARE.</pre>
           const point = state.calibration[axis[0]][axis[1] === '1' ? 'p1' : 'p2'];
           document.querySelector(`[data-axis-point="${axis}"]`).textContent = point ? `${point.px.toFixed(1)}, ${point.py.toFixed(1)} px` : translate('pointUnset');
           const field = document.querySelector(`.axis-field[data-axis="${axis}"]`);
+          const input=field.querySelector('input'),error=field.querySelector('.axis-error');
+          const reason=axisValueError(axis,state.values[axis]);
+          input.setAttribute('aria-invalid',String(!!reason));
+          error.textContent=reason?format(reason,{axis:axis[0].toUpperCase()}):'';
+          error.hidden=!reason;
           field.classList.toggle('active',axis===activeAxis);
           field.querySelector('button').setAttribute('aria-pressed',String(axis===activeAxis));
         }
@@ -2626,6 +2790,7 @@ SOFTWARE.</pre>
           const segment=document.createElement('td');segment.textContent=String(point.segmentId);
           const x=document.createElement('td');x.textContent=readableNumber(point.x);const y=document.createElement('td');y.textContent=readableNumber(point.y);
           const status=document.createElement('td');status.textContent=translate(source?.needsReview?'pointStatusReview':'pointStatusReady');if(source?.needsReview)status.classList.add('is-warning');
+          x.dataset.label='X';y.dataset.label='Y';segment.dataset.label=translate('segmentShort');
           tr.append(cell,owner,x,y,segment,status);tr.addEventListener('dblclick',()=>selectPointById(point.id,{step:'extract'}));body.append(tr);
         }
       }
@@ -2670,12 +2835,24 @@ SOFTWARE.</pre>
       function renderCsvPreview(validation){
         renderSpreadsheetCopy(validation);
         const preview=$('#csvPreview'),meta=$('#csvPreviewMeta'),copy=$('#copyCsvButton'),select=$('#selectCsvButton');if(!validation.ok){preview.value='';meta.textContent='';copy.disabled=true;select.disabled=true;return;}
-        const selection=csvSelection(),format=$('#csvFormat').value;let text='';try{text=exportCSVText(selection.points,validation.calibration,selection.series,format);}catch{preview.value='';meta.textContent=translate('csvSimpleUnavailable');copy.disabled=true;select.disabled=true;return;}
-        const lines=text.replace(/\r\n$/,'').split('\r\n'),max=201,shown=lines.slice(0,max);preview.value=shown.join('\n');const segments=totalSegmentCount(selection.points),filename=`${normalizedFilenameBase()}.csv`;meta.textContent=formatText('csvPreviewMeta',{points:selection.points.length,series:selection.series.length,segments,filename})+(lines.length>max?` · ${formatText('csvPreviewTruncated',{shown:max,total:lines.length})}`:'');copy.disabled=!selection.points.length;select.disabled=!preview.value;
+        const selection=csvSelection();
+        let text='';
+        try{text=exportCSVText(selection.points,validation.calibration,selection.series,$('#csvFormat').value);}
+        catch{preview.value='';meta.textContent=translate('csvSimpleUnavailable');copy.disabled=true;select.disabled=true;return;}
+        const lines=text.replace(/\r\n$/,'').split('\r\n'),max=201;
+        preview.value=lines.slice(0,max).join('\n');
+        meta.textContent=format('csvPreviewMeta',{
+          points:format('statusPoints',{count:selection.points.length}),series:selection.series.length,
+          segments:format('segmentTotal',{count:totalSegmentCount(selection.points)}),filename:normalizedFilenameBase()+'.csv'
+        });
+        if(lines.length>max)meta.textContent+=' · '+format('csvPreviewTruncated',{shown:max,total:lines.length});
+        copy.disabled=!selection.points.length;select.disabled=!preview.value;
       }
-      function formatText(key,vars={}){return translate(key).replace(/\{(\w+)\}/g,(_,name)=>String(vars[name]??''));}
+      $('#dataReviewDetails').addEventListener('toggle',event=>{
+        if(event.target.open)drawResultChart(currentCalibration());
+      });
       function drawResultChart(validation){
-        const canvas=$('#resultChart'),cssWidth=Math.max(220,canvas.parentElement.clientWidth-20),cssHeight=180,dpr=Math.min(devicePixelRatio||1,2);resultChartHitMap=[];
+        const canvas=$('#resultChart'),cssWidth=Math.max(120,canvas.parentElement.clientWidth-20),cssHeight=180,dpr=Math.min(devicePixelRatio||1,2);resultChartHitMap=[];
         canvas.style.width=`${cssWidth}px`;canvas.style.height=`${cssHeight}px`;canvas.width=Math.round(cssWidth*dpr);canvas.height=Math.round(cssHeight*dpr);
         const ctx=canvas.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,cssWidth,cssHeight);ctx.fillStyle='#fbfcfa';ctx.fillRect(0,0,cssWidth,cssHeight);
         if(!validation.ok||!state.points.length)return;let rows;try{rows=sortedSeriesValues(state.points,validation.calibration,state.series);}catch{return;}
@@ -2726,53 +2903,126 @@ SOFTWARE.</pre>
         if(pdfState.phase==='ready')return format('pdfReady',{count:pdfState.pageCount});
         return '';
       }
-      function closePdfStage({render=true}={}){
-        pdfOpenGeneration++;const previous=pdfState;const nextToken=(previous.renderToken||0)+1;try{previous.renderTask?.cancel?.();}catch{}
+      function closePdfStage({render:shouldRender=true}={}){
+        pdfPointer=null;pdfOpenGeneration++;const previous=pdfState;const nextToken=(previous.renderToken||0)+1;try{previous.renderTask?.cancel?.();}catch{}
         // Drop the visible state immediately, then release PDF.js resources asynchronously.
         Promise.resolve(previous.loadingTask?.destroy?.()).catch(()=>{});
         Promise.resolve(previous.document?.destroy?.()).catch(()=>{});
         if(previous.pageCanvas){previous.pageCanvas.width=1;previous.pageCanvas.height=1;}
         pdfState={phase:'empty',name:'',document:null,loadingTask:null,pageCount:0,pageNumber:1,pageCanvas:null,renderTask:null,renderToken:nextToken,cropMode:false,crop:null,error:'',progress:0};
-        if(render)renderApp();
+        if(shouldRender)render();
       }
       async function openPdfFile(file){
-        if(!file)return;if(file.size>MAX_PDF_BYTES){pdfState.error='pdfTooLarge';pdfState.phase='error';renderApp();return;}
-        closePdfStage({render:false});const openToken=++pdfOpenGeneration;goStep('image');pdfState.phase='loading';pdfState.name=(file.name||'document.pdf').slice(0,240);pdfState.progress=0;renderApp();
+        if(!file)return;
+        beginImport();clearCrop();if(pdfState.phase!=='empty')closePdfStage({render:false});
+        const openToken=pdfOpenGeneration;
+        pdfState.name=(file.name||'document.pdf').slice(0,240);
+        if(file.size>MAX_PDF_BYTES){pdfState.error='pdfTooLarge';pdfState.phase='error';goStep('image');return;}
+        pdfState.phase='loading';goStep('image');
         try{
           const pdfjs=await loadPdfModule();if(openToken!==pdfOpenGeneration)return;const bytes=new Uint8Array(await file.arrayBuffer());if(openToken!==pdfOpenGeneration)return;
           const task=pdfjs.getDocument({data:bytes,isEvalSupported:false,useWorkerFetch:false,useWasm:true,wasmUrl:'embedded-pdfjs-wasm/',BinaryDataFactory:EmbeddedPdfBinaryDataFactory});pdfState.loadingTask=task;
           let passwordReject;const passwordPromise=new Promise((_,reject)=>{passwordReject=reject;});
           task.onPassword=()=>passwordReject(Object.assign(new Error('password required'),{name:'PasswordException'}));
-          task.onProgress=progress=>{if(progress?.total)pdfState.progress=Math.max(0,Math.min(100,progress.loaded/progress.total*100));renderPdfControls();};
-          let doc;try{doc=await Promise.race([task.promise,passwordPromise]);}catch(error){if(openToken!==pdfOpenGeneration)return;throw error;}
+          task.onProgress=progress=>{if(openToken!==pdfOpenGeneration)return;if(progress?.total)pdfState.progress=Math.max(0,Math.min(100,progress.loaded/progress.total*100));renderPdfControls();};
+          const doc=await Promise.race([task.promise,passwordPromise]);
           if(openToken!==pdfOpenGeneration)return;pdfState.loadingTask=null;pdfState.document=doc;pdfState.pageCount=doc.numPages;pdfState.pageNumber=1;pdfState.phase='ready';pdfState.error='';populatePdfPages();await renderPdfPage(1);
-        }catch(error){console.warn('PDF open failed:',error);const password=error?.name==='PasswordException'||/password/i.test(error?.message||'');pdfState.error=password?'pdfPassword':'pdfReadError';pdfState.phase='error';renderApp();}
+        }catch(error){
+          if(openToken!==pdfOpenGeneration)return;
+          const password=error?.name==='PasswordException'||/password/i.test(error?.message||'');
+          const name=pdfState.name;
+          closePdfStage({render:false});
+          Object.assign(pdfState,{name,phase:'error',error:password?'pdfPassword':'pdfReadError'});
+          render();
+        }
       }
       function populatePdfPages(){const select=$('#pdfPageSelect');select.replaceChildren();for(let page=1;page<=pdfState.pageCount;page++){const option=document.createElement('option');option.value=String(page);option.textContent=format('pdfPage',{page,count:pdfState.pageCount});select.append(option);}select.value=String(pdfState.pageNumber);}
       async function renderPdfPage(pageNumber){
         if(!pdfState.document||pageNumber<1||pageNumber>pdfState.pageCount)return;
-        const token=++pdfState.renderToken;try{pdfState.renderTask?.cancel?.();}catch{}pdfState.renderTask=null;pdfState.pageNumber=pageNumber;pdfState.crop=null;pdfState.cropMode=false;pdfState.phase='rendering';pdfState.error='';renderApp();
+        const token=++pdfState.renderToken;try{pdfState.renderTask?.cancel?.();}catch{}pdfState.renderTask=null;
+        pdfPointer=null;pdfState.pageCanvas=null;pdfState.pageNumber=pageNumber;pdfState.crop=null;pdfState.cropMode=false;pdfState.phase='rendering';pdfState.error='';render();
         try{
           const page=await pdfState.document.getPage(pageNumber);if(token!==pdfState.renderToken)return;
           const base=page.getViewport({scale:1});const maxPixels=MAX_PIXELS;const scale=Math.min(3,Math.sqrt(maxPixels/Math.max(1,base.width*base.height)));const viewport=page.getViewport({scale});
           const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(viewport.width));canvas.height=Math.max(1,Math.round(viewport.height));const ctx=canvas.getContext('2d',{alpha:false});ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);
           const task=page.render({canvasContext:ctx,viewport});pdfState.renderTask=task;await task.promise;if(token!==pdfState.renderToken)return;
-          pdfState.renderTask=null;pdfState.pageCanvas=canvas;pdfState.phase='ready';pdfState.error='';renderApp();renderPdfCanvas();
-        }catch(error){if(token!==pdfState.renderToken||error?.name==='RenderingCancelledException')return;console.warn('PDF render failed:',error);pdfState.error='pdfRenderError';pdfState.phase='error';renderApp();}
+          pdfState.renderTask=null;pdfState.pageCanvas=canvas;pdfState.phase='ready';pdfState.error='';render();
+        }catch(error){if(token!==pdfState.renderToken||error?.name==='RenderingCancelledException')return;console.warn('PDF render failed:',error);pdfState.renderTask=null;pdfState.error='pdfRenderError';pdfState.phase='error';render();}
       }
       function pdfCanvasCssSize(){const src=pdfState.pageCanvas;if(!src)return {width:0,height:0};const area=$('#previewArea'),mobile=matchMedia('(max-width:600px)').matches;const aw=Math.max(170,area.clientWidth-(mobile?20:30));const ah=mobile?Math.max(160,Math.min(500,window.innerHeight*.5)):Math.max(300,Math.min(720,window.innerHeight*.7));const scale=Math.min(aw/src.width,ah/src.height,1);return {width:Math.max(1,Math.round(src.width*scale)),height:Math.max(1,Math.round(src.height*scale))};}
-      function renderPdfCanvas(){const src=pdfState.pageCanvas,canvas=$('#pdfCanvas');if(!src||$('#pdfStageWrap').hidden)return;const size=pdfCanvasCssSize(),dpr=Math.min(devicePixelRatio||1,2);canvas.style.width=`${size.width}px`;canvas.style.height=`${size.height}px`;canvas.width=Math.round(size.width*dpr);canvas.height=Math.round(size.height*dpr);const ctx=canvas.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,size.width,size.height);ctx.drawImage(src,0,0,size.width,size.height);if(pdfState.crop){const sx=size.width/src.width,sy=size.height/src.height,r=pdfCropBounds();if(r){ctx.fillStyle='rgba(207,125,43,.12)';ctx.strokeStyle='#cf7d2b';ctx.lineWidth=2;ctx.fillRect(r.x*sx,r.y*sy,r.w*sx,r.h*sy);ctx.strokeRect(r.x*sx,r.y*sy,r.w*sx,r.h*sy);}}canvas.dataset.crop=String(pdfState.cropMode);}
-      function pdfPointFromEvent(event){const src=pdfState.pageCanvas,canvas=$('#pdfCanvas');if(!src)return null;const box=canvas.getBoundingClientRect();if(!box.width||!box.height)return null;return {px:Math.max(0,Math.min(src.width,(event.clientX-box.left)/box.width*src.width)),py:Math.max(0,Math.min(src.height,(event.clientY-box.top)/box.height*src.height))};}
-      function pdfCropBounds(){const r=pdfState.crop;if(!r)return null;const x=Math.ceil(Math.min(r.a.px,r.b.px)),y=Math.ceil(Math.min(r.a.py,r.b.py)),maxX=Math.floor(Math.max(r.a.px,r.b.px)),maxY=Math.floor(Math.max(r.a.py,r.b.py));return {x,y,w:maxX-x,h:maxY-y};}
-      let pdfPointer=null;
-      function beginPdfPointer(event){if(!pdfState.cropMode||!pdfState.pageCanvas)return;const p=pdfPointFromEvent(event);if(!p)return;pdfPointer={start:p,moved:false};pdfState.crop={a:p,b:p};event.currentTarget.setPointerCapture?.(event.pointerId);if(event.cancelable)event.preventDefault();renderPdfCanvas();}
-      function movePdfPointer(event){if(!pdfPointer||!pdfState.cropMode)return;const p=pdfPointFromEvent(event);if(!p)return;if(Math.hypot(p.px-pdfPointer.start.px,p.py-pdfPointer.start.py)>3)pdfPointer.moved=true;pdfState.crop.b=p;if(event.cancelable)event.preventDefault();renderPdfCanvas();}
-      function endPdfPointer(event){if(!pdfPointer)return;const moved=pdfPointer.moved;pdfPointer=null;if(event.currentTarget.hasPointerCapture?.(event.pointerId))event.currentTarget.releasePointerCapture(event.pointerId);const bounds=pdfCropBounds();if(!moved||!bounds||bounds.w<20||bounds.h<20){pdfState.crop=null;showToast(translate('cropTooSmall'),{tone:'warning'});}else{pdfState.cropMode=false;showToast(translate('pdfCropSet'),{tone:'success'});}renderApp();}
-      async function usePdfPage(){const src=pdfState.pageCanvas;if(!src)return;let bounds=pdfCropBounds();if(bounds&&(bounds.w<20||bounds.h<20))return showToast(translate('cropTooSmall'),{tone:'warning'});if(!bounds)bounds={x:0,y:0,w:src.width,h:src.height};if(state.image){const ok=await AppConfirm.ask({title:translate('pdfUseConfirmTitle'),message:translate('pdfUseConfirmBody'),confirmLabel:translate('confirmAction'),cancelLabel:translate('cancel'),tone:'danger'});if(!ok)return;}
-        const canvas=document.createElement('canvas');canvas.width=bounds.w;canvas.height=bounds.h;canvas.getContext('2d',{alpha:false}).drawImage(src,bounds.x,bounds.y,bounds.w,bounds.h,0,0,bounds.w,bounds.h);const page=pdfState.pageNumber,name=`${pdfState.name.replace(/\.pdf$/i,'')}-p${page}`;closePdfStage({render:false});++state.generation;setImage(canvas,name,canvas.width,canvas.height);showToast(format('pdfApplied',{page}),{tone:'success'});
+      function renderPdfCanvas(){
+        const src=pdfState.pageCanvas,canvas=$('#pdfCanvas');
+        if(!src||$('#pdfStageWrap').hidden)return;
+        const size=pdfCanvasCssSize(),dpr=Math.min(devicePixelRatio||1,2);
+        canvas.style.width=size.width+'px';canvas.style.height=size.height+'px';
+        canvas.width=Math.round(size.width*dpr);canvas.height=Math.round(size.height*dpr);
+        const ctx=canvas.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);
+        ctx.drawImage(src,0,0,size.width,size.height);
+        if(pdfState.crop)drawCrop(ctx,pdfState.crop,point=>({x:point.px*size.width/src.width,y:point.py*size.height/src.height}));
+        canvas.dataset.crop=String(pdfState.cropMode);
       }
-      function renderPdfControls(){const active=pdfState.phase!=='empty';$('#pdfCard').hidden=!active;$('#pdfStageWrap').hidden=!active;const status=$('#pdfStatus');status.textContent=pdfStatusText();status.classList.toggle('is-error',pdfState.phase==='error');const pdfBusy=pdfState.phase==='loading'||pdfState.phase==='rendering';$('#pdfProgressRow').hidden=!pdfBusy;const progress=$('#pdfProgress');if(pdfState.phase==='loading'){progress.value=pdfState.progress||0;}else{progress.removeAttribute('value');}$('#pdfProgressText').textContent=pdfState.phase==='loading'?`${Math.round(pdfState.progress||0)}%`:pdfState.phase==='rendering'?translate('pdfRendering'):'';$('#pdfMeta').textContent=active?`${pdfState.name}${pdfState.pageCount?` · ${pdfState.pageCount}p`:''}`:'—';$('#pdfRenderMeta').textContent=pdfState.pageCanvas?`${pdfState.pageCanvas.width} × ${pdfState.pageCanvas.height}px`:'';$('#pdfPrevButton').disabled=!pdfState.document||pdfState.pageNumber<=1||pdfState.phase==='rendering';$('#pdfNextButton').disabled=!pdfState.document||pdfState.pageNumber>=pdfState.pageCount||pdfState.phase==='rendering';$('#pdfPageSelect').disabled=!pdfState.document||pdfState.phase==='rendering';$('#pdfCropButton').disabled=!pdfState.pageCanvas||pdfState.phase==='rendering';$('#pdfUseButton').disabled=!pdfState.pageCanvas||pdfState.phase==='rendering';$('#pdfCropButton').textContent=translate(pdfState.crop?'pdfCropAgain':'pdfCrop');$('#pdfUseButton').textContent=translate(pdfState.crop?'pdfUseCrop':'pdfUse');if(pdfState.pageCount)$('#pdfPageSelect').value=String(pdfState.pageNumber);if(active)requestAnimationFrame(renderPdfCanvas);}
-      function renderApp(){render();renderPdfControls();}
+      function pdfPointFromEvent(event){const src=pdfState.pageCanvas,canvas=$('#pdfCanvas');if(!src)return null;const box=canvas.getBoundingClientRect();if(!box.width||!box.height)return null;return {px:Math.max(0,Math.min(src.width,(event.clientX-box.left)/box.width*src.width)),py:Math.max(0,Math.min(src.height,(event.clientY-box.top)/box.height*src.height))};}
+      let pdfPointer=null;
+      function beginPdfPointer(event){
+        if(!pdfState.cropMode||pdfPointer||event.button!==0)return;
+        const start=pdfPointFromEvent(event);
+        if(!start)return;
+        const box=event.currentTarget.getBoundingClientRect(),src=pdfState.pageCanvas;
+        pdfPointer={id:event.pointerId,drag:cropDrag(pdfState.crop,start,box.width/src.width,box.height/src.height,event.pointerType)};
+        event.currentTarget.setPointerCapture?.(event.pointerId);
+        if(event.cancelable)event.preventDefault();
+      }
+      function movePdfPointer(event){
+        if(pdfPointer?.id!==event.pointerId)return;
+        const point=pdfPointFromEvent(event),src=pdfState.pageCanvas;
+        if(!point)return;
+        pdfState.crop=draggedCrop(pdfPointer.drag,point,src.width,src.height);
+        if(event.cancelable)event.preventDefault();
+        renderPdfCanvas();
+      }
+      function endPdfPointer(event){
+        if(pdfPointer?.id!==event.pointerId)return;
+        const original=pdfPointer.drag.original;pdfPointer=null;
+        if(event.type==='pointercancel')pdfState.crop=original;
+        else if(!validCrop(pdfState.crop)){
+          pdfState.crop=original;showToast(translate('cropTooSmall'),{tone:'warning'});
+        }else showToast(translate('pdfCropSet'),{tone:'success'});
+        render();
+      }
+      async function usePdfPage(){
+        const src=pdfState.pageCanvas;
+        if(pdfState.phase!=='ready'||!src||(pdfState.cropMode&&!validCrop(pdfState.crop)))return;
+        const bounds=cropBounds(pdfState.crop)||{x:0,y:0,w:src.width,h:src.height};
+        if(state.image){
+          const ok=await AppConfirm.ask({title:translate('pdfUseConfirmTitle'),message:translate('pdfUseConfirmBody'),confirmLabel:translate('confirmAction'),cancelLabel:translate('cancel'),tone:'danger'});
+          if(!ok||src!==pdfState.pageCanvas)return;
+        }
+        const canvas=document.createElement('canvas');canvas.width=bounds.w;canvas.height=bounds.h;canvas.getContext('2d',{alpha:false}).drawImage(src,bounds.x,bounds.y,bounds.w,bounds.h,0,0,bounds.w,bounds.h);const page=pdfState.pageNumber,name=`${pdfState.name.replace(/\.pdf$/i,'')}-p${page}`;closePdfStage({render:false});setImage(canvas,name,canvas.width,canvas.height);showToast(format('pdfApplied',{page}),{tone:'success'});
+      }
+      function renderPdfControls(){
+        const {phase,document:pdf,pageNumber,pageCount,pageCanvas,cropMode,crop}=pdfState;
+        const ready=phase==='ready'&&!!pageCanvas;
+        $('#pdfCard').hidden=phase==='empty';
+        const status=$('#pdfStatus');
+        status.textContent=pdfStatusText();status.classList.toggle('is-error',phase==='error');
+        $('#pdfProgressRow').hidden=phase!=='loading'&&phase!=='rendering';
+        const progress=$('#pdfProgress');
+        if(phase==='loading')progress.value=pdfState.progress;
+        else progress.removeAttribute('value');
+        $('#pdfProgressText').textContent=phase==='loading'?Math.round(pdfState.progress)+'%':phase==='rendering'?pdfStatusText():'';
+        $('#pdfMeta').textContent=pdfState.name+(pageCount?' · '+pageCount+'p':'');
+        $('#pdfRenderMeta').textContent=ready?pageCanvas.width+' × '+pageCanvas.height+'px':'';
+        $('#pdfPrevButton').disabled=!pdf||pageNumber<=1||phase==='rendering';
+        $('#pdfNextButton').disabled=!pdf||pageNumber>=pageCount||phase==='rendering';
+        $('#pdfPageSelect').disabled=!pdf||phase==='rendering';
+        if(pageCount)$('#pdfPageSelect').value=String(pageNumber);
+        else $('#pdfPageSelect').replaceChildren();
+        $('#pdfCropButton').disabled=!ready;
+        $('#pdfUseButton').disabled=!ready||(cropMode&&!validCrop(crop));
+        $('#pdfCropButton').textContent=translate(cropMode?'pdfClearCrop':'pdfCrop');
+        $('#pdfUseButton').textContent=translate(cropMode?'pdfUseCrop':'pdfUse');
+        if(ready&&state.step==='image')requestAnimationFrame(renderPdfCanvas);
+      }
       function updateTouchMagnifier(){if(!touchDraft||!state.image)return;const canvas=$('#touchMagnifier'),ctx=canvas.getContext('2d');const d=canvas.width,source=28,x=Math.max(0,Math.min(state.imageWidth-source,touchDraft.point.px-source/2)),y=Math.max(0,Math.min(state.imageHeight-source,touchDraft.point.py-source/2));ctx.imageSmoothingEnabled=false;ctx.clearRect(0,0,d,d);ctx.drawImage(state.image,x,y,source,source,0,0,d,d);ctx.strokeStyle='#16624f';ctx.lineWidth=touchDraft.mode==='axis'?4:2;ctx.beginPath();ctx.moveTo(d/2,0);ctx.lineTo(d/2,d);ctx.moveTo(0,d/2);ctx.lineTo(d,d/2);ctx.stroke();$('#touchPrecisionCoords').textContent=`${touchDraft.point.px.toFixed(1)}, ${touchDraft.point.py.toFixed(1)} px`;$('#touchPrecisionTitle').textContent=touchDraft.mode==='axis'?format('precisionAxis',{axis:touchDraft.axis.toUpperCase()}):translate(touchDraft.mode==='editPoint'?'precisionEditPoint':'precisionPoint');}
       function isPointEditDraftCurrent(){
         if(touchDraft?.mode!=='editPoint')return false;
@@ -2818,12 +3068,10 @@ SOFTWARE.</pre>
         if(touchDraft?.mode!=='axis')return false;
         const {axis,generation}=touchDraft;
         if(state.step!=='axis'||generation!==state.generation||!state.image){clearTouchDraft();return false;}
-        const input=$('#touchAxisValue'),value=input.value.trim(),number=Number(value);
-        const direction=axis[0],other=direction+(axis[1]==='1'?'2':'1');
-        let errorKey='';
-        if(!value||!Number.isFinite(number))errorKey='precisionAxisNumber';
-        else if(state.scales[direction]==='log10'&&number<=0)errorKey='precisionAxisPositive';
-        else if(state.calibration[direction][other[1]==='1'?'p1':'p2']&&state.values[other].trim()&&number===Number(state.values[other]))errorKey='precisionAxisDistinct';
+        const input=$('#touchAxisValue');
+        const paired=state.calibration[axis[0]][axis[1]==='1'?'p2':'p1'];
+        const reason=axisValueError(axis,input.value,!!paired);
+        const errorKey={axisNumbers:'precisionAxisNumber',axisLogPositive:'precisionAxisPositive',axisSameValue:'precisionAxisDistinct'}[reason];
         const error=$('#touchAxisValueError');
         error.textContent=errorKey?translate(errorKey):'';error.hidden=!errorKey;
         input.setAttribute('aria-invalid',String(!!errorKey));$('#touchPrecisionApply').disabled=!!errorKey;
@@ -2831,6 +3079,7 @@ SOFTWARE.</pre>
       }
       function localizeTouchAxis(){
         $('#touchAxisValueLabel').textContent=format('precisionAxisValue',{axis:touchDraft.axis.toUpperCase()});
+        $('#touchPrecisionApply').dataset.i18n='precisionAxisApply';
         $('#touchPrecisionApply').textContent=translate('precisionAxisApply');
         updateTouchAxisValue();
       }
@@ -2847,7 +3096,10 @@ SOFTWARE.</pre>
           touchDraft.generation=state.generation;
           $('#touchAxisValue').value=state.values[axis];
           localizeTouchAxis();updateAxisDraftViewport();
-        } else $('#touchPrecisionApply').textContent=translate('precisionApply');
+        } else {
+          $('#touchPrecisionApply').dataset.i18n='precisionApply';
+          $('#touchPrecisionApply').textContent=translate('precisionApply');
+        }
         updateTouchMagnifier();
       }
       function clearTouchDraft(){
@@ -2929,6 +3181,12 @@ SOFTWARE.</pre>
           if(typeof series.name!=='string'||series.name.length>80||!/#[0-9a-f]{6}/i.test(series.color)||typeof series.visible!=='boolean')return {ok:false,reason:'invalid'};
           seriesIds.add(series.id);
         }
+        if(project.defaultNames!==undefined){
+          const defaults=project.defaultNames;
+          if(!projectIsObject(defaults)||typeof defaults.sample!=='boolean'||!Array.isArray(defaults.seriesIds)||
+             defaults.seriesIds.length>seriesIds.size||new Set(defaults.seriesIds).size!==defaults.seriesIds.length||
+             defaults.seriesIds.some(id=>!seriesIds.has(id)||!/^s-[1-9]\d*$/.test(id)))return {ok:false,reason:'invalid'};
+        }
         if(typeof project.activeSeriesId!=='string'||!seriesIds.has(project.activeSeriesId))return {ok:false,reason:'invalid'};
         if(!Array.isArray(project.points)||project.points.length>500_000)return {ok:false,reason:'invalid'};
         const pointIds=new Set();
@@ -2971,7 +3229,7 @@ SOFTWARE.</pre>
         return {format:PROJECT_FORMAT,formatVersion:PROJECT_FORMAT_VERSION,appVersion:APP_CONFIG.version,savedAt:new Date().toISOString(),
           workingImage:{name:state.sourceName||'working-image',mime:'image/png',width:state.imageWidth,height:state.imageHeight,data:imageData},
           calibration:JSON.parse(JSON.stringify(state.calibration)),values:JSON.parse(JSON.stringify(state.values)),scales:JSON.parse(JSON.stringify(state.scales)),
-          series:JSON.parse(JSON.stringify(state.series)),activeSeriesId:state.activeSeriesId,seriesSequence:state.seriesSequence,
+          defaultNames:state.defaultNames,series:JSON.parse(JSON.stringify(state.series)),activeSeriesId:state.activeSeriesId,seriesSequence:state.seriesSequence,
           points:JSON.parse(JSON.stringify(state.points)),idSequence:state.idSequence,
           trace:{mode:state.trace.mode||'curve',color:JSON.parse(JSON.stringify(state.trace.color)),colorPicked:state.trace.colorPicked,range:state.trace.range?JSON.parse(JSON.stringify(state.trace.range)):null,start:state.trace.start?JSON.parse(JSON.stringify(state.trace.start)):null,tolerance:state.trace.tolerance,maxJump:state.trace.maxJump,step:state.trace.step,maxGap:state.trace.maxGap},
           export:{csvBase:normalizedFilenameBase(),csvFormat:$('#csvFormat').value,csvTarget:state.csvTarget||'all'},workflowStep:state.step};
@@ -2981,29 +3239,33 @@ SOFTWARE.</pre>
       function syncRestoredControls(){for(const axis of AXES)document.querySelector(`[data-axis-input="${axis}"]`).value=state.values[axis];$('#xAxisScale').value=state.scales.x;$('#yAxisScale').value=state.scales.y;$('#traceTolerance').value=String(state.trace.tolerance);$('#traceMaxJump').value=String(state.trace.maxJump);$('#traceStep').value=String(state.trace.step);$('#traceGap').value=String(state.trace.maxGap);$('#outputFilename').value=state.csvBase||'graph-data';state.csvTarget=state.series.some(item=>item.id===state.csvTarget)?state.csvTarget:'all';$('#csvSeriesTarget').value=state.csvTarget;$('#csvFormat').value=canSimpleCSV()?state.csvFormat||'standard':'standard';}
       async function loadProjectFile(file){
         if(!file)return;
+        const token=beginImport();render();
         if(!file.name.toLowerCase().endsWith(PROJECT_EXTENSION)){showToast(translate('projectTypeError'),{tone:'warning'});return;}
         if(file.size>MAX_PROJECT_BYTES){showToast(translate('projectTooLarge'),{tone:'warning',duration:7000});return;}
-        const token=++state.generation;state.projectLoading=true;render();let project=null,image=null;
+        state.projectLoading=true;render();let project=null,image=null;
         try{
           let text;
-          try{text=await file.text();project=JSON.parse(text);}catch(error){console.warn('Project JSON parse failed:',error);showToast(translate('projectReadError'),{tone:'warning',duration:7500});return;}
+          try{text=await file.text();if(token!==importRequest)return;project=JSON.parse(text);}catch(error){if(token!==importRequest)return;console.warn('Project JSON parse failed:',error);showToast(translate('projectReadError'),{tone:'warning',duration:7500});return;}
           const valid=validateProjectDocument(project);
           if(!valid.ok){showToast(translate(valid.reason==='unsupported'?'projectUnsupported':'projectReadError'),{tone:'warning',duration:7500});return;}
-          try{image=await decodeProjectWorkingImage(project);}catch(error){console.warn('Project image decode failed:',error);showToast(translate('projectInvalidImage'),{tone:'warning',duration:7500});return;}
-          if(token!==state.generation){releaseImage(image);image=null;return;}
-          if(state.image&&state.dirty){const ok=await AppConfirm.ask({title:translate('projectLoadConfirmTitle'),message:translate('projectLoadConfirmBody'),confirmLabel:translate('openProject'),cancelLabel:translate('cancel'),tone:'danger'});if(!ok){releaseImage(image);image=null;return;}}
+          try{image=await decodeProjectWorkingImage(project);}catch(error){if(token!==importRequest)return;console.warn('Project image decode failed:',error);showToast(translate('projectInvalidImage'),{tone:'warning',duration:7500});return;}
+          if(token!==importRequest)return;
+          if(state.image&&state.dirty){const ok=await AppConfirm.ask({title:translate('projectLoadConfirmTitle'),message:translate('projectLoadConfirmBody'),confirmLabel:translate('openProject'),cancelLabel:translate('cancel'),tone:'danger'});if(!ok||token!==importRequest)return;}
           closePdfStage({render:false});clearSession();state.image=image;image=null;state.imageWidth=project.workingImage.width;state.imageHeight=project.workingImage.height;state.sourceName=project.workingImage.name;state.phase='ready';
           state.calibration=JSON.parse(JSON.stringify(project.calibration));state.values=JSON.parse(JSON.stringify(project.values));state.scales=JSON.parse(JSON.stringify(project.scales));state.series=JSON.parse(JSON.stringify(project.series));state.activeSeriesId=project.activeSeriesId;
+          state.defaultNames=projectDefaultNames(project);
           state.seriesSequence=Math.max(project.seriesSequence,...state.series.map(series=>Number(/^s-(\d+)$/.exec(series.id)?.[1]||0)));state.points=JSON.parse(JSON.stringify(project.points));state.idSequence=Math.max(project.idSequence,...state.points.map(point=>Number(/^p-(\d+)$/.exec(point.id)?.[1]||0)));
           state.trace={...state.trace,mode:project.trace.mode||'curve',color:JSON.parse(JSON.stringify(project.trace.color)),colorPicked:project.trace.colorPicked,range:project.trace.range?JSON.parse(JSON.stringify(project.trace.range)):null,start:project.trace.start?JSON.parse(JSON.stringify(project.trace.start)):null,tolerance:project.trace.tolerance,maxJump:project.trace.maxJump,step:project.trace.step,maxGap:project.trace.maxGap,running:false,cancelRequested:false,progress:0,preview:null,colorPickMode:false,rangeMode:false,startMode:false};
           state.csvBase=project.export.csvBase||'graph-data';state.csvFormat=project.export.csvFormat||'standard';state.csvTarget=project.export.csvTarget||'all';state.projectFileName=file.name.slice(0,240);state.dirty=false;state.currentAxis=nextAxis();undoStack.length=0;redoStack.length=0;resetView();syncRestoredControls();renderSeriesList();
-          const desired=project.workflowStep||'image';goStep(allowedStep(desired)?desired:(currentCalibration().ok?(state.points.length?'results':'extract'):'axis'));showToast(translate('projectLoadedToast'),{tone:'success'});
-        }finally{releaseImage(image);state.projectLoading=false;render();}
+          const desired=project.workflowStep||'image';goStep(allowedStep(desired)?desired:(currentCalibration().ok?(state.points.length?'results':'extract'):'axis'));showToast(translate('projectLoadedToast'),{tone:'success',headerStatus:true});
+        }finally{releaseImage(image);if(token===importRequest){state.projectLoading=false;render();}}
       }
       function clearSession() {
+        ++importRequest;++state.generation;
         clearTouchDraft();releaseImage(state.image);state.image=null;state.imageWidth=0;state.imageHeight=0;state.sourceName='';
         state.calibration=emptyCalibration();state.values={x1:'0',x2:'100',y1:'0',y2:'50'};state.scales={x:'linear',y:'linear'};
-        state.currentAxis='x1';state.points=[];state.selectedId=null;state.idSequence=0;state.imageError='';state.resourceWarning='';state.phase='empty';state.dirty=false;state.projectFileName='';state.projectLoading=false;state.projectSaving=false;state.csvBase='graph-data';state.csvFormat='standard';state.csvTarget='all';
+        state.currentAxis='x1';state.points=[];state.selectedId=null;state.manualSegment=null;state.idSequence=0;state.imageError='';state.resourceWarning='';state.phase='empty';state.dirty=false;state.projectFileName='';state.projectLoading=false;state.projectSaving=false;state.csvBase='graph-data';state.csvFormat='standard';state.csvTarget='all';
+        state.defaultNames={sample:false,seriesIds:['s-1']};
         state.series=[{id:'s-1',name:format('seriesName',{count:1}),color:SERIES_PALETTE[0],visible:true}];
         state.seriesSequence=1;state.activeSeriesId='s-1';undoStack.length=0;redoStack.length=0;
         Object.assign(state.view,{zoom:1,panX:0,panY:0,panMode:false,cropMode:false,crop:null});
@@ -3018,6 +3280,7 @@ SOFTWARE.</pre>
         state.sourceName=name.slice(0,240);state.phase='ready';state.dirty=true;state.projectFileName='';state.resourceWarning=(width*height>=LARGE_IMAGE_PIXELS && Number(navigator.deviceMemory||0)>0 && Number(navigator.deviceMemory)<=LOW_MEMORY_GB)?'imageMemoryWarning':'';
         $('#outputFilename').value='graph-data';$('#csvFormat').value='standard';$('#csvSeriesTarget').value='all';
         if(sample){
+          state.defaultNames.sample=true;
           state.calibration=sample.calibration;state.values=sample.values;state.currentAxis=null;
           for(const axis of AXES)document.querySelector(`[data-axis-input="${axis}"]`).value=state.values[axis];
         }
@@ -3044,26 +3307,30 @@ SOFTWARE.</pre>
       }
       async function importFile(file) {
         if (!file) return;
+        const request=beginImport();
         if (!['image/png','image/jpeg','image/webp'].includes(file.type)) {
           state.imageError='imageTypeError';render();return;
         }
         if (file.size>MAX_BYTES) {state.imageError='imageSizeError';render();return;}
-        if (!(await confirmReplace())) return;
-        const generation=++state.generation;state.phase='loading';state.imageError='';render();
+        state.phase='loading';render();
         let source=null;
         try {
           source=await decodeFile(file);
-          if (generation!==state.generation) {releaseImage(source);return;}
-          const width=source.width || source.naturalWidth, height=source.height || source.naturalHeight;
-          if (!width || !height) throw new Error('invalid dimensions');
-          if (width*height>MAX_PIXELS) {
-            releaseImage(source);state.imageError='imagePixelsError';state.phase=state.image?'ready':'empty';render();return;
-          }
+          if(request!==importRequest)return;
+          const width=source.width||source.naturalWidth,height=source.height||source.naturalHeight;
+          if(!width||!height)throw new Error('invalid dimensions');
+          if(width*height>MAX_PIXELS){state.imageError='imagePixelsError';return;}
+          if(!(await confirmReplace())||request!==importRequest)return;
+          closePdfStage({render:false});
           setImage(source,file.name||'image',width,height);
-        } catch(error) {
-          if (generation!==state.generation) return;
-          releaseImage(source);state.imageError=(/memory|allocation|out of memory/i.test(String(error?.message||error))||error?.name==='RangeError')?'imageMemoryError':'imageReadError';state.phase=state.image?'ready':'empty';render();
+          source=null; // The working session now owns the decoded image.
+        }catch(error){
+          if(request!==importRequest)return;
+          state.imageError=(/memory|allocation|out of memory/i.test(String(error?.message||error))||error?.name==='RangeError')?'imageMemoryError':'imageReadError';
           console.warn('Image decode failed:',error);
+        }finally{
+          releaseImage(source);
+          if(request===importRequest){state.phase=state.image?'ready':'empty';render();}
         }
       }
       function generateSample() {
@@ -3093,8 +3360,9 @@ SOFTWARE.</pre>
         return {canvas,calibration,values:{x1:'0',x2:String(xMax),y1:'0',y2:String(yMax)}};
       }
       async function useSample() {
-        if (!(await confirmReplace())) return;
-        ++state.generation;closePdfStage({render:false});
+        const request=beginImport();render();
+        if (!(await confirmReplace())||request!==importRequest) return;
+        closePdfStage({render:false});
         const sample=generateSample(),{canvas}=sample;
         setImage(canvas,translate('sampleName'),canvas.width,canvas.height,sample);
       }
@@ -3135,59 +3403,86 @@ SOFTWARE.</pre>
           const tx=Math.min(size.width-22,Math.max(5,pt.x+9)),ty=Math.max(15,Math.min(size.height-6,pt.y-9));
           ctx.strokeText(axis.toUpperCase(),tx,ty);ctx.fillText(axis.toUpperCase(),tx,ty);
         }
-        for(const point of state.points){
-          const owner=findSeries(point.seriesId);if(!owner?.visible)continue;
-          const pt=toCss(point),chosen=state.selectedId===point.id;
-          ctx.lineWidth=chosen?3:2;ctx.strokeStyle='#fff';ctx.fillStyle=chosen?'#c47726':owner.color;
-          ctx.beginPath();ctx.arc(pt.x,pt.y,chosen?6:4,0,Math.PI*2);ctx.fill();ctx.stroke();
-          if(chosen){ctx.beginPath();ctx.arc(pt.x,pt.y,11,0,Math.PI*2);ctx.strokeStyle='#c47726';ctx.lineWidth=1.7;ctx.stroke();}
-          else if(point.needsReview){ctx.beginPath();ctx.arc(pt.x,pt.y,8,0,Math.PI*2);ctx.strokeStyle='#d88426';ctx.lineWidth=1.6;ctx.stroke();}
+        // Draw each series' outlines first so dense automatic samples cannot erase
+        // neighboring centers. Keep marker sizes independent of image magnification.
+        const zoom=view.zoom;
+        for(const series of state.series){
+          if(!series.visible)continue;
+          const dots=new Path2D(),centers=new Path2D();
+          let last=null;
+          for(const point of state.points){
+            if(point.seriesId!==series.id)continue;
+            const pt=toCss(point);
+            if(point.source==='auto'){
+              centers.moveTo(pt.x+1.5/zoom,pt.y);centers.arc(pt.x,pt.y,1.5/zoom,0,Math.PI*2);
+              if(last&&last.segmentId===point.segmentId&&Math.hypot(pt.x-last.x,pt.y-last.y)*zoom<13)continue;
+              last={...pt,segmentId:point.segmentId};
+            }
+            dots.moveTo(pt.x+4/zoom,pt.y);dots.arc(pt.x,pt.y,4/zoom,0,Math.PI*2);
+          }
+          ctx.fillStyle=series.color;ctx.fill(centers);
+          ctx.strokeStyle='#fff';ctx.lineWidth=2.8/zoom;ctx.stroke(dots);ctx.fill(dots);
         }
-        const traceRange=state.trace.range?traceRangeBounds():null;
+        for(const point of state.points){
+          const chosen=state.selectedId===point.id;
+          if((!chosen&&!point.needsReview)||!findSeries(point.seriesId)?.visible)continue;
+          const pt=toCss(point);
+          if(chosen){
+            ctx.fillStyle='#c47726';ctx.strokeStyle='#fff';ctx.lineWidth=2/zoom;
+            ctx.beginPath();ctx.arc(pt.x,pt.y,6/zoom,0,Math.PI*2);ctx.fill();ctx.stroke();
+          }
+          ctx.beginPath();ctx.arc(pt.x,pt.y,(chosen?11:8)/zoom,0,Math.PI*2);
+          ctx.strokeStyle=chosen?'#9e500c':'#c47726';ctx.lineWidth=1.8/zoom;ctx.stroke();
+        }
+        const extracting=state.step==='extract';
+        const traceRange=extracting&&state.trace.range?traceRangeBounds():null;
         if(traceRange){
           const a=toCss({px:traceRange.x,py:traceRange.y}),b=toCss({px:traceRange.x+traceRange.w,py:traceRange.y+traceRange.h});
           ctx.save();ctx.setLineDash([7/view.zoom,5/view.zoom]);ctx.strokeStyle='#16624f';ctx.fillStyle='rgba(22,98,79,.055)';ctx.lineWidth=1.7/view.zoom;
           ctx.fillRect(a.x,a.y,b.x-a.x,b.y-a.y);ctx.strokeRect(a.x,a.y,b.x-a.x,b.y-a.y);ctx.restore();
         }
-        if(state.trace.start){
+        if(extracting&&state.trace.start){
           const pt=toCss(state.trace.start);ctx.save();ctx.strokeStyle='#7b4ca0';ctx.lineWidth=2/view.zoom;
           ctx.beginPath();ctx.moveTo(pt.x-7/view.zoom,pt.y);ctx.lineTo(pt.x+7/view.zoom,pt.y);ctx.moveTo(pt.x,pt.y-7/view.zoom);ctx.lineTo(pt.x,pt.y+7/view.zoom);ctx.stroke();ctx.restore();
         }
-        if(state.trace.preview){
-          const owner=findSeries(state.trace.preview.seriesId)||activeSeries();
-          let previous=null,segment=null;
-          ctx.save();ctx.strokeStyle=owner?.color||'#16624f';ctx.lineWidth=2.2/view.zoom;ctx.globalAlpha=.82;
-          for(let index=0;index<state.trace.preview.points.length;index++){
-            const point=state.trace.preview.points[index],pt=toCss(point);
-            if(segment!==point.segmentId||!previous){ctx.beginPath();ctx.moveTo(pt.x,pt.y);segment=point.segmentId;}
+        if(extracting&&state.trace.preview){
+          const {points,mode,selectedIndex}=state.trace.preview;
+          const ink='#5830b2';
+          ctx.save();
+          ctx.beginPath();
+          for(let i=0;i<points.length;i++){
+            const pt=toCss(points[i]);
+            if(!i||points[i-1].segmentId!==points[i].segmentId)ctx.moveTo(pt.x,pt.y);
             else ctx.lineTo(pt.x,pt.y);
-            previous=pt;
-            const next=state.trace.preview.points[index+1];
-            if(!next||next.segmentId!==segment){ctx.stroke();previous=null;}
           }
-          ctx.globalAlpha=1;
-          if(state.trace.preview.mode==='marker'){
-            for(let index=0;index<state.trace.preview.points.length;index++){
-              const point=state.trace.preview.points[index],pt=toCss(point),radius=4.2/view.zoom;
-              ctx.fillStyle=owner?.color||'#16624f';ctx.strokeStyle='#fff';ctx.lineWidth=1.4/view.zoom;
-              ctx.beginPath();ctx.arc(pt.x,pt.y,radius,0,Math.PI*2);ctx.fill();ctx.stroke();
-              if(index===state.trace.preview.selectedIndex){
-                ctx.strokeStyle='#16624f';ctx.lineWidth=2/view.zoom;ctx.beginPath();ctx.arc(pt.x,pt.y,8/view.zoom,0,Math.PI*2);ctx.stroke();
-              }
+          ctx.strokeStyle='#fff';ctx.lineWidth=3.5/zoom;ctx.stroke();
+          ctx.strokeStyle=ink;ctx.lineWidth=1.8/zoom;ctx.stroke();
+          // Thin only the decorative squares on dense curves. Keep every candidate
+          // in the preview data and show every marker and every segment endpoint.
+          let last=null;
+          for(let i=0;i<points.length;i++){
+            const point=points[i],pt=toCss(point);
+            const endpoint=points[i-1]?.segmentId!==point.segmentId||points[i+1]?.segmentId!==point.segmentId;
+            if(mode==='curve'&&!endpoint&&last&&Math.hypot(pt.x-last.x,pt.y-last.y)*zoom<14)continue;
+            last=pt;
+            ctx.fillStyle=ink;ctx.strokeStyle='#fff';ctx.lineWidth=1.5/zoom;
+            ctx.beginPath();
+            if(mode==='marker')ctx.arc(pt.x,pt.y,4.5/zoom,0,Math.PI*2);
+            else ctx.rect(pt.x-3/zoom,pt.y-3/zoom,6/zoom,6/zoom);
+            ctx.fill();ctx.stroke();
+            if(i===selectedIndex){
+              ctx.strokeStyle=ink;ctx.lineWidth=2/zoom;ctx.beginPath();ctx.arc(pt.x,pt.y,9/zoom,0,Math.PI*2);ctx.stroke();
             }
           }
-          for(const point of state.trace.preview.points){
+          for(const point of points){
             if(!point.needsReview)continue;
             const pt=toCss(point);ctx.fillStyle='#d88426';ctx.strokeStyle='#fff';ctx.lineWidth=1.5/view.zoom;
             ctx.beginPath();ctx.arc(pt.x,pt.y,4.5/view.zoom,0,Math.PI*2);ctx.fill();ctx.stroke();
           }
           ctx.restore();
         }
-        if(view.crop){const a=toCss(view.crop.a),b=toCss(view.crop.b);
-          ctx.strokeStyle='#cf7d2b';ctx.fillStyle='rgba(207,125,43,.12)';ctx.lineWidth=2/view.zoom;
-          ctx.fillRect(a.x,a.y,b.x-a.x,b.y-a.y);ctx.strokeRect(a.x,a.y,b.x-a.x,b.y-a.y);
-        }
         ctx.restore();
+        if(view.crop)drawCrop(ctx,view.crop,point=>imageToScreen(point,size,{width:state.imageWidth,height:state.imageHeight},view));
       }
       function imagePointFromEvent(event) {
         const box=$('#graphCanvas').getBoundingClientRect();
@@ -3233,7 +3528,7 @@ SOFTWARE.</pre>
           }
         } else if(state.step==='extract' && currentCalibration().ok) {
           const near=findNearestPoint(event,11);
-          if(near) {state.selectedId=near.id;state.activeSeriesId=near.seriesId;renderSeriesList();render();return;}
+          if(near) {state.selectedId=near.id;state.activeSeriesId=near.seriesId;state.manualSegment=null;renderSeriesList();render();return;}
           if(lastPointerType==='touch'&&matchMedia('(max-width:600px)').matches){showTouchDraft(point,'point');return;}
           addManualPoint(point.px,point.py);
         } else if(state.step==='results') {
@@ -3242,14 +3537,14 @@ SOFTWARE.</pre>
       }
       function addManualPoint(px,py) {
         if(!currentCalibration().ok || !Number.isFinite(px)||!Number.isFinite(py)||px<0||py<0||px>state.imageWidth||py>state.imageHeight){showToast(translate('pointOutside'),{tone:'warning'});return;}
-        recordHistory();const point={id:`p-${++state.idSequence}`,seriesId:state.activeSeriesId,segmentId:1,px,py,source:'manual',needsReview:false};
-        state.points.push(point);state.selectedId=point.id;render();
+        recordHistory();const point={id:`p-${++state.idSequence}`,seriesId:state.activeSeriesId,segmentId:manualSegmentId(),px,py,source:'manual',needsReview:false};
+        state.points.push(point);state.selectedId=point.id;state.manualSegment=null;render();
         showToast(translate('pointAdded'),{tone:'success'});
       }
       function deleteSelectedPoint() {
         if(!state.selectedId)return;
         const index=state.points.findIndex(point=>point.id===state.selectedId);if(index<0)return;
-        recordHistory();state.points.splice(index,1);state.selectedId=null;render();
+        recordHistory();state.points.splice(index,1);state.selectedId=null;state.manualSegment=null;render();
         showToast(translate('pointDeleted'),{actionLabel:translate('undo'),duration:6500,onAction:undo});
       }
       function normalizedFilenameBase() {
@@ -3282,7 +3577,8 @@ SOFTWARE.</pre>
         document.title=APP_CONFIG.name;
         $('#brandName').textContent=APP_CONFIG.name;
         if(touchDraft?.mode==='editPoint')updatePointCoordinateDraft();
-        if(touchDraft?.mode==='axis'){localizeTouchAxis();updateTouchMagnifier();}
+        if(touchDraft?.mode==='axis')localizeTouchAxis();
+        if(touchDraft)updateTouchMagnifier();
         renderSeriesList();render();
       }
       function findNearestPoint(event,radius=12){const box=$('#graphCanvas').getBoundingClientRect();
@@ -3294,6 +3590,7 @@ SOFTWARE.</pre>
         });}
       function beginPointer(event){lastPointerType=event.pointerType||'mouse';if(!state.image||event.button>1)return;
         const pt=imagePointFromEvent(event),view=state.view;
+        if(view.cropMode&&!pt)return;
         const previewMarker=state.step==='extract'&&state.trace.preview?.mode==='marker'?findNearestTraceMarker(event,18):null;
         if(previewMarker){
           state.trace.preview.selectedIndex=previewMarker.index;state.selectedId=null;
@@ -3306,10 +3603,13 @@ SOFTWARE.</pre>
         const kind=view.cropMode?'crop':state.trace.rangeMode?'traceRange':near?'point':(!state.trace.colorPickMode&&!state.trace.startMode?'pan':'other');
         pointerAction={kind,id:near?.id,startX:event.clientX,startY:event.clientY,
           startPanX:view.panX,startPanY:view.panY,initial:near?{...near}:null,
-          snapshot:near?snapshot():null,cropStart:pt,traceRangeStart:pt,moved:false};
-        if(near){state.selectedId=near.id;state.activeSeriesId=near.seriesId;renderSeriesList();render();}
+          snapshot:near?snapshot():null,traceRangeStart:pt,moved:false};
+        if(near){state.selectedId=near.id;state.activeSeriesId=near.seriesId;state.manualSegment=null;renderSeriesList();render();}
         if(kind==='pan'||kind==='crop'||kind==='traceRange'||near){event.currentTarget.setPointerCapture?.(event.pointerId);if(event.pointerType==='touch')event.preventDefault();}
-        if(kind==='crop'){view.crop=pt?{a:pt,b:pt}:null;scheduleCanvasDraw();}
+        if(kind==='crop'){
+          const size=currentSize();
+          pointerAction.crop=cropDrag(view.crop,pt,size.width*view.zoom/state.imageWidth,size.height*view.zoom/state.imageHeight,event.pointerType);
+        }
         if(kind==='traceRange'){state.trace.range=pt?{x:pt.px,y:pt.py,w:0,h:0,kind:'custom'}:null;scheduleCanvasDraw();}
       }
       function movePointer(event){const action=pointerAction;if(!action||!state.image)return;
@@ -3326,7 +3626,8 @@ SOFTWARE.</pre>
           const rect=$('#graphCanvas').getBoundingClientRect();const v=state.view;
           const candidate=screenToImage({x:event.clientX-rect.left,y:event.clientY-rect.top},currentSize(),
             {width:state.imageWidth,height:state.imageHeight},v);
-          v.crop.b={px:Math.max(0,Math.min(state.imageWidth,candidate.px)),py:Math.max(0,Math.min(state.imageHeight,candidate.py))};
+          v.crop=draggedCrop(action.crop,candidate,state.imageWidth,state.imageHeight);
+          $('#cropApplyButton').disabled=!validCrop(v.crop);
           scheduleCanvasDraw();
         }
         else if(action.kind==='traceRange'){
@@ -3343,14 +3644,19 @@ SOFTWARE.</pre>
         if(event.type==='pointercancel'){
           if(action.kind==='point'&&action.initial){const point=state.points.find(item=>item.id===action.id);if(point){point.px=action.initial.px;point.py=action.initial.py;}}
           if(action.kind==='pan'){state.view.panX=action.startPanX;state.view.panY=action.startPanY;}
-          if(action.kind==='crop')state.view.crop=null;
+          if(action.kind==='crop')state.view.crop=action.crop.original;
           if(action.kind==='traceRange')state.trace.range=null;
           skipClick=true;render();return;
         }
         if(action.kind==='point' && action.moved){const pt=state.points.find(item=>item.id===action.id);
           if(pt && (pt.px!==action.initial.px||pt.py!==action.initial.py)){recordHistory(action.snapshot);pt.source='manual';pt.needsReview=false;}
           render();}
-        if(action.kind==='crop' && action.moved)scheduleCanvasDraw();
+        if(action.kind==='crop'&&action.moved){
+          if(!validCrop(state.view.crop)){
+            state.view.crop=action.crop.original;showToast(translate('cropTooSmall'),{tone:'warning'});
+          }
+          $('#cropApplyButton').disabled=!validCrop(state.view.crop);scheduleCanvasDraw();
+        }
         if(action.kind==='traceRange'){
           state.trace.rangeMode=false;
           if(action.moved&&state.trace.range&&state.trace.range.w>=10&&state.trace.range.h>=10){markDirty();clearTracePreview();showToast(translate('traceRangeSet'),{tone:'success'});}
@@ -3363,25 +3669,76 @@ SOFTWARE.</pre>
         }
         if(event.currentTarget.hasPointerCapture?.(event.pointerId))event.currentTarget.releasePointerCapture(event.pointerId);
       }
-      function cropBounds(){const rect=state.view.crop;if(!rect)return null;
-        const x=Math.ceil(Math.min(rect.a.px,rect.b.px)), y=Math.ceil(Math.min(rect.a.py,rect.b.py));
-        const maxX=Math.floor(Math.max(rect.a.px,rect.b.px)),maxY=Math.floor(Math.max(rect.a.py,rect.b.py));
-        return {x,y,w:maxX-x,h:maxY-y};}
+      const MIN_CROP=20;
+      function cropBounds(rect){
+        if(!rect)return null;
+        const x=Math.ceil(Math.min(rect.a.px,rect.b.px)),y=Math.ceil(Math.min(rect.a.py,rect.b.py));
+        return {x,y,w:Math.floor(Math.max(rect.a.px,rect.b.px))-x,h:Math.floor(Math.max(rect.a.py,rect.b.py))-y};
+      }
+      function validCrop(rect){
+        const bounds=cropBounds(rect);
+        return !!bounds&&bounds.w>=MIN_CROP&&bounds.h>=MIN_CROP;
+      }
+      // Store image coordinates, but keep handle sizes and hit targets in CSS pixels.
+      function cropDrag(rect,start,scaleX,scaleY,pointerType){
+        const drag={original:rect,start,mode:'draw'};
+        if(!validCrop(rect))return drag;
+        const {x,y,w,h}=cropBounds(rect);
+        const radius=pointerType==='touch'?15:8;
+        const dx=start.px-x,dy=start.py-y;
+        if(dx < -radius/scaleX||dx>w+radius/scaleX||dy < -radius/scaleY||dy>h+radius/scaleY)return drag;
+        // Leave a movable center even for a small rectangle on a phone.
+        const tx=Math.min(w/3,radius/scaleX),ty=Math.min(h/3,radius/scaleY);
+        const horizontal=dx<=tx?'w':dx>=w-tx?'e':'';
+        const vertical=dy<=ty?'n':dy>=h-ty?'s':'';
+        drag.mode=vertical+horizontal||'move';
+        return drag;
+      }
+      function draggedCrop(drag,end,width,height){
+        const {start,mode,original}=drag;
+        const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
+        if(mode==='draw')return {a:start,b:{px:clamp(end.px,0,width),py:clamp(end.py,0,height)}};
+        const {x,y,w,h}=cropBounds(original);
+        const dx=Math.round(end.px-start.px),dy=Math.round(end.py-start.py);
+        const a={px:x,py:y},b={px:x+w,py:y+h};
+        if(mode==='move'){
+          a.px=clamp(x+dx,0,width-w);a.py=clamp(y+dy,0,height-h);
+          b.px=a.px+w;b.py=a.py+h;
+        }else{
+          if(mode.includes('w'))a.px=clamp(x+dx,0,b.px-MIN_CROP);
+          if(mode.includes('e'))b.px=clamp(b.px+dx,x+MIN_CROP,width);
+          if(mode.includes('n'))a.py=clamp(y+dy,0,b.py-MIN_CROP);
+          if(mode.includes('s'))b.py=clamp(b.py+dy,y+MIN_CROP,height);
+        }
+        return {a,b};
+      }
+      function drawCrop(ctx,rect,toScreen){
+        const a=toScreen(rect.a),b=toScreen(rect.b);
+        ctx.save();ctx.fillStyle='rgba(207,125,43,.12)';ctx.strokeStyle='#9e500c';ctx.lineWidth=2;
+        ctx.fillRect(a.x,a.y,b.x-a.x,b.y-a.y);ctx.strokeRect(a.x,a.y,b.x-a.x,b.y-a.y);
+        ctx.fillStyle='#fff';
+        for(const x of [a.x,(a.x+b.x)/2,b.x])for(const y of [a.y,(a.y+b.y)/2,b.y]){
+          if(x===a.x||x===b.x||y===a.y||y===b.y){
+            ctx.fillRect(x-4,y-4,8,8);ctx.strokeRect(x-4,y-4,8,8);
+          }
+        }
+        ctx.restore();
+      }
       async function applyCrop(){if(!state.image||!state.view.crop)return showToast(translate('cropMissing'),{tone:'warning'});
-        const bounds=cropBounds();if(bounds.w<20||bounds.h<20)return showToast(translate('cropTooSmall'),{tone:'warning'});
+        const bounds=cropBounds(state.view.crop);if(!validCrop(state.view.crop))return showToast(translate('cropTooSmall'),{tone:'warning'});
         const values=AXES.map(axis=>state.calibration[axis[0]][axis[1]==='1'?'p1':'p2']).filter(Boolean).concat(state.points);
         if(values.some(pt=>pt.px<bounds.x||pt.px>bounds.x+bounds.w||pt.py<bounds.y||pt.py>bounds.y+bounds.h)){
           showToast(translate('cropOutside'),{tone:'warning',duration:6000});return;
         }
         const confirmed=await AppConfirm.ask({title:translate('cropConfirmTitle'),message:translate('cropConfirmBody'),tone:'danger',cancelLabel:translate('cancel')});
-        if(!confirmed)return;
+        if(!confirmed||!state.view.cropMode)return;
         const cropped=document.createElement('canvas');cropped.width=bounds.w;cropped.height=bounds.h;
         cropped.getContext('2d').drawImage(state.image,bounds.x,bounds.y,bounds.w,bounds.h,0,0,bounds.w,bounds.h);
         releaseImage(state.image);state.image=cropped;state.imageWidth=bounds.w;state.imageHeight=bounds.h;
         for(const axis of AXES){const pt=state.calibration[axis[0]][axis[1]==='1'?'p1':'p2'];if(pt){pt.px-=bounds.x;pt.py-=bounds.y;}}
         for(const point of state.points){point.px-=bounds.x;point.py-=bounds.y;}
         state.view.crop=null;state.view.cropMode=false;state.trace.range=null;state.trace.start=null;state.trace.preview=null;cancelTraceModes();resetView();undoStack.length=0;redoStack.length=0;
-        ++state.generation;markDirty();render();showToast(translate('cropApplied'),{tone:'success'});
+        beginImport();++state.generation;markDirty();render();showToast(translate('cropApplied'),{tone:'success'});
       }
       // Navigation / input handlers; mobile bar is the canonical template component.
       mobileBar=window.AppMobileBottomBar.mount($('#appMobileBottomBar'),{
@@ -3422,7 +3779,10 @@ SOFTWARE.</pre>
         });
       }
       $('#languageButton').addEventListener('click',()=>{
-        language=language==='ja'?'en':'ja';writeStorage(`${APP_CONFIG.slug}:language`,language);applyLanguage();
+        AppToast.dismiss();
+        language=language==='ja'?'en':'ja';
+        if(pdfState.pageCount)populatePdfPages();
+        writeStorage(`${APP_CONFIG.slug}:language`,language);applyLanguage();
       });
       const helpDialog=$('#helpDialog');
       $('#helpButton').addEventListener('click',()=>{helpRestoreFocus=document.activeElement;helpDialog.showModal();});
@@ -3451,10 +3811,14 @@ SOFTWARE.</pre>
       $('#pdfPrevButton').addEventListener('click',()=>renderPdfPage(pdfState.pageNumber-1));
       $('#pdfNextButton').addEventListener('click',()=>renderPdfPage(pdfState.pageNumber+1));
       $('#pdfPageSelect').addEventListener('change',event=>renderPdfPage(Number(event.target.value)));
-      $('#pdfCropButton').addEventListener('click',()=>{if(!pdfState.pageCanvas)return;pdfState.cropMode=true;pdfState.crop=null;renderApp();$('#pdfCanvas').focus({preventScroll:true});});
+      $('#pdfCropButton').addEventListener('click',()=>{
+        if(!pdfState.pageCanvas)return;
+        pdfPointer=null;pdfState.cropMode=!pdfState.cropMode;pdfState.crop=null;render();
+        if(pdfState.cropMode)$('#pdfCanvas').focus();
+      });
       $('#pdfUseButton').addEventListener('click',usePdfPage);
       $('#pdfCancelButton').addEventListener('click',()=>closePdfStage());
-      const pdfCanvas=$('#pdfCanvas');pdfCanvas.addEventListener('pointerdown',beginPdfPointer);pdfCanvas.addEventListener('pointermove',movePdfPointer);pdfCanvas.addEventListener('pointerup',endPdfPointer);pdfCanvas.addEventListener('pointercancel',()=>{pdfPointer=null;pdfState.crop=null;pdfState.cropMode=false;renderApp();});
+      const pdfCanvas=$('#pdfCanvas');pdfCanvas.addEventListener('pointerdown',beginPdfPointer);pdfCanvas.addEventListener('pointermove',movePdfPointer);pdfCanvas.addEventListener('pointerup',endPdfPointer);pdfCanvas.addEventListener('pointercancel',endPdfPointer);
       // GD:POINT-EDIT:LISTENERS:BEGIN
       for(const id of ['pointEditPx','pointEditPy'])$(`#${id}`).addEventListener('input',updatePointCoordinateDraft);
       // GD:POINT-EDIT:LISTENERS:END
@@ -3480,12 +3844,16 @@ SOFTWARE.</pre>
       $('#sampleButton').addEventListener('click',useSample);
       $('#resetButton').addEventListener('click',async()=>{
         if(!(await AppConfirm.ask({title:translate('resetTitle'),message:translate('resetBody'),confirmLabel:translate('reset'),cancelLabel:translate('cancel'),tone:'danger'})))return;
-        ++state.generation;closePdfStage({render:false});clearSession();goStep('image');render();
+        closePdfStage({render:false});clearSession();goStep('image');render();
       });
       $('#toAxisButton').addEventListener('click',()=>goStep('axis'));
       $('#toExtractButton').addEventListener('click',()=>goStep('extract'));
       $('#toResultButton').addEventListener('click',()=>goStep('results'));
       $('#backExtractButton').addEventListener('click',()=>goStep('extract'));
+      $('#manualSegment').addEventListener('change',event=>{
+        const value=event.target.value;
+        state.manualSegment=value==='new'?'new':Number(value);
+      });
       $('#manualAddButton').addEventListener('click',()=>{
         const px=$('#manualPx').value.trim(),py=$('#manualPy').value.trim();
         if(!px||!py) {showToast(translate('pointOutside'),{tone:'warning'});return;}
@@ -3506,7 +3874,19 @@ SOFTWARE.</pre>
       $('#zoomOutButton').addEventListener('click',()=>updateZoom(1/1.25));
       $('#zoomResetButton').addEventListener('click',resetZoom);
       $('#fitButton').addEventListener('click',resetView);
-      $('#cropModeButton').addEventListener('click',()=>{cancelTraceModes();goStep('image');state.view.cropMode=true;state.view.panMode=false;state.view.crop=null;render();});
+      $('#cropModeButton').addEventListener('click',()=>{
+        state.view.cropMode=true;state.view.panMode=false;state.view.crop=null;render();
+        graphCanvas.focus({preventScroll:true});
+        if(matchMedia('(max-width:600px)').matches)$('#previewPanel').scrollIntoView({block:'start',behavior:'instant'});
+      });
+      document.addEventListener('keydown',event=>{
+        if(event.key!=='Escape'||event.isComposing||event.defaultPrevented||document.querySelector('dialog[open]'))return;
+        if(state.view.cropMode)cancelCrop();
+        else if(pdfState.cropMode){
+          pdfPointer=null;pdfState.cropMode=false;pdfState.crop=null;render();
+          $('#pdfCropButton').focus({preventScroll:true});
+        }
+      });
       $('#cropCancelButton').addEventListener('click',cancelCrop);
       $('#cropApplyButton').addEventListener('click',applyCrop);
       $('#traceCurveModeButton').addEventListener('click',()=>{if(state.trace.mode==='curve')return;state.trace.mode='curve';markDirty();clearTracePreview();render();});
@@ -3518,6 +3898,7 @@ SOFTWARE.</pre>
       $('#traceStartClearButton').addEventListener('click',()=>{state.trace.start=null;markDirty();clearTracePreview();render();});
       $('#traceRunButton').addEventListener('click',runAutoTrace);
       $('#traceCancelButton').addEventListener('click',()=>{state.trace.cancelRequested=true;state.trace.runToken++;});
+      $('#traceMarkerDeleteButton').addEventListener('click',deleteSelectedTraceMarker);
       $('#traceApplyButton').addEventListener('click',applyTracePreview);
       $('#traceDiscardButton').addEventListener('click',()=>{clearTracePreview();render();});
       for(const id of ['traceTolerance','traceMaxJump','traceStep','traceGap'])$(`#${id}`).addEventListener('change',()=>{traceSettingsFromInputs();markDirty();clearTracePreview(true);render();});
@@ -3527,7 +3908,7 @@ SOFTWARE.</pre>
         if(state.series.length>=12)return showToast(translate('seriesLimit'),{tone:'warning'});
         recordHistory();const count=++state.seriesSequence;
         const item={id:`s-${count}`,name:format('seriesName',{count}),color:SERIES_PALETTE[(count-1)%SERIES_PALETTE.length],visible:true};
-        clearTracePreview();state.series.push(item);state.activeSeriesId=item.id;state.selectedId=null;renderSeriesList();render();
+        clearTracePreview();state.series.push(item);state.defaultNames.seriesIds.push(item.id);state.activeSeriesId=item.id;state.selectedId=null;state.manualSegment=null;renderSeriesList();render();
       });
       $('#graphCanvas').addEventListener('pointermove',event=>{
         const pt=imagePointFromEvent(event);$('#canvasCoordinates').textContent=pt?`${pt.px.toFixed(1)}, ${pt.py.toFixed(1)} px`:'';
@@ -3591,7 +3972,7 @@ SOFTWARE.</pre>
         const image=items.find(item=>item.kind==='file'&&item.type.startsWith('image/'));
         if(image){const file=image.getAsFile();if(file){event.preventDefault();importFile(file);}}
       });
-      window.addEventListener('resize',()=>{if(touchDraft?.mode==='axis'&&!matchMedia('(max-width:600px)').matches)clearTouchDraft();scheduleCanvasDraw();renderPdfCanvas();});
+      window.addEventListener('resize',()=>{if(touchDraft?.mode==='axis'&&!matchMedia('(max-width:600px)').matches)clearTouchDraft();scheduleCanvasDraw();renderPdfCanvas();if(state.step==='results')drawResultChart(currentCalibration());});
       window.addEventListener('pagehide',()=>{try{pdfWorkerPort?.terminate?.();}catch{}pdfWorkerPort=null;if(pdfWorkerUrl){URL.revokeObjectURL(pdfWorkerUrl);pdfWorkerUrl=null;}pdfModulePromise=null;});
       window.addEventListener('beforeunload',event=>{if(!state.image||!state.dirty)return;event.preventDefault();event.returnValue='';});
       $('#footerVersion').textContent=`v${APP_CONFIG.version}`;
@@ -3600,7 +3981,7 @@ SOFTWARE.</pre>
       $('#builtAt').textContent=Number.isFinite(buildDate.getTime())?buildDate.toISOString().slice(0,16).replace('T',' ')+' UTC':'—';
       const pdfjsVersion=BUILD_MANIFEST.dependencies?.find(dependency=>dependency.id==='pdfjs')?.version;
       if(pdfjsVersion)$('#pdfjsVersion').textContent=pdfjsVersion+' · ';
-      ensureSeriesName();renderSeriesList();applyLanguage();
+      applyLanguage();
 
     })();
   </script>
