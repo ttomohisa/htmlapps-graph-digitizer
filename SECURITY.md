@@ -42,6 +42,8 @@ Applications created from this template may parse untrusted local files. Impleme
 - Make destructive transformations reversible where practical.
 - Never upload a selected file unless the product explicitly requires it and the user is clearly informed.
 
+Graph Digitizer checks the declared image type and file size, decodes locally, and checks pixel dimensions before asking to replace the working image. Cancelling or superseding a pending image releases its decoded bitmap. A failed PDF page cannot replace the working image.
+
 ## Dependency review
 
 Before adding or upgrading a package:

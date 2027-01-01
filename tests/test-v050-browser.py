@@ -25,6 +25,7 @@ async def main():
         if 'PDFを開けません' in (await page.locator('#pdfStatus').text_content()): break
         await page.wait_for_timeout(100)
       assert 'PDFを開けません' in (await page.locator('#pdfStatus').text_content())
+      assert await page.locator('#graphCanvas').is_visible() and await page.locator('#pdfStageWrap').is_hidden()
       await page.locator('#pdfCancelButton').click();assert 'サンプル' in (await page.locator('#imageMeta').text_content())
       # Password protected PDF is separated from generic parse errors.
       await page.locator('#pdfInput').set_input_files(str(F/'protected.pdf'))
@@ -32,6 +33,7 @@ async def main():
         if 'パスワード' in (await page.locator('#pdfStatus').text_content()): break
         await page.wait_for_timeout(100)
       assert 'パスワード' in (await page.locator('#pdfStatus').text_content())
+      assert await page.locator('#graphCanvas').is_visible() and await page.locator('#pdfStageWrap').is_hidden()
       await page.locator('#pdfCancelButton').click()
       # Multi-page PDF uses local embedded worker/assets; choose page 2 and crop.
       await page.locator('#pdfInput').set_input_files(str(F/'sample-2pages.pdf'))
@@ -41,7 +43,7 @@ async def main():
         if await page.locator('#pdfPageSelect option').count()==2: break
         await page.wait_for_timeout(100)
       assert await page.locator('#pdfPageSelect option').count()==2
-      assert await page.locator('#pdfStageWrap').is_visible()
+      await page.locator('#pdfStageWrap').wait_for(state='visible')
       await page.locator('#pdfPageSelect').select_option('2')
       
       for _ in range(80):

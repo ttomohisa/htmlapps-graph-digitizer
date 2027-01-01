@@ -15,13 +15,13 @@ const point={id:'p-1',seriesId:'s-1',segmentId:1,px:80.125,py:50.875,source:'aut
 const other={id:'p-2',seriesId:'s-1',segmentId:1,px:20,py:75,source:'manual',needsReview:false};
 const plain=value=>JSON.parse(JSON.stringify(value));
 function harness(){
- const state={image:{},imageWidth:100,imageHeight:100,sourceName:'synthetic',phase:'ready',generation:4,calibration:{x:{p1:{px:0,py:100},p2:{px:100,py:100}},y:{p1:{px:0,py:100},p2:{px:0,py:0}}},values:{x1:'0',x2:'10',y1:'0',y2:'20'},scales:{x:'linear',y:'linear'},points:structuredClone([point,other]),selectedId:'p-1',idSequence:2,series:[{id:'s-1',name:'A',color:'#16624f',visible:true}],activeSeriesId:'s-1',seriesSequence:1,currentAxis:null,dirty:false,view:{zoom:1,panX:0,panY:0,panMode:false,cropMode:false,crop:null},trace:{preview:null,rangeMode:false,colorPickMode:false,startMode:false},step:'extract',csvTarget:'all',csvFormat:'standard',projectSavedAt:'unchanged'};
+ const state={image:{},imageWidth:100,imageHeight:100,sourceName:'synthetic',phase:'ready',generation:4,calibration:{x:{p1:{px:0,py:100},p2:{px:100,py:100}},y:{p1:{px:0,py:100},p2:{px:0,py:0}}},values:{x1:'0',x2:'10',y1:'0',y2:'20'},scales:{x:'linear',y:'linear'},points:structuredClone([point,other]),selectedId:'p-1',manualSegment:null,idSequence:2,series:[{id:'s-1',name:'A',color:'#16624f',visible:true}],activeSeriesId:'s-1',seriesSequence:1,currentAxis:null,dirty:false,view:{zoom:1,panX:0,panY:0,panMode:false,cropMode:false,crop:null},trace:{preview:null,rangeMode:false,colorPickMode:false,startMode:false},step:'extract',csvTarget:'all',csvFormat:'standard',projectSavedAt:'unchanged'};
  const elements=new Map(),listeners=new Map(),messages=[];let seq=0;
  const ctx2d={clearRect(){},drawImage(){},beginPath(){},moveTo(){},lineTo(){},stroke(){}};
  function element(key){if(!elements.has(key))elements.set(key,{value:'',hidden:false,disabled:false,width:216,children:[],dataset:{},validity:{badInput:false},style:{setProperty(){},removeProperty(){}},classList:{add(){},remove(){},toggle(){}},append(...xs){this.children.push(...xs);},replaceChildren(){this.children=[];},setAttribute(k,v){this[k]=v;},removeAttribute(k){delete this[k];},getContext:()=>ctx2d,focus(){this.focused=true;},addEventListener(n,f){listeners.set(key+':'+n,f);},matches(){return false;}});return elements.get(key);}
  const context={state,window:{},AXES:['x1','x2','y1','y2'],undoStack:[],redoStack:[],pointerAction:null,lastPointerType:'mouse',skipClick:false,document:{querySelector:element,createElement:()=>element('new'+seq++),addEventListener(n,f){listeners.set('document:'+n,f);}},$:element,render(){},renderSeriesList(){},scheduleCanvasDraw(){},clampView(){},imagePointFromEvent:e=>({px:e.clientX,py:e.clientY}),findNearestPoint:()=>state.points[0],findNearestTraceMarker:()=>null,showToast:(...args)=>messages.push(args),translate:x=>x,format:(key,vars)=>({key,...vars}),touchDraft:null,requestAnimationFrame:f=>f(),goStep:step=>{state.step=step;},clearTracePreview(){state.trace.preview=null;},nextAxis:()=>null};
  vm.createContext(context);
- const existing=['snapshot','refreshHistoryButtons','markDirty','recordHistory','restoreSnapshot','undo','redo','currentCalibration','beginPointer','movePointer','endPointer','addManualPoint','selectedPoint','selectPointById','showTouchDraft','clearTouchDraft','updateTouchMagnifier','applyTouchDraft','editSelectedPoint','nudgeTouchDraft','renderRows','readableNumber','markSelectedReviewed'];
+ const existing=['snapshot','refreshHistoryButtons','markDirty','recordHistory','restoreSnapshot','undo','redo','axisValueError','currentCalibration','beginPointer','movePointer','endPointer','segmentIdsForSeries','manualSegmentId','normalizeSeriesSegments','splitSelectedSegment','mergeSelectedSegment','addManualPoint','selectedPoint','selectPointById','showTouchDraft','clearTouchDraft','updateTouchMagnifier','applyTouchDraft','editSelectedPoint','nudgeTouchDraft','renderRows','readableNumber','markSelectedReviewed'];
  const added=['isPointEditDraftCurrent','syncPointCoordinateFields','updatePointCoordinateDraft','selectedPointDisplayIndex','updateAxisDraftViewport','updateTouchAxisValue','localizeTouchAxis'];
  vm.runInContext(math+'\n'+existing.map(n=>fn(n)).join('\n')+'\n'+added.map(n=>fn(n,true)).join('\n'),context);
  vm.runInContext(html.match(/document.addEventListener\('keydown',event=>\{\n        if\(state.step!=='extract'[\s\S]*?\n      \}\);/)[0],context);
@@ -86,4 +86,58 @@ test('cancelling or returning a drag preserves a later explicit review action',(
   assert.deepEqual(plain(h.state.points[0]),{...point,needsReview:false});assert.equal(h.state.dirty,true);
   assert.equal(JSON.stringify({undo:h.c.undoStack,redo:h.c.redoStack}),history);
  }
+});
+
+test('manual additions follow a split, an explicit target, and a new segment without reordering CSV',()=>{
+  const {c,state}=harness();
+  c.splitSelectedSegment();
+  assert.equal(c.selectedPoint().segmentId,2);
+  c.addManualPoint(85,30);
+  assert.equal(c.selectedPoint().segmentId,2);
+  state.manualSegment=1;
+  c.addManualPoint(40,26);
+  assert.equal(c.selectedPoint().segmentId,1);
+  state.manualSegment='new';
+  c.addManualPoint(10,35);
+  c.addManualPoint(10,45);
+  assert.equal(c.selectedPoint().segmentId,3);
+  const ordered=()=>plain(c.sortedSeriesValues(state.points,c.currentCalibration().calibration,state.series).map(p=>[p.id,p.segmentId]));
+  const expected=[['p-2',1],['p-4',1],['p-1',2],['p-3',2],['p-5',3],['p-6',3]];
+  assert.deepEqual(ordered(),expected);
+  c.mergeSelectedSegment();
+  assert.equal(c.selectedPoint().segmentId,2);
+  c.undo();
+  assert.deepEqual(ordered(),expected);
+  c.redo();
+  assert.equal(c.selectedPoint().segmentId,2);
+});
+
+test('a missing selection continues the last segment of the active series only',()=>{
+  const h=harness();
+  h.state.selectedId=null;
+  h.state.points[0].segmentId=2;
+  h.c.showTouchDraft({px:50,py:50},'point');
+  apply(h);
+  assert.equal(h.c.selectedPoint().segmentId,2);
+  h.state.series.push({id:'s-2',name:'B',visible:true});
+  h.state.activeSeriesId='s-2';
+  h.c.addManualPoint(60,30);
+  assert.equal(h.c.selectedPoint().segmentId,1);
+});
+
+test('crop handles use display pixels and movement is constrained to source bounds',()=>{
+  const code=html.slice(html.indexOf('      const MIN_CROP='),html.indexOf('      function drawCrop('));
+  const {cropDrag,draggedCrop,cropBounds,validCrop}=vm.runInNewContext(code+';({cropDrag,draggedCrop,cropBounds,validCrop})');
+  const rect={a:{px:300,py:240},b:{px:100,py:40}};
+  const drag=(x,y)=>cropDrag(rect,{px:x,py:y},0.5,0.5,'touch');
+  const end=(action,px,py)=>plain(cropBounds(draggedCrop(action,{px,py},400,300)));
+  assert.equal(validCrop(null),false);
+  assert.equal(validCrop({a:{px:0,py:0},b:{px:19,py:20}}),false);
+  assert.equal(drag(200,140).mode,'move');
+  assert.deepEqual(end(drag(200,140),-50,400),{x:0,y:100,w:200,h:200});
+  assert.equal(drag(120,56).mode,'nw');
+  assert.deepEqual(end(drag(100,40),350,280),{x:280,y:220,w:20,h:20});
+  assert.deepEqual(end(drag(300,140),410,10),{x:100,y:40,w:300,h:200});
+  assert.deepEqual(end(drag(10,10),95,80),{x:10,y:10,w:85,h:70});
+  assert.deepEqual(rect,{a:{px:300,py:240},b:{px:100,py:40}},'the original remains available on pointer cancellation');
 });

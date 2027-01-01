@@ -72,3 +72,24 @@ test('initial header retains accessible controls without a version badge', () =>
   assert.doesNotMatch(html, /id="versionBadge"/);
   assert.match(html, /<h1 class="brand-name" id="brandName">Graph Digitizer<\/h1>/);
 });
+
+test('workflow controls receive translated accessible names for both languages', () => {
+  const h=harness();
+  for(const lang of ['ja','en']){
+    h.switchTo(lang);
+    for(const id of ['stepNavigation','graphCanvas','pdfCanvas','pdfPageSelect','axisValueX1','axisValueX2',
+      'axisValueY1','axisValueY2','manualPx','manualPy','seriesList','resultChart','csvPreview','appMobileBottomBar']){
+      const node=h.get(id);
+      const label=translations[lang][node.dataset.i18nAriaLabel];
+      assert.ok(label, id);
+      assert.equal(node.getAttribute('aria-label'),label,id);
+    }
+  }
+});
+
+test('initial Japanese Help matches the current localized instructions', () => {
+  const help=html.split('<!-- APP:HELP:BEGIN -->')[1].split('<!-- APP:HELP:END -->')[0];
+  const entries=[...help.matchAll(/data-i18n="(help\w+)">([^<]*)</g)];
+  assert.ok(entries.length>0);
+  for(const [,key,text] of entries)assert.equal(text,translations.ja[key],key);
+});
